@@ -45,6 +45,20 @@
     .modal-pop { animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
     button { transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease; }
     button:active:not(:disabled) { transform: scale(0.96); }
+    @keyframes crateShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-5px, 2px) rotate(-4deg); }
+      40% { transform: translate(5px, -2px) rotate(4deg); }
+      60% { transform: translate(-4px, -2px) rotate(-3deg); }
+      80% { transform: translate(4px, 2px) rotate(3deg); }
+    }
+    .crate-shake { animation: crateShake 0.45s ease-in-out infinite; }
+    @keyframes lootPop {
+      0% { opacity: 0; transform: scale(0.5) translateY(18px); }
+      70% { opacity: 1; transform: scale(1.06) translateY(-4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .loot-pop { animation: lootPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center bg-slate-950 text-slate-100">
@@ -196,6 +210,7 @@
             <div>
               <span class="text-xs font-extrabold text-amber-300">🏆 Esnaf Sıralaması & Son Durum</span>
               <p class="text-[10px] text-slate-400">Standart +10 • Nadir +30 • Epik +75 • Efsanevi +200 Puan</p>
+              <div id="lbSyncBadge" class="text-[10px] font-bold text-slate-400 mt-0.5">🟡 Sunucu teyidi bekleniyor...</div>
             </div>
             <button id="refreshLeaderboardBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-white shrink-0">🔄 Yenile</button>
           </div>
@@ -450,15 +465,9 @@
             <button id="refreshOnlineAuctionsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-white">🔄 Yenile</button>
           </div>
 
-          <!-- Firebase Sync Config (Optional for cross-phone live play) -->
-          <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800 space-y-1.5">
-            <div class="flex items-center justify-between text-[10px]">
-              <span id="onlineSyncStatus" class="font-bold text-amber-300">📡 Mod: Yerel / Aynı Cihaz (Firebase URL girilmedi)</span>
-            </div>
-            <div class="flex gap-1.5">
-              <input id="firebaseUrlInput" type="url" placeholder="https://proje-default-rtdb.firebaseio.com" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
-              <button id="saveFirebaseUrlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold">Bağla</button>
-            </div>
+          <div class="bg-emerald-950/50 rounded-xl px-3 py-1.5 border border-emerald-500/40 flex items-center justify-between text-[10px]">
+            <span id="onlineSyncStatus" class="font-bold text-emerald-300">🟢 Online Sunucu Aktif (Canlı Senkronizasyon)</span>
+            <span class="text-slate-400">Otomatik Yenilenir</span>
           </div>
 
           <!-- Post Item to Online Mezat -->
@@ -816,6 +825,47 @@
             🔨 Çekiç Vur ve Sat
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- Crate / Loot Box Opening Animation Modal -->
+    <div id="crateModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/90 backdrop-blur-md p-4">
+      <div class="modal-pop w-full max-w-sm bg-slate-900 border-2 border-amber-500/60 rounded-3xl p-5 text-center space-y-4 shadow-2xl relative overflow-hidden">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-amber-400" id="crateHeaderTitle">📦 Kasa Açılıyor...</div>
+
+        <!-- Closed / Shaking Crate SVG -->
+        <div id="crateClosedStage" class="py-4 flex flex-col items-center justify-center space-y-3">
+          <div class="crate-shake cursor-pointer" id="crateTapTarget">
+            <svg viewBox="0 0 120 110" class="w-32 h-28 drop-shadow-2xl">
+              <rect x="15" y="40" width="90" height="55" rx="8" fill="#78350f" stroke="#f59e0b" stroke-width="3"/>
+              <path d="M12 42 L24 20 L96 20 L108 42 Z" fill="#92400e" stroke="#fbbf24" stroke-width="3"/>
+              <rect x="15" y="60" width="90" height="8" fill="#451a03"/>
+              <rect x="52" y="34" width="16" height="20" rx="4" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+              <circle cx="60" cy="44" r="3" fill="#451a03"/>
+            </svg>
+          </div>
+          <p class="text-xs text-slate-300 font-semibold animate-pulse">Kapağı açmak için kasaya dokun!</p>
+        </div>
+
+        <!-- Opened Crate & Revealed Items -->
+        <div id="crateOpenedStage" class="hidden space-y-3">
+          <div id="crateItemsGrid" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
+          <button id="closeCrateBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition shadow-lg">
+            ✅ Karavana Yükle ve Devam Et
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offline Blocker Modal (Online-Only Enforcement) -->
+    <div id="offlineModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/95 backdrop-blur-md p-5">
+      <div class="modal-pop w-full max-w-sm bg-slate-900 border-2 border-rose-500/60 rounded-2xl p-5 text-center space-y-3 shadow-2xl">
+        <div class="text-4xl">📡❌</div>
+        <h2 class="text-lg font-extrabold text-rose-400">İnternet Bağlantısı Yok</h2>
+        <p class="text-xs text-slate-300 leading-relaxed">Hurda Avcısı tamamen online çalışan bir oyundur. Devam etmek için Wi-Fi veya mobil verini aç.</p>
+        <button id="retryConnectionBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+          🔄 Bağlantıyı Tekrar Dene
+        </button>
       </div>
     </div>
 
@@ -1587,15 +1637,29 @@
       const listEl = document.getElementById('leaderboardList');
       if (!listEl) return;
       let entries = [];
+      let serverVerified = false;
       const fb = getFirebaseUrl();
-      if (fb) {
+      if (fb && navigator.onLine) {
         try {
-          const res = await fetch(`${fb}/leaderboard.json`);
+          const res = await fetch(`${fb}/leaderboard.json`, { cache: 'no-store' });
           if (res.ok) {
             const data = await res.json();
             if (data) entries = Object.values(data);
+            serverVerified = true;
           }
         } catch (e) {}
+      }
+      const syncBadge = document.getElementById('lbSyncBadge');
+      if (syncBadge) {
+        if (serverVerified) {
+          const now = new Date();
+          const ts = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+          syncBadge.textContent = `🟢 Sunucudan Teyitli • Son Güncelleme: ${ts}`;
+          syncBadge.className = 'text-[10px] font-bold text-emerald-400 mt-0.5';
+        } else {
+          syncBadge.textContent = '🟡 Sunucuya bağlanılamadı (İnternet veya önizleme kısıtı)';
+          syncBadge.className = 'text-[10px] font-bold text-amber-300 mt-0.5';
+        }
       }
       if (entries.length === 0) {
         // Fallback to local accounts on this device
@@ -2031,9 +2095,7 @@
     const FIREBASE_DB_DEFAULT = 'https://hurda-avcisi-default-rtdb.europe-west1.firebasedatabase.app';
 
     function getFirebaseUrl() {
-      try {
-        return (localStorage.getItem('hurda_avcisi_fb_url') || FIREBASE_DB_DEFAULT || '').replace(/\/+$/, '');
-      } catch (e) { return ''; }
+      return FIREBASE_DB_DEFAULT.replace(/\/+$/, '');
     }
 
     async function sendOnlineInboxDelivery(buyerUser, aucId, payload) {
@@ -2136,11 +2198,7 @@
     }
 
     async function renderOnlineAuctions() {
-      const fb = getFirebaseUrl();
-      document.getElementById('firebaseUrlInput').value = fb;
-      document.getElementById('onlineSyncStatus').textContent = fb
-        ? '🟢 Mod: Online Canlı Sunucu (Firebase Bağlı)'
-        : '📡 Mod: Yerel / Aynı Cihaz (Çoklu telefon için Firebase URL gir)';
+      document.getElementById('onlineSyncStatus').textContent = '🟢 Online Sunucu Aktif (Canlı Senkronizasyon)';
 
       const sel = document.getElementById('onlinePostSelect');
       if (sel) {
@@ -2435,8 +2493,10 @@
         const foundNames = [];
         const maxC = getCaravanTier().maxCargo;
         let overflowCash = 0;
+        const wonItems = [];
         for (let i = 0; i < count; i++) {
-          const tpl = ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+          const tpl = (Math.random() < 0.16) ? MYTHIC_POOL[Math.floor(Math.random() * MYTHIC_POOL.length)] : ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+          wonItems.push(tpl);
           if (state.inventory.length < maxC) {
             state.inventory.push({ id: 'itm_' + Date.now() + '_' + i, ...tpl, isFake: false, restored: false, paid: Math.round(res.bid / count) });
             foundNames.push(tpl.icon + ' ' + tpl.name);
@@ -2446,6 +2506,7 @@
             foundNames.push(`${tpl.icon} (Yer yok -> ${formatTL(qSell)})`);
           }
         }
+        openCrateAnimation(wonItems, '🔐 Depo Sandığı Açılıyor!');
         if (overflowCash > 0) state.money += overflowCash;
         addScore(count * 20, `🔐 Depo ihalesi kazandı (+${count * 20}P)`);
         SoundFX.play('coin');
@@ -2457,6 +2518,81 @@
       }
       loadRandomStorageUnit();
     }
+
+    // --- Crate Opening Animation & Item Visual Generator ---
+    function getItemVisualSvg(item) {
+      const rarityColors = {
+        common: { bg: '#1e293b', ring: '#64748b', glow: '#94a3b8' },
+        rare: { bg: '#0c4a6e', ring: '#38bdf8', glow: '#7dd3fc' },
+        epic: { bg: '#3b0764', ring: '#a855f7', glow: '#d8b4fe' },
+        legendary: { bg: '#78350f', ring: '#f59e0b', glow: '#fde68a' }
+      };
+      const c = rarityColors[item.rarity || 'common'] || rarityColors.common;
+      return `
+        <svg viewBox="0 0 80 80" class="w-16 h-16 shrink-0">
+          <defs>
+            <radialGradient id="g_${item.baseId}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${c.glow}" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="${c.bg}" stop-opacity="1"/>
+            </radialGradient>
+          </defs>
+          <rect x="4" y="4" width="72" height="72" rx="16" fill="url(#g_${item.baseId})" stroke="${c.ring}" stroke-width="3"/>
+          <path d="M16 14 L22 14 M19 11 L19 17 M62 62 L66 62 M64 60 L64 64" stroke="${c.glow}" stroke-width="2" stroke-linecap="round"/>
+          <text x="40" y="51" font-size="34" text-anchor="middle">${item.icon || '📦'}</text>
+        </svg>
+      `;
+    }
+
+    let _crateAutoTimer = null;
+    function openCrateAnimation(items, title = '📦 Kasa Açılıyor!') {
+      if (!items || items.length === 0) return;
+      const modal = document.getElementById('crateModal');
+      const closedStage = document.getElementById('crateClosedStage');
+      const openedStage = document.getElementById('crateOpenedStage');
+      document.getElementById('crateHeaderTitle').textContent = title;
+      closedStage.classList.remove('hidden');
+      openedStage.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      SoundFX.play('tap');
+
+      const reveal = () => {
+        clearTimeout(_crateAutoTimer);
+        closedStage.classList.add('hidden');
+        openedStage.classList.remove('hidden');
+        document.getElementById('crateHeaderTitle').textContent = '🎉 Sandıktan Çıkanlar!';
+        const grid = document.getElementById('crateItemsGrid');
+        grid.innerHTML = '';
+
+        items.forEach((it, idx) => {
+          const rLabel = { common: 'Standart', rare: 'Nadir', epic: 'Çok Nadir', legendary: 'EFSANEVİ' }[it.rarity || 'common'];
+          const pts = RARITY_POINTS[it.rarity || 'common'] || 10;
+          const card = document.createElement('div');
+          card.style.animationDelay = `${idx * 120}ms`;
+          card.className = `loot-pop bg-slate-950/90 border rounded-2xl p-2.5 flex items-center gap-3 text-left rarity-${it.rarity || 'common'}`;
+          card.innerHTML = `
+            ${getItemVisualSvg(it)}
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">${rLabel} • +${pts} Puan</div>
+              <div class="text-sm font-extrabold text-white truncate">${it.name}</div>
+              <div class="text-xs font-bold text-emerald-400 mt-0.5">Tahmini Değer: ${formatTL(it.trueValue || 1000)}</div>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        SoundFX.play('coin');
+        if (typeof confetti === 'function') confetti({ particleCount: 75, spread: 65, origin: { y: 0.65 } });
+      };
+
+      document.getElementById('crateTapTarget').onclick = reveal;
+      _crateAutoTimer = setTimeout(reveal, 1100);
+    }
+
+    document.getElementById('closeCrateBtn').addEventListener('click', () => {
+      document.getElementById('crateModal').classList.add('hidden');
+      document.getElementById('crateModal').classList.remove('flex');
+    });
 
     // --- Scratch / Polish Canvas Mini-Game (Touch-Safe + Value Gain Preview) ---
     function openPolishModal(target) {
@@ -3632,7 +3768,7 @@
         return;
       }
 
-      const username = document.getElementById('authUserInput').value.trim().toLowerCase();
+      const username = document.getElementById('authUserInput').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
       const password = document.getElementById('authPassInput').value.trim();
       if (username.length < 3 || password.length < 4) {
         setAuthError('Kullanıcı adı en az 3, şifre en az 4 karakter olmalı.');
@@ -3660,6 +3796,8 @@
         setAccountsMap(accounts);
         setActiveUsername(username);
         state = hydrateState(acc.data);
+        await syncPlayerLeaderboard();
+        await checkOnlineInbox();
         document.getElementById('onboardingModal').classList.add('hidden');
         document.getElementById('onboardingModal').classList.remove('flex');
         SoundFX.play('coin');
@@ -3696,6 +3834,7 @@
       setAccountsMap(accounts);
       setActiveUsername(username);
       if (fb) { try { await fetch(`${fb}/accounts/${username}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(accounts[username]) }); } catch (e) {} }
+      await syncPlayerLeaderboard();
 
       document.getElementById('onboardingModal').classList.add('hidden');
       document.getElementById('onboardingModal').classList.remove('flex');
@@ -3838,13 +3977,7 @@
       renderAll();
     });
 
-    document.getElementById('saveFirebaseUrlBtn').addEventListener('click', () => {
-      const val = document.getElementById('firebaseUrlInput').value.trim();
-      try { localStorage.setItem('hurda_avcisi_fb_url', val); } catch (e) {}
-      SoundFX.play('tap');
-      showToast(val ? '🟢 Online Firebase sunucusu bağlandı!' : '📡 Yerel moda dönüldü.');
-      renderOnlineAuctions();
-    });
+
 
     document.getElementById('refreshOnlineAuctionsBtn').addEventListener('click', async () => {
       SoundFX.play('tap');
@@ -3915,15 +4048,54 @@
       }
     });
 
+    function checkInternetConnection() {
+      const offline = !navigator.onLine;
+      const modal = document.getElementById('offlineModal');
+      if (modal) {
+        modal.classList.toggle('hidden', !offline);
+        modal.classList.toggle('flex', offline);
+      }
+      return !offline;
+    }
+
+    window.addEventListener('offline', checkInternetConnection);
+    window.addEventListener('online', () => {
+      checkInternetConnection();
+      syncPlayerLeaderboard().then(() => renderLeaderboard());
+      renderOnlineAuctions();
+      checkOnlineInbox();
+      showToast('🟢 İnternet bağlantısı geri geldi!');
+    });
+
+    document.getElementById('retryConnectionBtn').addEventListener('click', () => {
+      if (checkInternetConnection()) {
+        SoundFX.play('coin');
+        renderLeaderboard();
+        renderOnlineAuctions();
+        showToast('🟢 Bağlantı doğrulandı!');
+      } else {
+        SoundFX.play('fail');
+      }
+    });
+
     window.onload = () => {
+      checkInternetConnection();
       loadRandomStorageUnit();
       renderAll();
       switchTab('home');
       if (!state.profile || !state.profile.onboarded) {
         openOnboarding(false);
       } else {
+        syncPlayerLeaderboard().then(() => renderLeaderboard());
         checkOnlineInbox();
       }
+      setInterval(() => {
+        if (state.profile && state.profile.onboarded) {
+          renderLeaderboard();
+          renderOnlineAuctions();
+          checkOnlineInbox();
+        }
+      }, 12000);
     };
   </script>
 </body>
