@@ -561,6 +561,8 @@
           <div id="haggleQuickChips" class="flex flex-wrap gap-1.5">
             <button data-chat="Abi son ne olur, gönlümüz bir olsun?" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-200 font-medium transition">💬 Son ne olur?</button>
             <button data-chat="Nakit çalışırız, hemen şimdi alayım!" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-200 font-medium transition">💵 Nakit veriyorum</button>
+            <button data-chat="Çaylar benden olsun, biraz daha ikram yap!" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-200 font-medium transition">☕ Çay ikramı</button>
+            <button data-chat="Komşuyuz be usta, sürekli müşterin olacağız." type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] text-slate-200 font-medium transition">🤝 Sürekli müşterin</button>
             <button id="bluffFlawChip" data-chat="Ekspertizde kusur çıktı, fiyattan düşmen lazım!" type="button" class="hidden px-2 py-1 rounded-lg bg-rose-950 hover:bg-rose-900 border border-rose-500/50 text-[10px] text-rose-200 font-bold transition">🔍 Kusuru yüzüne vur</button>
           </div>
           <div class="flex gap-1.5">
@@ -586,7 +588,24 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 shrink-0">
+        <!-- Deal Confirmation Box (Shown before finalizing) -->
+        <div id="haggleConfirmBox" class="hidden bg-emerald-950/80 border border-emerald-500/60 rounded-xl p-3 space-y-2 shrink-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-300">🤝 Anlaşma Sağlandı! Onaylıyor musun?</span>
+            <span id="confirmPriceTag" class="text-sm font-extrabold text-white">0 ₺</span>
+          </div>
+          <p id="confirmDetailText" class="text-[11px] text-emerald-100/90 leading-snug"></p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="confirmDealYesBtn" type="button" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">
+              ✅ Onayla ve El Sıkış
+            </button>
+            <button id="confirmDealNoBtn" type="button" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-600 transition">
+              ↩️ Pazarlığa Dön
+            </button>
+          </div>
+        </div>
+
+        <div id="haggleMainActions" class="grid grid-cols-2 gap-2 shrink-0">
           <button id="sendOfferBtn" type="button" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
             💸 Teklifi Sun
           </button>
@@ -1945,6 +1964,7 @@
       document.getElementById('haggleWalletBadge').textContent = `(Kasa: ${formatTL(state.money)})`;
       setupHaggleSlider(minVal, item.askPrice, Math.round(item.askPrice * 0.72 / 50) * 50, `Al (${formatTL(item.askPrice)})`);
       updatePatienceUI(100);
+      hideDealConfirm();
       document.getElementById('haggleModal').classList.remove('hidden');
       document.getElementById('haggleModal').classList.add('flex');
     }
@@ -1976,6 +1996,7 @@
       document.getElementById('haggleWalletBadge').textContent = `(Kasa: ${formatTL(state.money)})`;
       setupHaggleSlider(initialOffer, maxGoal, Math.round(initialOffer * 1.15 / 100) * 100, `Sat (${formatTL(initialOffer)})`);
       updatePatienceUI(100);
+      hideDealConfirm();
       document.getElementById('haggleModal').classList.remove('hidden');
       document.getElementById('haggleModal').classList.add('flex');
     }
@@ -2003,8 +2024,82 @@
       haggleSession = null;
     }
 
+    const HAGGLE_DIALOGUES = {
+      buyInsult: [
+        'Dalga mı geçiyorsun kardeşim, üstüne dükkanın tapusunu da vereyim mi?',
+        'Bu fiyata anca boş kutusunu alırsın güzel kardeşim! Ciddi teklifle gel.',
+        'Benim dükkan kirası senin verdiğin tekliften fazla be usta, ayıp ettin!',
+        'Çay da söyleyeyim mi yanına? O paraya günahımı bile vermem, biraz çık!'
+      ],
+      buyLow: [
+        'Yapma be usta, bizim de çoluk çocuk ekmek bekliyor. Gel {MID} civarına el sıkışalım.',
+        'İyi niyetlisin ama bu malın orijinali Avrupa’da bile zor bulunur. {MID} bandına çıkman lazım.',
+        'Senin gözlerin parladı, malın değerini anladın çakal! {MID} verirsen senin olsun.',
+        'Sabahın köründe tezgah açtık, o fiyata kurtarmaz. {MID} yap, hayrını gör.'
+      ],
+      buyGreet: [
+        'Hoş geldin usta! Tezgahın en nadide parçası bu, {ASK} dedim ama seninle konuşuruz.',
+        'Gel yaklaş, malzeme kendini belli ediyor zaten. {ASK} istiyorum, gönlünden ne kopar?'
+      ],
+      buyCharm: [
+        'Ağzın iyi laf yapıyor ha! Peşin paran da hazırsa senin güzel hatırına {ASK} olur.',
+        'Çaylar senden, gönül bizden olsun. Seni kırmayayım, fiyatı {ASK} seviyesine çektim!',
+        'Sürekli müşterimiz olacaksan başım üstüne. İlk alışverişin şerefine {ASK} yapıyorum.'
+      ],
+      buyRandom: [
+        'Lafla peynir gemisi yürümez usta, aşağıdaki çubuktan güzel bir rakam gönder!',
+        'Benden günah gitti, kesenin ağzını azıcık aç da ikimizin de yüzü gülsün.',
+        'Bak arkada başka müşteri de göz kırpıyor, elini çabuk tut derim!',
+        'Sen de amma sıkı pazarlıkçı çıktın ha, tam esnaf adamsın!'
+      ],
+      sellInsult: [
+        'Oha! Karavan mı satıyorsun yoksa boğaz manzaralı villa mı? Son {OFFER} çıkarım.',
+        'Bu fiyata sıfır tekne alırım be kardeşim! Gerçekçi ol, {OFFER} veriyorum.',
+        'Güneş başına mı geçti usta? Bütçem {OFFER} diyor, daha yukarısı imkansız.'
+      ],
+      sellClose: [
+        'İçindeki detaylar beni benden aldı ama bütçemi zorluyorum... {OFFER} verirsem el sıkışalım mı?',
+        'Bu karavanla Ege turuna çıkacağım, şimdiden hayalini kurdum! Gel {OFFER} diyelim.',
+        'Çok sıkı pazarlık ediyorsun ama emeğine saygım var. {OFFER} son teklifim!'
+      ],
+      sellCharm: [
+        'Muhabbetin çok samimi, senin için keseyi biraz daha açıp {OFFER} yapıyorum!',
+        'Tamam tamam, esnaf adamın hali başka. Teklifimi {OFFER} seviyesine çıkardım!'
+      ]
+    };
+
+    function pickLine(arr, vars = {}) {
+      let s = arr[Math.floor(Math.random() * arr.length)];
+      Object.entries(vars).forEach(([k, v]) => { s = s.replaceAll(`{${k}}`, v); });
+      return s;
+    }
+
+    function showDealConfirm(price) {
+      if (!haggleSession) return;
+      haggleSession.pendingConfirmPrice = price;
+      document.getElementById('haggleMainActions').classList.add('hidden');
+      document.getElementById('haggleConfirmBox').classList.remove('hidden');
+      document.getElementById('confirmPriceTag').textContent = formatTL(price);
+
+      if (haggleSession.mode === 'buy') {
+        const item = state.marketItems.find(i => i.id === haggleSession.itemId);
+        const disc = item ? Math.max(0, Math.round(((item.askPrice - price) / item.askPrice) * 100)) : 0;
+        document.getElementById('confirmDetailText').textContent = `${item ? item.name : 'Eşya'} için ${formatTL(price)} ödeyeceksin (${disc > 0 ? '%' + disc + ' indirimle' : 'liste fiyatından'}). Onaylıyor musun?`;
+      } else {
+        document.getElementById('confirmDetailText').textContent = `Karavanını ${haggleSession.buyerName} adlı alıcıya ${formatTL(price)} karşılığında satacaksın. Onaylıyor musun?`;
+      }
+      SoundFX.play('tap');
+    }
+
+    function hideDealConfirm() {
+      if (haggleSession) haggleSession.pendingConfirmPrice = null;
+      document.getElementById('haggleConfirmBox').classList.add('hidden');
+      document.getElementById('haggleMainActions').classList.remove('hidden');
+    }
+
     function handleHaggleChat(msg) {
       if (!haggleSession || !msg.trim()) return;
+      hideDealConfirm();
       const clean = msg.trim();
       appendHaggleMsg('player', clean);
       const lower = clean.toLowerCase();
@@ -2021,36 +2116,31 @@
           appendHaggleMsg('npc', `Eyvah yakaladın! Tamam sesini çıkarma, ${formatTL(haggleSession.askPrice)} yapayım aramızda kalsın.`, 'angry');
           return;
         }
-        if ((lower.includes('nakit') || lower.includes('son ne') || lower.includes('gönlümüz') || lower.includes('abi') || lower.includes('kardeş')) && !haggleSession.charmed) {
+        if ((lower.includes('nakit') || lower.includes('son ne') || lower.includes('gönlümüz') || lower.includes('çay') || lower.includes('komşu') || lower.includes('müşteri') || lower.includes('abi') || lower.includes('kardeş')) && !haggleSession.charmed) {
           haggleSession.charmed = true;
-          haggleSession.askPrice = Math.max(haggleSession.targetPrice, Math.round((haggleSession.askPrice * 0.92) / 50) * 50);
+          haggleSession.askPrice = Math.max(haggleSession.targetPrice, Math.round((haggleSession.askPrice * 0.91) / 50) * 50);
           haggleSession.patience = Math.min(100, haggleSession.patience + 10);
           updatePatienceUI(haggleSession.patience);
           document.getElementById('acceptAskBtn').textContent = `Al (${formatTL(haggleSession.askPrice)})`;
           renderNpcFace(haggleSession.npcName, 'happy');
-          appendHaggleMsg('npc', `Tatlı dilin hoşuma gitti! Peşin paran da hazırsa ${formatTL(haggleSession.askPrice)} olur son.`, 'happy');
+          appendHaggleMsg('npc', pickLine(HAGGLE_DIALOGUES.buyCharm, { ASK: formatTL(haggleSession.askPrice) }), 'happy');
           return;
         }
         if (lower.includes('pahalı') || lower.includes('çok') || lower.includes('indirim')) {
-          appendHaggleMsg('npc', 'Malın hakkı bu kardeşim, maliyetler uçtu! Ama teklifini gönder bir bakalım.');
+          appendHaggleMsg('npc', 'Maliyetler uçtu kardeşim ama seni kırmayız; aklındaki rakamı aşağıdan gönder bakalım!');
           return;
         }
-        const replies = [
-          'Lafla peynir gemisi yürümez usta, aşağıdaki çubuktan teklifini gönder!',
-          'Sen de amma esnaf çıktın ha, güzel bir rakam söyle anlaşalım.',
-          'Valla benden günah gitti, kesenin ağzını azıcık aç.'
-        ];
-        appendHaggleMsg('npc', replies[Math.floor(Math.random() * replies.length)]);
+        appendHaggleMsg('npc', pickLine(HAGGLE_DIALOGUES.buyRandom));
       } else {
-        if ((lower.includes('nakit') || lower.includes('son ne') || lower.includes('gönlümüz')) && !haggleSession.charmed) {
+        if ((lower.includes('nakit') || lower.includes('son ne') || lower.includes('gönlümüz') || lower.includes('çay') || lower.includes('komşu')) && !haggleSession.charmed) {
           haggleSession.charmed = true;
-          haggleSession.currentBuyerOffer = Math.min(haggleSession.maxAcceptable, Math.round((haggleSession.currentBuyerOffer * 1.06) / 100) * 100);
+          haggleSession.currentBuyerOffer = Math.min(haggleSession.maxAcceptable, Math.round((haggleSession.currentBuyerOffer * 1.07) / 100) * 100);
           document.getElementById('acceptAskBtn').textContent = `Sat (${formatTL(haggleSession.currentBuyerOffer)})`;
           renderNpcFace(haggleSession.npcName, 'happy');
-          appendHaggleMsg('npc', `Senin muhabbetin için teklifimi ${formatTL(haggleSession.currentBuyerOffer)} yapıyorum, daha da zorlama!`, 'happy');
+          appendHaggleMsg('npc', pickLine(HAGGLE_DIALOGUES.sellCharm, { OFFER: formatTL(haggleSession.currentBuyerOffer) }), 'happy');
           return;
         }
-        appendHaggleMsg('npc', 'Bütçemi zorluyorum zaten, istediğin rakamı kaydırıp teklif gönder bakalım.');
+        appendHaggleMsg('npc', 'Karavan çok güzel ama bütçemi zorluyorum, teklif çubuğunu kaydırıp gönder bakalım.');
       }
     }
 
@@ -2117,7 +2207,9 @@
         const item = state.marketItems.find(i => i.id === haggleSession.itemId);
         if (!item) return;
         if (offer >= haggleSession.targetPrice) {
-          completePurchase(item, offer);
+          renderNpcFace(haggleSession.npcName, 'happy');
+          appendHaggleMsg('npc', `Eyvallah usta! ${formatTL(offer)} benim için uygundur, el sıkışalım mı?`, 'happy');
+          showDealConfirm(offer);
           return;
         }
         const ratio = offer / haggleSession.targetPrice;
@@ -2139,14 +2231,16 @@
           renderNpcFace(haggleSession.npcName, isInsult ? 'angry' : 'annoyed');
           const mid = Math.round(((offer + haggleSession.askPrice) / 2) / 50) * 50;
           const witty = isInsult
-            ? `Dalga mı geçiyorsun kardeşim, üstüne tapumu da vereyim mi? En son ${formatTL(haggleSession.askPrice)} olur!`
-            : `Sen ${formatTL(offer)} dedin, ben ${formatTL(haggleSession.askPrice)} diyorum. Gel ${formatTL(Math.max(haggleSession.targetPrice, mid))} civarına yaklaş, ortada buluşalım!`;
+            ? pickLine(HAGGLE_DIALOGUES.buyInsult)
+            : pickLine(HAGGLE_DIALOGUES.buyLow, { MID: formatTL(Math.max(haggleSession.targetPrice, mid)) });
           appendHaggleMsg('npc', witty, isInsult ? 'angry' : 'npc');
           SoundFX.play(isInsult ? 'fail' : 'tap');
         }
       } else {
         if (offer <= haggleSession.maxAcceptable) {
-          completeCaravanSale(offer);
+          renderNpcFace(haggleSession.npcName, 'happy');
+          appendHaggleMsg('npc', `Harika! ${formatTL(offer)} bütçeme uyuyor, anlaşmayı onaylıyor musun?`, 'happy');
+          showDealConfirm(offer);
           return;
         }
         const ratio = offer / haggleSession.maxAcceptable;
@@ -2162,8 +2256,8 @@
           document.getElementById('acceptAskBtn').textContent = `Sat (${formatTL(haggleSession.currentBuyerOffer)})`;
           renderNpcFace(haggleSession.npcName, isInsult ? 'angry' : 'annoyed');
           const witty = isInsult
-            ? `Oha! Karavan mı satıyorsun yat mı? Son ${formatTL(haggleSession.currentBuyerOffer)} çıkabilirim.`
-            : `Bütçemi zorluyorsun ama sevdim seni... ${formatTL(haggleSession.currentBuyerOffer)} verirsem el sıkışalım mı?`;
+            ? pickLine(HAGGLE_DIALOGUES.sellInsult, { OFFER: formatTL(haggleSession.currentBuyerOffer) })
+            : pickLine(HAGGLE_DIALOGUES.sellClose, { OFFER: formatTL(haggleSession.currentBuyerOffer) });
           appendHaggleMsg('npc', witty, isInsult ? 'angry' : 'npc');
           SoundFX.play(isInsult ? 'fail' : 'tap');
         }
@@ -2172,12 +2266,25 @@
 
     document.getElementById('acceptAskBtn').addEventListener('click', () => {
       if (!haggleSession) return;
+      const targetPrice = haggleSession.mode === 'buy' ? haggleSession.askPrice : haggleSession.currentBuyerOffer;
+      showDealConfirm(targetPrice);
+    });
+
+    document.getElementById('confirmDealYesBtn').addEventListener('click', () => {
+      if (!haggleSession || haggleSession.pendingConfirmPrice == null) return;
+      const finalPrice = haggleSession.pendingConfirmPrice;
       if (haggleSession.mode === 'buy') {
         const item = state.marketItems.find(i => i.id === haggleSession.itemId);
-        if (item) completePurchase(item, haggleSession.askPrice);
+        if (item) completePurchase(item, finalPrice);
       } else {
-        completeCaravanSale(haggleSession.currentBuyerOffer);
+        completeCaravanSale(finalPrice);
       }
+    });
+
+    document.getElementById('confirmDealNoBtn').addEventListener('click', () => {
+      hideDealConfirm();
+      appendHaggleMsg('npc', 'Vazgeçtin mi? Tamam, konuşmaya devam edelim o zaman!');
+      SoundFX.play('tap');
     });
 
     function completePurchase(item, pricePaid) {
