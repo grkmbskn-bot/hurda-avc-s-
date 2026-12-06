@@ -376,11 +376,7 @@
                 <rect x="82" y="17" width="66" height="7" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
               </g>
               <path id="svgBody" d="M38 88 L38 42 Q38 25 58 25 L195 25 Q215 25 222 48 L226 70 L226 88 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="2.5"/>
-              <g id="svgRust">
-                <circle cx="72" cy="72" r="7" fill="#9a3412" opacity="0.75"/>
-                <circle cx="145" cy="76" r="9" fill="#7c2d12" opacity="0.7"/>
-                <circle cx="184" cy="60" r="5" fill="#9a3412" opacity="0.7"/>
-              </g>
+              
               <path id="svgStripe" d="M39 58 L223 58" stroke="#f59e0b" stroke-width="5" class="hidden"/>
               <rect x="56" y="34" width="44" height="20" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
               <rect x="110" y="34" width="44" height="20" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
@@ -404,22 +400,10 @@
             <div id="caravanComboBadge" class="hidden mt-1.5 text-[10px] font-extrabold text-amber-300 bg-amber-500/15 border border-amber-500/40 px-2.5 py-0.5 rounded-full">✨ Tam Set Kombo Bonusu (+%20 Değer!)</div>
           </div>
 
-          <div class="space-y-2">
-            <div class="flex justify-between text-xs">
-              <span class="text-slate-300 font-medium">Gövde & Restorasyon</span>
-              <span id="caravanConditionText" class="font-bold text-amber-400">%25 (Paslı)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
-              <div id="caravanConditionBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-300" style="width: 25%"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button id="openPolishBtn" type="button" class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">
-                🧽 Pas Kazı & Parlat
-              </button>
-              <button id="goSellBtn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
-                🤝 Müşteriye Çıkar
-              </button>
-            </div>
+          <div class="pt-1">
+            <button id="goSellBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+              🔨 Karavanı Mezat Salonuna Çıkar
+            </button>
           </div>
         </div>
 
@@ -664,31 +648,6 @@
       </div>
     </div>
 
-    <!-- Polish / Scratch Mini-Game Modal -->
-    <div id="polishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div class="w-full max-w-sm bg-slate-900 border border-slate-700 rounded-2xl p-4 space-y-3 text-center">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-white">🧽 Parmağınla Pası Kazı!</h3>
-          <button id="closePolishBtn" type="button" class="text-slate-400 hover:text-white font-bold">✕</button>
-        </div>
-        <p class="text-xs text-slate-400">Karavanın veya eşyanın üzerindeki paslı tabakayı silerek altındaki parlak yüzeyi çıkar.</p>
-        <div class="relative mx-auto w-64 h-40 rounded-xl overflow-hidden border-2 border-amber-500/50 bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center">
-          <div id="polishRewardPreview" class="text-4xl select-none">🚐✨</div>
-          <canvas id="polishCanvas" width="256" height="160" class="polish-canvas absolute inset-0 w-full h-full"></canvas>
-        </div>
-        <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700 space-y-1.5">
-          <div class="flex justify-between text-xs">
-            <span class="text-slate-400">Temizlenen Alan:</span>
-            <span id="polishPctText" class="font-bold text-emerald-400">%0</span>
-          </div>
-          <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
-            <div id="polishProgressBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
-          </div>
-          <div id="polishValuePreview" class="text-[11px] font-bold text-amber-300">Tahmini Değer Artışı: +0 ₺</div>
-        </div>
-      </div>
-    </div>
-
     <!-- Negotiation Chat Modal -->
     <div id="haggleModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-2.5">
       <div class="modal-pop w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-3.5 space-y-2.5 shadow-2xl max-h-[92vh] overflow-y-auto flex flex-col">
@@ -823,6 +782,45 @@
           </button>
           <button id="mezatHammerBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
             🔨 Çekiç Vur ve Sat
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Friend, Gift & Trade Modal -->
+    <div id="friendActionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3.5">
+      <div class="modal-pop w-full max-w-sm bg-slate-900 border border-amber-500/40 rounded-2xl p-4 space-y-3 shadow-2xl">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-2.5">
+            <div id="faAvatar" class="w-10 h-10 rounded-xl bg-slate-950 border border-amber-400 flex items-center justify-center text-xl">🧔</div>
+            <div>
+              <h3 id="faName" class="text-sm font-extrabold text-white">Esnaf</h3>
+              <div id="faShop" class="text-[11px] text-amber-400">Dükkan</div>
+            </div>
+          </div>
+          <button id="closeFriendModalBtn" type="button" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+        </div>
+
+        <button id="toggleFriendBtn" type="button" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold transition">
+          🤝 Arkadaş Ekle
+        </button>
+
+        <!-- Gift Cash -->
+        <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800 space-y-2">
+          <div class="text-[11px] font-bold text-emerald-300">💵 Para Hediye Et</div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-gift-cash="500" type="button" class="py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-200 text-xs font-bold">500 ₺</button>
+            <button data-gift-cash="1000" type="button" class="py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-200 text-xs font-bold">1.000 ₺</button>
+            <button data-gift-cash="2500" type="button" class="py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-200 text-xs font-bold">2.500 ₺</button>
+          </div>
+        </div>
+
+        <!-- Gift / Trade Item -->
+        <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800 space-y-2">
+          <div class="text-[11px] font-bold text-amber-300">📦 Eşya Hediye / Ticaret Gönder</div>
+          <select id="faItemSelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none"></select>
+          <button id="sendGiftItemBtn" type="button" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+            🎁 Seçili Eşyayı Gönder
           </button>
         </div>
       </div>
@@ -1221,6 +1219,7 @@
       inventory: [],
       museum: [],
       foundMythics: [],
+      friends: [],
       staff: { apprentice: false, mechanic: false },
       loanDebt: 0,
       vipOrderIndex: 0,
@@ -1722,18 +1721,20 @@
         const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
         const row = document.createElement('div');
         row.className = `p-2 rounded-xl border flex items-center justify-between gap-2 ${isMe ? 'bg-amber-500/15 border-amber-500/50' : 'bg-slate-900/80 border-slate-800'}`;
+        const isFriend = (state.friends || []).includes(ent.username);
         row.innerHTML = `
           <div class="flex items-center gap-2 min-w-0">
             <span class="text-sm font-extrabold w-6 text-center shrink-0">${medal}</span>
             <span class="text-lg shrink-0">${ent.avatar || '🧔'}</span>
             <div class="min-w-0">
-              <div class="text-[11px] font-extrabold text-white truncate">${ent.name} <span class="text-[10px] font-normal text-amber-300">(${ent.shopName})</span></div>
+              <div class="text-[11px] font-extrabold text-white truncate">${ent.name} ${isFriend ? '<span class="text-[9px] bg-sky-500/20 text-sky-300 px-1 rounded">👥 Arkadaş</span>' : ''}</div>
               <div class="text-[9px] text-slate-400 truncate">Sv.${ent.level} • ${ent.location} • ${formatTL(ent.money)}</div>
               <div class="text-[9px] text-sky-300 truncate">Son: ${ent.lastAction}</div>
             </div>
           </div>
-          <div class="text-right shrink-0">
-            <div class="text-xs font-extrabold text-amber-400">${ent.score || 0} P</div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="text-xs font-extrabold text-amber-400">${ent.score || 0}P</div>
+            ${!isMe ? `<button data-friend-open="${ent.username}" data-fname="${ent.name}" data-fshop="${ent.shopName}" data-favatar="${ent.avatar || '🧔'}" type="button" class="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold">🎁</button>` : ''}
           </div>
         `;
         listEl.appendChild(row);
@@ -1942,9 +1943,9 @@
       document.getElementById('caravanValue').textContent = formatTL(totalVal);
       document.getElementById('caravanValueGain').textContent = `+${formatTL(gainVal)} değer artışı`;
 
-      document.getElementById('svgBody').setAttribute('fill', state.caravanClean >= 60 ? state.caravanPaint : '#64748b');
-      document.getElementById('svgRust').style.display = state.caravanClean >= 75 ? 'none' : 'block';
-      document.getElementById('svgStripe').classList.toggle('hidden', state.caravanClean < 60);
+      document.getElementById('svgBody').setAttribute('fill', state.caravanPaint || '#64748b');
+      
+      document.getElementById('svgStripe').classList.remove('hidden');
       document.getElementById('svgSolar').classList.toggle('hidden', !state.installedItems.some(i => i.baseId === 'solar'));
 
       const preview = document.getElementById('caravanSlotsPreview');
@@ -1961,12 +1962,7 @@
       });
       document.getElementById('caravanComboBadge').classList.toggle('hidden', !isFullCombo());
 
-      let condLabel = 'Paslı';
-      if (state.caravanClean >= 100) condLabel = 'Showroom Parlaklığında ✨';
-      else if (state.caravanClean >= 70) condLabel = 'Temiz & Bakımlı';
-      else if (state.caravanClean >= 45) condLabel = 'İdare Eder';
-      document.getElementById('caravanConditionText').textContent = `%${state.caravanClean} (${condLabel})`;
-      document.getElementById('caravanConditionBar').style.width = `${state.caravanClean}%`;
+
 
       const shopList = document.getElementById('caravanShopList');
       shopList.innerHTML = '';
@@ -2045,7 +2041,7 @@
     }
 
     function renderShowroom() {
-      const ready = state.caravanClean >= 50 || state.installedItems.length >= 1;
+      const ready = true;
       const badge = document.getElementById('showroomReadyBadge');
       badge.textContent = ready ? 'Mezata Hazır ✓' : 'Bakım Gerekli';
       badge.className = `text-xs px-2.5 py-0.5 rounded-full font-semibold ${ready ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'}`;
@@ -2119,8 +2115,21 @@
     // --- Online Player-to-Player Mezat (Firebase REST + Local Fallback) ---
     const FIREBASE_DB_DEFAULT = 'https://hurda-avcisi-default-rtdb.europe-west1.firebasedatabase.app';
 
+    const SEASON_VERSION = 'v3_launch';
+    (function ensureFreshLaunch() {
+      try {
+        if (localStorage.getItem('hurda_avcisi_season') !== SEASON_VERSION) {
+          localStorage.removeItem('hurda_avcisi_accounts_v1');
+          localStorage.removeItem('hurda_avcisi_active_user');
+          localStorage.removeItem('hurda_avcisi_online_auctions');
+          localStorage.removeItem('hurda_avcisi_inbox');
+          localStorage.setItem('hurda_avcisi_season', SEASON_VERSION);
+        }
+      } catch (e) {}
+    })();
+
     function getFirebaseUrl() {
-      return FIREBASE_DB_DEFAULT.replace(/\/+$/, '');
+      return FIREBASE_DB_DEFAULT.replace(/\/+$/, '') + '/v3';
     }
 
     async function sendOnlineInboxDelivery(buyerUser, aucId, payload) {
@@ -2169,12 +2178,18 @@
       if (!deliveries) return;
       let count = 0;
       Object.values(deliveries).forEach(d => {
-        if (d && d.item) {
+        if (!d) return;
+        if (d.cashGift) {
+          state.money += Number(d.cashGift);
+          showToast(`🎁 ${d.fromName || 'Bir arkadaşın'} sana ${formatTL(d.cashGift)} hediye etti!`);
+          SoundFX.play('coin');
+        }
+        if (d.item) {
           state.money = Math.max(0, state.money - (d.price || 0));
           const received = { ...d.item, id: 'itm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), paid: d.price || 0 };
           state.inventory.push(received);
           const pts = received.isFake ? 0 : (RARITY_POINTS[received.rarity] || 10);
-          if (pts > 0) addScore(pts, `🌐 ${received.name} kazandı`);
+          if (pts > 0) addScore(pts, `🌐 ${received.name} aldı`);
           count++;
         }
       });
@@ -2619,102 +2634,6 @@
       document.getElementById('crateModal').classList.remove('flex');
     });
 
-    // --- Scratch / Polish Canvas Mini-Game (Touch-Safe + Value Gain Preview) ---
-    function openPolishModal(target) {
-      polishTarget = target;
-      const modal = document.getElementById('polishModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('polishRewardPreview').textContent = target.type === 'caravan' ? '🚐✨' : (target.icon + '✨');
-      document.getElementById('polishPctText').textContent = '%0';
-      document.getElementById('polishProgressBar').style.width = '0%';
-
-      let gainAmt = 0;
-      if (target.type === 'caravan') {
-        const tier = CARAVAN_TIERS[state.caravanTierIndex] || CARAVAN_TIERS[0];
-        gainAmt = Math.round(0.25 * (tier.baseVal * 0.55));
-      } else {
-        const it = state.inventory.find(i => i.id === target.id);
-        if (it) gainAmt = Math.round(it.trueValue * (getRestoreMultiplier() - 1));
-      }
-      document.getElementById('polishValuePreview').textContent = `Tamamlanınca Değer Artışı: +${formatTL(gainAmt)}`;
-
-      const canvas = document.getElementById('polishCanvas');
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = '#7c2d12';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < 70; i++) {
-        ctx.fillStyle = i % 2 === 0 ? '#9a3412' : '#451a03';
-        ctx.beginPath();
-        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 5 + Math.random() * 12, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = '#fef3c7';
-      ctx.font = 'bold 13px Inter, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('PARMAĞINLA SÜRT & TEMİZLE', canvas.width / 2, canvas.height / 2);
-
-      let drawing = false;
-      let done = false;
-
-      function scratch(clientX, clientY) {
-        if (done) return;
-        const rect = canvas.getBoundingClientRect();
-        const x = ((clientX - rect.left) / rect.width) * canvas.width;
-        const y = ((clientY - rect.top) / rect.height) * canvas.height;
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.beginPath();
-        ctx.arc(x, y, 26, 0, Math.PI * 2);
-        ctx.fill();
-
-        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let clear = 0;
-        const total = data.length / 16;
-        for (let i = 3; i < data.length; i += 16) {
-          if (data[i] < 128) clear++;
-        }
-        const pct = Math.min(100, Math.round((clear / total) * 100));
-        document.getElementById('polishPctText').textContent = `%${pct}`;
-        document.getElementById('polishProgressBar').style.width = `${pct}%`;
-        if (pct >= 62 && !done) {
-          done = true;
-          completePolish(gainAmt);
-        }
-      }
-
-      canvas.onpointerdown = (e) => { e.preventDefault(); drawing = true; scratch(e.clientX, e.clientY); };
-      canvas.onpointermove = (e) => { if (drawing) { e.preventDefault(); scratch(e.clientX, e.clientY); } };
-      canvas.onpointerup = () => { drawing = false; };
-      canvas.onpointercancel = () => { drawing = false; };
-      window.onpointerup = () => { drawing = false; };
-    }
-
-    function completePolish(gainAmt = 0) {
-      SoundFX.play('clean');
-      if (polishTarget.type === 'caravan') {
-        state.caravanClean = Math.min(100, state.caravanClean + 25);
-        showToast(`✨ Karavan parlatıldı! Değeri +${formatTL(gainAmt)} arttı!`);
-      } else if (polishTarget.type === 'item') {
-        const it = state.inventory.find(i => i.id === polishTarget.id);
-        if (it && !it.restored) {
-          const cost = getRestoreCost();
-          if (state.money >= cost) {
-            state.money -= cost;
-            it.restored = true;
-            addScore(15, `✨ ${it.name} restore etti (+15P)`);
-            gainXP(20);
-            showToast(`✨ ${it.name} restore edildi! Değeri +${formatTL(gainAmt)} arttı!`);
-          } else {
-            showToast('Restore için yeterli paran kalmadı.');
-          }
-        }
-      }
-      document.getElementById('polishModal').classList.add('hidden');
-      document.getElementById('polishModal').classList.remove('flex');
-      renderAll();
-    }
-
     // --- Expressive Human Face SVG Generator ---
     const NPC_PROFILES = {
       'Hurda Bekir': { skin: '#e0ac69', hair: '#334155', hat: 'cap', beard: 'mustache', glasses: false, shirt: '#b45309' },
@@ -2908,6 +2827,85 @@
 
     document.getElementById('citySearchInput').addEventListener('input', renderTurkeyMap);
     document.getElementById('refreshLeaderboardBtn').addEventListener('click', () => { SoundFX.play('tap'); renderLeaderboard(); });
+
+    let activeFriendTarget = null;
+    document.getElementById('leaderboardList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-friend-open]');
+      if (!btn) return;
+      activeFriendTarget = { username: btn.dataset.friendOpen, name: btn.dataset.fname, shop: btn.dataset.fshop, avatar: btn.dataset.favatar };
+      document.getElementById('faAvatar').textContent = activeFriendTarget.avatar;
+      document.getElementById('faName').textContent = activeFriendTarget.name;
+      document.getElementById('faShop').textContent = activeFriendTarget.shop;
+      const isF = (state.friends || []).includes(activeFriendTarget.username);
+      document.getElementById('toggleFriendBtn').textContent = isF ? '✅ Arkadaşlıktan Çıkar' : '🤝 Arkadaş Ekle';
+
+      const sel = document.getElementById('faItemSelect');
+      sel.innerHTML = '';
+      if (state.inventory.length === 0) {
+        sel.innerHTML = '<option value="">Envanterin boş</option>';
+      } else {
+        state.inventory.forEach(it => {
+          const opt = document.createElement('option');
+          opt.value = it.id;
+          opt.textContent = `${it.icon} ${it.name} (~${formatTL(it.trueValue)})`;
+          sel.appendChild(opt);
+        });
+      }
+      document.getElementById('friendActionModal').classList.remove('hidden');
+      document.getElementById('friendActionModal').classList.add('flex');
+      SoundFX.play('tap');
+    });
+
+    document.getElementById('closeFriendModalBtn').addEventListener('click', () => {
+      document.getElementById('friendActionModal').classList.add('hidden');
+      document.getElementById('friendActionModal').classList.remove('flex');
+    });
+
+    document.getElementById('toggleFriendBtn').addEventListener('click', () => {
+      if (!activeFriendTarget) return;
+      if (!state.friends) state.friends = [];
+      const idx = state.friends.indexOf(activeFriendTarget.username);
+      if (idx >= 0) {
+        state.friends.splice(idx, 1);
+        showToast(`${activeFriendTarget.name} arkadaşlıktan çıkarıldı.`);
+      } else {
+        state.friends.push(activeFriendTarget.username);
+        showToast(`👥 ${activeFriendTarget.name} arkadaş olarak eklendi!`);
+      }
+      const isF = state.friends.includes(activeFriendTarget.username);
+      document.getElementById('toggleFriendBtn').textContent = isF ? '✅ Arkadaşlıktan Çıkar' : '🤝 Arkadaş Ekle';
+      SoundFX.play('tap');
+      renderAll();
+    });
+
+    document.getElementById('friendActionModal').addEventListener('click', async (e) => {
+      const cashBtn = e.target.closest('button[data-gift-cash]');
+      if (!cashBtn || !activeFriendTarget) return;
+      const amt = Number(cashBtn.dataset.giftCash);
+      if (state.money < amt) { SoundFX.play('fail'); showToast('Kasanda bu kadar para yok!'); return; }
+      state.money -= amt;
+      const myName = (state.profile && state.profile.name) || 'Esnaf';
+      await sendOnlineInboxDelivery(activeFriendTarget.username, 'gift_' + Date.now(), { cashGift: amt, fromName: myName });
+      SoundFX.play('coin');
+      showToast(`💵 ${activeFriendTarget.name} adlı arkadaşa ${formatTL(amt)} hediye edildi!`);
+      document.getElementById('friendActionModal').classList.add('hidden');
+      document.getElementById('friendActionModal').classList.remove('flex');
+      renderAll();
+    });
+
+    document.getElementById('sendGiftItemBtn').addEventListener('click', async () => {
+      if (!activeFriendTarget) return;
+      const itemId = document.getElementById('faItemSelect').value;
+      const idx = state.inventory.findIndex(i => i.id === itemId);
+      if (idx === -1) { showToast('Gönderilecek eşya seç!'); return; }
+      const item = state.inventory.splice(idx, 1)[0];
+      await sendOnlineInboxDelivery(activeFriendTarget.username, 'itemgift_' + Date.now(), { item, price: 0, sellerName: (state.profile && state.profile.name) || 'Esnaf' });
+      SoundFX.play('coin');
+      showToast(`🎁 ${item.name} arkadaşın ${activeFriendTarget.name}'a gönderildi!`);
+      document.getElementById('friendActionModal').classList.add('hidden');
+      document.getElementById('friendActionModal').classList.remove('flex');
+      renderAll();
+    });
     document.getElementById('homeOpenMapBtn').addEventListener('click', () => {
       switchTab('market');
       document.getElementById('subTabTurkey').click();
@@ -3084,15 +3082,7 @@
       document.getElementById('soundToggleBtn').textContent = SoundFX.enabled ? '🔊' : '🔇';
     });
 
-    document.getElementById('openPolishBtn').addEventListener('click', () => {
-      if (state.caravanClean >= 100) { showToast('Karavan zaten showroom parlaklığında!'); return; }
-      openPolishModal({ type: 'caravan' });
-    });
 
-    document.getElementById('closePolishBtn').addEventListener('click', () => {
-      document.getElementById('polishModal').classList.add('hidden');
-      document.getElementById('polishModal').classList.remove('flex');
-    });
 
     document.querySelectorAll('button[data-paint]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3135,8 +3125,15 @@
 
       if (act === 'restore') {
         if (item.restored) return;
-        if (state.money < getRestoreCost()) { SoundFX.play('fail'); showToast(`Restore için ${getRestoreCost()} ₺ gerekli!`); return; }
-        openPolishModal({ type: 'item', id: item.id, icon: item.icon });
+        const rCost = getRestoreCost();
+        if (state.money < rCost) { SoundFX.play('fail'); showToast(`Restore için ${rCost} ₺ gerekli!`); return; }
+        state.money -= rCost;
+        item.restored = true;
+        addScore(15, `✨ ${item.name} restore etti (+15P)`);
+        gainXP(20);
+        SoundFX.play('clean');
+        showToast(`✨ ${item.name} yenilendi!`);
+        renderAll();
       } else if (act === 'install') {
         const existingSlotIdx = state.installedItems.findIndex(i => i.slot === item.slot);
         if (existingSlotIdx !== -1) {
