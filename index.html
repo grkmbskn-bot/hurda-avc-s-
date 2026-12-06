@@ -81,19 +81,38 @@
         <span id="dayCountdownLabel" class="text-[10px] font-mono text-slate-400 shrink-0">55s</span>
       </div>
 
+      <!-- Daily Expense & Net Flow Strip + Mezat Countdown -->
+      <div class="flex items-center justify-between text-[10px] px-1">
+        <span id="hudDailyExpense" class="text-rose-400 font-semibold">📉 Gider: -250 ₺</span>
+        <span id="hudMezatCountdown" class="text-amber-300 font-bold">🔨 Mezat: 10. Gün</span>
+        <span id="hudDailyIncome" class="text-emerald-400 font-semibold">📈 Gelir: +0 ₺</span>
+      </div>
+
       <!-- Core Stats -->
-      <div class="grid grid-cols-3 gap-2 text-center">
+      <div class="grid grid-cols-3 gap-1.5 text-center">
         <div class="bg-slate-800/80 rounded-xl py-1 px-2 border border-slate-700/60">
           <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Kasa</div>
           <div id="hudMoney" class="text-xs font-extrabold text-emerald-400">15.000 ₺</div>
         </div>
         <div class="bg-slate-800/80 rounded-xl py-1 px-2 border border-slate-700/60">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Prestij / Ün</div>
-          <div id="hudPrestige" class="text-xs font-extrabold text-amber-400">⭐ 10</div>
+          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Seviye • İtibar</div>
+          <div id="hudPrestige" class="text-xs font-extrabold text-amber-400">Sv.1 • 🤝10</div>
         </div>
         <div class="bg-slate-800/80 rounded-xl py-1 px-2 border border-slate-700/60">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Yetenek Puanı</div>
+          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Yetenek</div>
           <div id="hudSkillPts" class="text-xs font-extrabold text-purple-400">⚡ 1 SP</div>
+        </div>
+      </div>
+
+      <!-- Caravan Fuel & Cargo Capacity Strip -->
+      <div class="grid grid-cols-2 gap-1.5">
+        <div class="bg-slate-950/70 rounded-xl px-2.5 py-1 border border-slate-800 flex items-center justify-between">
+          <span id="hudFuelText" class="text-[10px] font-bold text-amber-300">⛽ 40/40 L</span>
+          <button id="quickRefuelBtn" type="button" class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold border border-amber-500/40">+Doldur</button>
+        </div>
+        <div class="bg-slate-950/70 rounded-xl px-2.5 py-1 border border-slate-800 flex items-center justify-between">
+          <span id="hudCargoText" class="text-[10px] font-bold text-sky-300">📦 Depo: 0/4</span>
+          <span id="hudLocationTag" class="text-[9px] text-slate-400 truncate">Esenler</span>
         </div>
       </div>
     </header>
@@ -132,14 +151,14 @@
           </div>
           <div class="space-y-1">
             <div class="flex justify-between text-[11px]">
-              <span class="text-slate-300">Sonraki Rütbe İlerlemesi</span>
-              <span id="homeRepProgressText" class="font-bold text-amber-300">10 / 40 ⭐</span>
+              <span class="text-slate-300">Seviye İlerlemesi (XP)</span>
+              <span id="homeRepProgressText" class="font-bold text-amber-300">Sv. 1 (0 / 100 XP)</span>
             </div>
             <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
               <div id="homeRepBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300" style="width: 25%"></div>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400 leading-snug">Yüksek itibar yeni semt pazarlarının ve lüks karavanların kilidini açar. Sahte mal satmak ve esnafı kızdırmak itibar düşürür.</p>
+          <p class="text-[11px] text-slate-400 leading-snug">Şehirler ve karavanlar Seviye + Para ile açılır. İtibarın ise sadece pazarlıklarda elini güçlendirir ve ekstra pazarlık payı sağlar.</p>
         </div>
 
         <!-- Quick Summary Grid -->
@@ -171,6 +190,37 @@
           </div>
         </div>
 
+        <!-- Canlı Sıralama & Son Durum Tablosu -->
+        <div class="bg-slate-800/90 rounded-2xl p-3.5 border border-amber-500/40 card-glow space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-xs font-extrabold text-amber-300">🏆 Esnaf Sıralaması & Son Durum</span>
+              <p class="text-[10px] text-slate-400">Standart +10 • Nadir +30 • Epik +75 • Efsanevi +200 Puan</p>
+            </div>
+            <button id="refreshLeaderboardBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-white shrink-0">🔄 Yenile</button>
+          </div>
+          <div id="leaderboardList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+        </div>
+
+        <!-- Şehir & İlçelerden Gelen Özel Teklifler -->
+        <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-sky-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-sky-300">📩 İl & İlçelerden Teklifler</span>
+            <button id="homeOpenMapBtn" type="button" class="text-[10px] px-2 py-0.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">🗺️ Türkiye Haritası</button>
+          </div>
+          <div id="cityOffersList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- VIP Özel Sipariş (Dinamik Hedef) -->
+        <div id="homeVipOrderCard" class="bg-gradient-to-r from-emerald-950/70 to-slate-800 rounded-2xl p-3.5 border border-emerald-500/40 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">🌟 Özel Karavan Siparişi</span>
+            <span id="vipBonusBadge" class="text-[11px] font-extrabold text-amber-300">+4.000 ₺ Bonus</span>
+          </div>
+          <div id="vipOrderText" class="text-xs font-semibold text-white leading-snug">Yükleniyor...</div>
+          <div id="vipOrderStatus" class="text-[10px] text-emerald-200/80">Sipariş şartlarını tamamla, satışta ekstra bonus kap!</div>
+        </div>
+
         <!-- Active Quests -->
         <div class="bg-slate-800/70 rounded-2xl p-3.5 border border-indigo-500/30 space-y-2">
           <div class="flex items-center justify-between">
@@ -189,6 +239,16 @@
 
       <!-- VIEW 1: BİT PAZARI & DEPO İHALESİ -->
       <section id="viewMarket" class="hidden space-y-3.5">
+        <!-- Stranded Banner (if out of fuel) -->
+        <div id="strandedBanner" class="hidden bg-rose-950/90 border border-rose-500 rounded-2xl p-4 space-y-2.5 shadow-xl">
+          <div class="flex items-center gap-2 text-rose-300 font-extrabold text-sm">🚨 Yolda Kaldın! Yakıt Bitti</div>
+          <p class="text-xs text-rose-100 leading-relaxed">Karavanın deposu kurudu, şu an hiçbir bit pazarına veya depoya gidemezsin. Çekici çağırıp atölyeye dönmen ya da yol yardımı alman gerek.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="callTowBtn" type="button" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold transition">🚛 Çekici Çağır (650₺)</button>
+            <button id="roadFuelBtn" type="button" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">⛽ Yol Yakıtı (450₺)</button>
+          </div>
+        </div>
+
         <!-- District Selector -->
         <div class="bg-slate-800/80 rounded-2xl p-2.5 border border-slate-700 space-y-2">
           <div class="flex items-center justify-between px-1">
@@ -196,13 +256,16 @@
           </div>
           <div id="districtSelector" class="grid grid-cols-3 gap-1.5"></div>
         </div>
-        <!-- Sub-tabs: Tezgahlar vs Depo İhalesi -->
-        <div class="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-xl border border-slate-800">
-          <button id="subTabStalls" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
-            🏕️ Bit Pazarı (Tezgahlar)
+        <!-- Sub-tabs: Bit Pazarı | Depo İhalesi | Türkiye Haritası -->
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button id="subTabStalls" type="button" class="py-1.5 rounded-lg text-[11px] font-bold bg-amber-500 text-slate-950 transition">
+            🏕️ Bit Pazarı
           </button>
-          <button id="subTabStorage" type="button" class="py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+          <button id="subTabStorage" type="button" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
             🔐 Depo İhalesi
+          </button>
+          <button id="subTabTurkey" type="button" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">
+            🗺️ Türkiye
           </button>
         </div>
 
@@ -249,6 +312,29 @@
             </div>
           </div>
         </div>
+        <!-- Türkiye İl & İlçe Haritası Panel -->
+        <div id="panelTurkey" class="hidden space-y-3">
+          <div class="bg-slate-800/90 rounded-2xl p-3.5 border border-sky-500/30 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-extrabold text-sky-300">🗺️ Türkiye İl & İlçe Haritası</h2>
+                <p class="text-[11px] text-slate-400">Şehirleri aç, ilçelerine git, bit pazarlarını gez ve ilçe müzeleri kur!</p>
+              </div>
+              <span id="unlockedCitiesBadge" class="text-[10px] font-bold bg-slate-900 px-2 py-1 rounded-lg border border-slate-700 text-amber-300">1/81 İl</span>
+            </div>
+            <input id="citySearchInput" type="text" placeholder="İl ara... (örn: Ankara, İzmir, Antalya)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+            <div id="turkeyCitiesGrid" class="grid grid-cols-2 gap-2 max-h-64 overflow-y-auto pr-0.5"></div>
+          </div>
+
+          <!-- Selected City Districts & Museums Panel -->
+          <div id="selectedCityPanel" class="bg-slate-800/90 rounded-2xl p-3.5 border border-amber-500/30 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 id="selCityTitle" class="text-sm font-extrabold text-white">📍 İstanbul İlçeleri</h3>
+              <span id="selCityDistBadge" class="text-[10px] text-slate-400">3 İlçe</span>
+            </div>
+            <div id="cityDistrictsList" class="space-y-2"></div>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW 2: KARAVAN ATÖLYESİ -->
@@ -258,10 +344,12 @@
             <div>
               <span id="caravanTierBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Seviye 1</span>
               <h2 id="caravanName" class="text-base font-extrabold text-white mt-1">1988 Paslı Minibüs</h2>
+              <div id="caravanSpecsLine" class="text-[10px] text-slate-400 mt-0.5">Depo: 4 Eşya • Tank: 40L • Bakım: 120₺/gün</div>
             </div>
             <div class="text-right">
               <div class="text-[10px] text-slate-400">Tahmini Değer</div>
               <div id="caravanValue" class="text-base font-extrabold text-emerald-400">15.000 ₺</div>
+              <div id="caravanValueGain" class="text-[10px] font-bold text-amber-300">+0 ₺ artış</div>
             </div>
           </div>
 
@@ -341,20 +429,84 @@
         </div>
       </section>
 
-      <!-- VIEW 3: MÜŞTERİ & SATIŞ -->
+      <!-- VIEW 3: KARAVAN MEZATI (SADECE MEZATLA SATIŞ) -->
       <section id="viewShowroom" class="hidden space-y-4">
-        <div class="bg-slate-800/90 rounded-2xl p-4 border border-slate-700 card-glow space-y-3">
+        <div class="bg-slate-800/90 rounded-2xl p-4 border border-amber-500/40 card-glow space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold text-white">🤝 Karavan Pazarı & Müşteriler</h2>
+            <h2 class="text-base font-extrabold text-amber-400">🔨 Karavan Mezat Salonu</h2>
             <span id="showroomReadyBadge" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-700 text-slate-300">Hazırlanıyor</span>
           </div>
-          <p class="text-xs text-slate-400">Her müşterinin karakteri farklıdır: Koleksiyoncular cömerttir ama sabırsızlar hemen kalkar.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Karavanlar sadece açık artırma (mezat) ile satılır. Kabul edeceğin alt sınırı belirle; aynı araç her mezata çıkışında değer kaybeder!</p>
           <div id="showroomContent" class="space-y-3"></div>
+        </div>
+
+        <!-- Online Oyuncu-Oyuncuya Mezat Odası -->
+        <div class="bg-slate-800/90 rounded-2xl p-4 border border-sky-500/40 card-glow space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-extrabold text-sky-300">🌐 Online Oyuncu Mezatı</h2>
+              <p class="text-[11px] text-slate-400">Diğer oyuncularla karşılıklı eşya mezatı aç ve pey ver.</p>
+            </div>
+            <button id="refreshOnlineAuctionsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-white">🔄 Yenile</button>
+          </div>
+
+          <!-- Firebase Sync Config (Optional for cross-phone live play) -->
+          <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span id="onlineSyncStatus" class="font-bold text-amber-300">📡 Mod: Yerel / Aynı Cihaz (Firebase URL girilmedi)</span>
+            </div>
+            <div class="flex gap-1.5">
+              <input id="firebaseUrlInput" type="url" placeholder="https://proje-default-rtdb.firebaseio.com" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-[11px] text-white placeholder-slate-500 focus:outline-none focus:border-sky-500" />
+              <button id="saveFirebaseUrlBtn" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10px] font-bold">Bağla</button>
+            </div>
+          </div>
+
+          <!-- Post Item to Online Mezat -->
+          <div class="flex gap-2">
+            <select id="onlinePostSelect" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
+              <option value="">Envanterden eşya seç...</option>
+            </select>
+            <button id="postOnlineAuctionBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+              İlan Aç
+            </button>
+          </div>
+
+          <!-- Live Online Auctions List -->
+          <div id="onlineAuctionsList" class="space-y-2"></div>
         </div>
       </section>
 
-      <!-- VIEW 4: YETENEK & MÜZE -->
+      <!-- VIEW 4: PROFİL, BANKA, YETENEK & MÜZE -->
       <section id="viewProfile" class="hidden space-y-4">
+        <!-- Dedicated Profile Card -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl p-4 border border-amber-500/40 card-glow space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="profAvatar" class="w-12 h-12 rounded-2xl bg-slate-950 border-2 border-amber-400 flex items-center justify-center text-2xl">🧔</div>
+              <div>
+                <div id="profName" class="text-sm font-extrabold text-white">Esnaf</div>
+                <div id="profShop" class="text-xs text-amber-400 font-semibold">Garaj</div>
+                <div id="profUsername" class="text-[10px] text-slate-400 font-mono">@esnaf</div>
+              </div>
+            </div>
+            <button id="profEditBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-xs font-bold text-white">✏️ Düzenle</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center pt-1">
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800">
+              <div class="text-[9px] text-slate-400 uppercase">Rütbe</div>
+              <div id="profRank" class="text-[11px] font-bold text-amber-300 truncate">Çırak</div>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800">
+              <div class="text-[9px] text-slate-400 uppercase">Kredi Notu</div>
+              <div id="profCreditScore" class="text-xs font-extrabold text-sky-400">480</div>
+            </div>
+            <div class="bg-slate-950/70 rounded-xl p-2 border border-slate-800">
+              <div class="text-[9px] text-slate-400 uppercase">Günlük Gider</div>
+              <div id="profDailyCost" class="text-xs font-extrabold text-rose-400">-250 ₺</div>
+            </div>
+          </div>
+        </div>
+
         <!-- Skill Tree -->
         <div class="bg-slate-800/90 rounded-2xl p-4 border border-slate-700 card-glow space-y-3">
           <div class="flex items-center justify-between">
@@ -373,24 +525,36 @@
           <div id="staffList" class="space-y-2"></div>
         </div>
 
-        <!-- Esnaf Kredisi (Safety Net) -->
-        <div class="bg-slate-800/70 rounded-2xl p-3.5 border border-slate-700 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-bold text-emerald-300">🏦 Esnaf Kefalet Desteği</div>
-            <div id="loanStatusText" class="text-[11px] text-slate-400">Nakdin biterse 5.000 ₺ acil destek alabilirsin.</div>
+        <!-- Banka & Kredi Notu Sistemi -->
+        <div class="bg-slate-800/90 rounded-2xl p-4 border border-emerald-500/30 card-glow space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-extrabold text-emerald-300">🏦 Esnaf Bankası & Kredi</div>
+              <div id="bankScoreLabel" class="text-[11px] text-sky-300 font-semibold">Kredi Notu: 480 / 1900 (Orta)</div>
+            </div>
+            <button id="takeLoanBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">Kredi Çek</button>
           </div>
-          <button id="takeLoanBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">+5.000 ₺ Çek</button>
+          <div id="loanStatusText" class="text-[11px] text-slate-300 leading-snug">Kasadaki paranın %10'u kadar kredi çekebilirsin. İtibarın arttıkça faiz düşer!</div>
         </div>
 
-        <!-- Personal Museum -->
+        <!-- Personal Museum (with Sell Option) -->
         <div class="bg-slate-800/90 rounded-2xl p-4 border border-amber-500/30 card-glow space-y-3">
           <div class="flex items-center justify-between">
             <div>
               <h2 class="text-base font-bold text-amber-300">🏛️ Kişisel Antika Müzesi</h2>
-              <p class="text-[11px] text-slate-400">Nadir parçaları satmak yerine sergile, her gün pasif gelir ve prestij kazan.</p>
+              <p class="text-[11px] text-slate-400">Eserleri sergileyip günlük gelir alabilir veya dilediğinde nakite çevirebilirsin.</p>
             </div>
           </div>
           <div id="museumList" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Ultra-Rare Mythic Treasures Guide -->
+        <div class="bg-slate-800/90 rounded-2xl p-4 border border-purple-500/40 card-glow space-y-2.5">
+          <div>
+            <h2 class="text-base font-bold text-purple-300">🏆 Efsanevi Kayıp Hazineler</h2>
+            <p class="text-[11px] text-slate-400">Bu çok nadir eserler sadece uzak şehirlerde ve zorlu depo ihalelerinde nadiren çıkar. Bulduğunda rakiplerle savaşman gerekir!</p>
+          </div>
+          <div id="mythicGuideList" class="space-y-1.5"></div>
         </div>
 
         <!-- Stats & Reset -->
@@ -503,9 +667,15 @@
           <div id="polishRewardPreview" class="text-4xl select-none">🚐✨</div>
           <canvas id="polishCanvas" width="256" height="160" class="polish-canvas absolute inset-0 w-full h-full"></canvas>
         </div>
-        <div class="flex justify-between text-xs px-2">
-          <span class="text-slate-400">Temizlenen Alan:</span>
-          <span id="polishPctText" class="font-bold text-emerald-400">%0</span>
+        <div class="bg-slate-800/80 rounded-xl p-2.5 border border-slate-700 space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Temizlenen Alan:</span>
+            <span id="polishPctText" class="font-bold text-emerald-400">%0</span>
+          </div>
+          <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden">
+            <div id="polishProgressBar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+          </div>
+          <div id="polishValuePreview" class="text-[11px] font-bold text-amber-300">Tahmini Değer Artışı: +0 ₺</div>
         </div>
       </div>
     </div>
@@ -613,6 +783,42 @@
       </div>
     </div>
 
+    <!-- Live Mezat (Sell Auction) Modal -->
+    <div id="mezatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3.5">
+      <div class="modal-pop w-full max-w-md bg-slate-900 border border-amber-500/50 rounded-2xl p-4 space-y-3 shadow-2xl">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">🔨 Canlı Mezat Salonu</span>
+            <h3 id="mezatItemTitle" class="text-base font-extrabold text-white mt-1">Eşya</h3>
+          </div>
+          <button id="closeMezatBtn" type="button" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
+        </div>
+
+        <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Tahmini Piyasa Değeri:</span>
+            <span id="mezatEstVal" class="font-bold text-slate-200">0 ₺</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-slate-400">Güncel Mezat Teklifi:</span>
+            <span id="mezatCurrentBid" class="text-xl font-extrabold text-emerald-400">0 ₺</span>
+          </div>
+          <div class="text-[11px] text-amber-300 font-semibold" id="mezatBidderName">Alıcılar ısınıyor...</div>
+        </div>
+
+        <div id="mezatLog" class="h-28 overflow-y-auto bg-slate-950/60 rounded-xl p-2.5 border border-slate-800 space-y-1 text-xs text-slate-300"></div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="mezatNextRoundBtn" type="button" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+            📢 Yeni Teklif Bekle
+          </button>
+          <button id="mezatHammerBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+            🔨 Çekiç Vur ve Sat
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Bottom Navigation -->
     <nav class="fixed bottom-0 w-full max-w-md bg-slate-900/95 backdrop-blur border-t border-slate-800 grid grid-cols-5 z-40">
       <button id="navHome" type="button" class="tab-active py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold transition">
@@ -633,7 +839,7 @@
       </button>
       <button id="navProfile" type="button" class="py-2 flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400 transition">
         <span class="text-base leading-none">🏛️</span>
-        <span>Ustalık</span>
+        <span>Profil</span>
       </button>
     </nav>
 
@@ -699,6 +905,28 @@
       { id: 'collector', label: 'Koleksiyoncu', desc: 'Nadir parçaya bayılır', acceptMult: 0.78, patienceDrop: 25 }
     ];
 
+    const WEEKDAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+    function isWeekend() {
+      const idx = ((state.day || 1) - 1) % 7;
+      return idx === 5 || idx === 6; // Cumartesi veya Pazar
+    }
+
+    function isGrandMezatDay() {
+      return (state.day || 1) % 10 === 0;
+    }
+
+    function getWeekdayLabel() {
+      const idx = ((state.day || 1) - 1) % 7;
+      return WEEKDAYS[idx];
+    }
+
+    const MYTHIC_POOL = [
+      { baseId: 'myth_astrolabe', slot: 'fun', name: 'Osmanlı Denizci Usturlabı', icon: '🧭', category: 'antika', rarity: 'legendary', askPrice: 12000, trueValue: 26500, seller: 'Gizemli Yabancı', pitch: '"Yüzyıllardır sandıkta saklıydı, kolay kolay bırakmam!"', clueGood: '🏆 KAYIP HAZİNE: 17. yüzyıl orijinal pirinç usturlap!', clueFake: '⚠️ SAHTE KOPYA: Turistik döküm taklit!' },
+      { baseId: 'myth_vinyl', slot: 'fun', name: '1958 İlk Baskı Anadolu Plağı', icon: '💿', category: 'antika', rarity: 'legendary', askPrice: 9500, trueValue: 21000, seller: 'Antikacı Müjdat', pitch: '"Dünyada bilinen sadece 3 kopyası kaldı!"', clueGood: '🏆 KAYIP HAZİNE: Çiziksiz ilk baskı koleksiyon plağı!', clueFake: '⚠️ SAHTE KOPYA: Yeniden basılmış replika!' },
+      { baseId: 'myth_mirror', slot: 'decor', name: 'Saray İşi Gümüş Varak Ayna', icon: '🪞', category: 'antika', rarity: 'legendary', askPrice: 14000, trueValue: 31000, seller: 'Gizemli Yabancı', pitch: '"Bunu almak için servet ödemen lazım!"', clueGood: '🏆 KAYIP HAZİNE: Gerçek gümüş işçilikli saray eseri!', clueFake: '⚠️ SAHTE KOPYA: Boyalı alüminyum çerçeve!' }
+    ];
+
     const SLOT_DEFS = [
       { id: 'energy', label: 'Enerji', icon: '⚡' },
       { id: 'kitchen', label: 'Mutfak', icon: '🍳' },
@@ -721,11 +949,111 @@
       { baseId: 'watch', slot: 'fun', name: '1920 Köstekli Altın Saat', icon: '🕰️', category: 'antika', rarity: 'legendary', askPrice: 4200, trueValue: 9800, seller: 'Gizemli Yabancı', pitch: '"Acil nakit lazım, değerini bilene..."', clueGood: '✨ EFSANEVİ: Orijinal İsviçre mekanizması, paha biçilmez!', clueFake: '⚠️ DİKKAT: Sarı kaplama teneke saat!' }
     ];
 
-    const DISTRICTS = [
-      { id: 'esenler', name: 'Esenler Bit Pazarı', short: 'Esenler', minRep: 0, entryFee: 0, priceMult: 1.0, rarityBoost: 0, desc: 'Ucuz hurda ve temel parçalar' },
-      { id: 'kadikoy', name: 'Kadıköy Vintage Pazarı', short: 'Kadıköy', minRep: 40, entryFee: 500, priceMult: 1.45, rarityBoost: 0.25, desc: 'Nadir retro ve antika eşyalar' },
-      { id: 'bebek', name: 'Bebek Koleksiyon Garajı', short: 'Bebek', minRep: 110, entryFee: 1500, priceMult: 2.1, rarityBoost: 0.5, desc: 'Efsanevi lüks parçalar ve antikalar' }
+    const RAW_81_PROVINCES = [
+      ['Adana','Akdeniz',1,10,52,['Seyhan','Çukurova','Yüreğir']],
+      ['Adıyaman','Güneydoğu',3,15,64,['Merkez','Kahta','Besni']],
+      ['Afyonkarahisar','Ege',2,12,38,['Merkez','Sandıklı','Bolvadin']],
+      ['Ağrı','Doğu Anadolu',5,22,85,['Merkez','Doğubayazıt','Patnos']],
+      ['Amasya','Karadeniz',3,14,48,['Merkez','Merzifon','Suluova']],
+      ['Ankara','İç Anadolu',2,12,34,['Ulus','Çankaya','Kızılay']],
+      ['Antalya','Akdeniz',3,16,45,['Kaleiçi','Konyaaltı','Kaş']],
+      ['Artvin','Karadeniz',5,20,78,['Merkez','Hopa','Arhavi']],
+      ['Aydın','Ege',3,14,44,['Efeler','Kuşadası','Didim']],
+      ['Balıkesir','Marmara',2,10,28,['Karesi','Ayvalık','Bandırma']],
+      ['Bilecik','Marmara',2,9,24,['Merkez','Bozüyük','Söğüt']],
+      ['Bingöl','Doğu Anadolu',5,20,76,['Merkez','Genç','Solhan']],
+      ['Bitlis','Doğu Anadolu',5,21,80,['Merkez','Tatvan','Ahlat']],
+      ['Bolu','Karadeniz',2,10,25,['Merkez','Gerede','Mudurnu']],
+      ['Burdur','Akdeniz',3,13,44,['Merkez','Bucak','Gölhisar']],
+      ['Bursa','Marmara',1,8,20,['Osmangazi','Nilüfer','Cumalıkızık']],
+      ['Çanakkale','Marmara',2,11,30,['Merkez','Bozcaada','Gelibolu']],
+      ['Çankırı','İç Anadolu',3,13,42,['Merkez','Çerkeş','Ilgaz']],
+      ['Çorum','Karadeniz',3,14,46,['Merkez','Sungurlu','Osmancık']],
+      ['Denizli','Ege',3,14,46,['Pamukkale','Merkezefendi','Buldan']],
+      ['Diyarbakır','Güneydoğu',4,19,70,['Sur','Bağlar','Kayapınar']],
+      ['Edirne','Marmara',2,10,26,['Merkez','Keşan','Uzunköprü']],
+      ['Elazığ','Doğu Anadolu',4,18,68,['Merkez','Keban','Harput']],
+      ['Erzincan','Doğu Anadolu',4,18,66,['Merkez','Kemaliye','Üzümlü']],
+      ['Erzurum','Doğu Anadolu',5,20,75,['Yakutiye','Palandöken','Oltu']],
+      ['Eskişehir','İç Anadolu',2,11,28,['Odunpazarı','Tepebaşı','Sivrihisar']],
+      ['Gaziantep','Güneydoğu',4,18,62,['Şahinbey','Şehitkamil','Zeugma']],
+      ['Giresun','Karadeniz',4,16,58,['Merkez','Bulancak','Görele']],
+      ['Gümüşhane','Karadeniz',4,17,62,['Merkez','Kelkit','Torul']],
+      ['Hakkari','Doğu Anadolu',6,25,92,['Merkez','Yüksekova','Şemdinli']],
+      ['Hatay','Akdeniz',4,17,60,['Antakya','İskenderun','Defne']],
+      ['Isparta','Akdeniz',3,13,44,['Merkez','Eğirdir','Yalvaç']],
+      ['Mersin','Akdeniz',3,15,54,['Yenişehir','Tarsus','Silifke']],
+      ['İstanbul','Marmara',1,0,6,['Esenler','Kadıköy','Bebek']],
+      ['İzmir','Ege',2,13,38,['Kemeraltı','Alsancak','Urla']],
+      ['Kars','Doğu Anadolu',5,22,84,['Merkez','Sarıkamış','Kağızman']],
+      ['Kastamonu','Karadeniz',3,14,44,['Merkez','İnebolu','Tosya']],
+      ['Kayseri','İç Anadolu',3,15,50,['Melikgazi','Kocasinan','Talas']],
+      ['Kırklareli','Marmara',2,10,24,['Merkez','Lüleburgaz','Vize']],
+      ['Kırşehir','İç Anadolu',3,13,45,['Merkez','Kaman','Mucur']],
+      ['Kocaeli','Marmara',1,7,14,['İzmit','Gebze','Kartepe']],
+      ['Konya','İç Anadolu',3,14,44,['Meram','Selçuklu','Karatay']],
+      ['Kütahya','Ege',2,11,32,['Merkez','Tavşanlı','Simav']],
+      ['Malatya','Doğu Anadolu',4,18,65,['Battalgazi','Yeşilyurt','Darende']],
+      ['Manisa','Ege',2,12,36,['Yunusemre','Akhisar','Salihli']],
+      ['Kahramanmaraş','Akdeniz',4,17,60,['Onikişubat','Dulkadiroğlu','Elbistan']],
+      ['Mardin','Güneydoğu',5,21,74,['Artuklu','Midyat','Nusaybin']],
+      ['Muğla','Ege',4,18,58,['Bodrum','Fethiye','Marmaris']],
+      ['Muş','Doğu Anadolu',5,21,78,['Merkez','Malazgirt','Bulanık']],
+      ['Nevşehir','İç Anadolu',3,16,50,['Ürgüp','Göreme','Avanos']],
+      ['Niğde','İç Anadolu',3,15,48,['Merkez','Bor','Ulukışla']],
+      ['Ordu','Karadeniz',4,16,56,['Altınordu','Ünye','Fatsa']],
+      ['Rize','Karadeniz',4,18,66,['Merkez','Çayeli','Ardeşen']],
+      ['Sakarya','Marmara',1,7,16,['Adapazarı','Sapanca','Serdivan']],
+      ['Samsun','Karadeniz',3,15,48,['İlkadım','Atakum','Bafra']],
+      ['Siirt','Güneydoğu',5,21,78,['Merkez','Kurtalan','Tillo']],
+      ['Sinop','Karadeniz',3,15,46,['Merkez','Gerze','Boyabat']],
+      ['Sivas','İç Anadolu',4,17,58,['Merkez','Divriği','Kangal']],
+      ['Tekirdağ','Marmara',1,7,18,['Süleymanpaşa','Çorlu','Şarköy']],
+      ['Tokat','Karadeniz',3,15,50,['Merkez','Erbaa','Niksar']],
+      ['Trabzon','Karadeniz',4,17,60,['Ortahisar','Akçaabat','Uzungöl']],
+      ['Tunceli','Doğu Anadolu',5,20,72,['Merkez','Ovacık','Pertek']],
+      ['Şanlıurfa','Güneydoğu',4,19,68,['Haliliye','Eyyübiye','Halfeti']],
+      ['Uşak','Ege',2,12,36,['Merkez','Banaz','Eşme']],
+      ['Van','Doğu Anadolu',5,23,86,['İpekyolu','Edremit','Erciş']],
+      ['Yozgat','İç Anadolu',3,14,46,['Merkez','Sorgun','Yerköy']],
+      ['Zonguldak','Karadeniz',2,11,30,['Merkez','Ereğli','Safranbolu']],
+      ['Aksaray','İç Anadolu',3,14,46,['Merkez','Ortaköy','Güzelyurt']],
+      ['Bayburt','Karadeniz',4,18,64,['Merkez','Aydıntepe','Demirözü']],
+      ['Karaman','İç Anadolu',3,15,48,['Merkez','Ermenek','Ayrancı']],
+      ['Kırıkkale','İç Anadolu',2,12,38,['Merkez','Yahşihan','Keskin']],
+      ['Batman','Güneydoğu',5,20,74,['Merkez','Hasankeyf','Kozluk']],
+      ['Şırnak','Güneydoğu',6,24,88,['Merkez','Cizre','Silopi']],
+      ['Bartın','Karadeniz',2,11,32,['Merkez','Amasra','Ulus']],
+      ['Ardahan','Doğu Anadolu',5,23,86,['Merkez','Çıldır','Göle']],
+      ['Iğdır','Doğu Anadolu',5,24,90,['Merkez','Tuzluca','Aralık']],
+      ['Yalova','Marmara',1,6,14,['Merkez','Termal','Çınarcık']],
+      ['Karabük','Karadeniz',2,11,30,['Merkez','Safranbolu','Yenice']],
+      ['Kilis','Güneydoğu',4,18,62,['Merkez','Elbeyli','Musabeyli']],
+      ['Osmaniye','Akdeniz',3,16,56,['Merkez','Kadirli','Düziçi']],
+      ['Düzce','Karadeniz',2,9,22,['Merkez','Akçakoca','Gölyaka']]
     ];
+
+    const TURKEY_CITIES = RAW_81_PROVINCES.map(([name, region, minLevel, costK, baseKm, dists]) => {
+      const id = name.toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]/g,'');
+      const unlockCost = costK === 0 ? 0 : costK * 950;
+      return {
+        id, name, region, minLevel, unlockCost, baseKm,
+        districts: dists.map((dn, i) => ({
+          id: `${id}_${i}`,
+          name: dn,
+          distKm: baseKm + i * 4,
+          priceMult: Number((1.0 + (minLevel - 1) * 0.22 + i * 0.14).toFixed(2)),
+          rarityBoost: Number(Math.min(0.65, (minLevel - 1) * 0.1 + i * 0.08).toFixed(2)),
+          museumCost: 4200 + minLevel * 1200 + i * 900,
+          desc: `${dn} Bit Pazarı & İlçe Müzesi`
+        }))
+      };
+    });
+
+    function getAllDistricts() {
+      return TURKEY_CITIES.flatMap(c => c.districts.map(d => ({ ...d, cityId: c.id, cityName: c.name, minRep: c.minRep })));
+    }
+    const DISTRICTS = TURKEY_CITIES[0].districts.map(d => ({ ...d, cityId: 'istanbul', cityName: 'İstanbul', minRep: 0, short: d.name, entryFee: 0 }));
 
     const REP_RANKS = [
       { min: 0, title: 'Çırak Eskici' },
@@ -735,11 +1063,11 @@
     ];
 
     const CARAVAN_TIERS = [
-      { tier: 1, name: '1988 Paslı Minibüs', minRep: 0, buyCost: 0, baseCost: 0, baseVal: 9000, color: '#64748b' },
-      { tier: 2, name: '1996 Çekme Karavan', minRep: 30, buyCost: 6500, baseCost: 6500, baseVal: 19500, color: '#0ea5e9' },
-      { tier: 3, name: '2008 Moto-Karavan', minRep: 75, buyCost: 14000, baseCost: 14000, baseVal: 34000, color: '#f59e0b' },
-      { tier: 4, name: '2016 Ekspedisyon Kamyoneti', minRep: 130, buyCost: 24000, baseCost: 24000, baseVal: 52000, color: '#a855f7' },
-      { tier: 5, name: 'Lüks Off-Road Villa Karavan', minRep: 200, buyCost: 40000, baseCost: 40000, baseVal: 82000, color: '#10b981' }
+      { tier: 1, name: '1988 Paslı Minibüs', minLevel: 1, buyCost: 0, baseCost: 0, baseVal: 9000, maxCargo: 4, maxFuel: 40, fuelPerKm: 0.7, dailyMaint: 120, color: '#64748b' },
+      { tier: 2, name: '1996 Çekme Karavan', minLevel: 2, buyCost: 9500, baseCost: 9500, baseVal: 19500, maxCargo: 7, maxFuel: 60, fuelPerKm: 0.65, dailyMaint: 200, color: '#0ea5e9' },
+      { tier: 3, name: '2008 Moto-Karavan', minLevel: 3, buyCost: 22000, baseCost: 22000, baseVal: 34000, maxCargo: 10, maxFuel: 85, fuelPerKm: 0.58, dailyMaint: 320, color: '#f59e0b' },
+      { tier: 4, name: '2016 Ekspedisyon Kamyoneti', minLevel: 4, buyCost: 42000, baseCost: 42000, baseVal: 52000, maxCargo: 14, maxFuel: 115, fuelPerKm: 0.52, dailyMaint: 450, color: '#a855f7' },
+      { tier: 5, name: 'Lüks Off-Road Villa Karavan', minLevel: 6, buyCost: 75000, baseCost: 75000, baseVal: 82000, maxCargo: 20, maxFuel: 150, fuelPerKm: 0.45, dailyMaint: 620, color: '#10b981' }
     ];
 
     const BUYER_POOL = [
@@ -753,6 +1081,13 @@
     const STAFF_DEF = [
       { id: 'apprentice', name: 'Çırak Arda', icon: '🧹', cost: 4500, dailyWage: 250, desc: 'Her gün otomatik +%10 karavan temizliği ve +2 İtibar.' },
       { id: 'mechanic', name: 'Tamirci Hasan', icon: '🔧', cost: 9000, dailyWage: 450, desc: 'Her gün ekstra +650 ₺ yan tamir geliri kazandırır.' }
+    ];
+
+    const VIP_ORDERS = [
+      { id: 'vip1', buyer: 'Dağcı Kerem', needSlot: 'energy', needBaseId: 'stove', minClean: 75, bonus: 4000, text: 'Dağcı Kerem: "İçinde Döküm Kamp Sobası olan, en az %75 temiz bir karavan hazırla!"' },
+      { id: 'vip2', buyer: 'Gezgin Melis', needSlot: 'energy', needBaseId: 'solar', minClean: 75, bonus: 3800, text: 'Gezgin Melis: "Güneş Paneli Seti takılı, %75+ temiz bir karavan arıyorum!"' },
+      { id: 'vip3', buyer: 'Gurme Selin', needSlot: 'kitchen', needBaseId: 'coffee', minClean: 80, bonus: 4500, text: 'Gurme Selin: "İtalyan Espresso Makinesi olan, pırıl pırıl (%80+) bir karavana ekstra öderim!"' },
+      { id: 'vip4', buyer: 'Müzisyen Deniz', needSlot: 'fun', needBaseId: 'radio', minClean: 70, bonus: 3500, text: 'Müzisyen Deniz: "Lambalı Vintage Radyo takılı, bakımlı (%70+) bir retro karavan istiyorum!"' }
     ];
 
     const QUESTS_DEF = [
@@ -790,7 +1125,7 @@
             effect: (s) => {
               if (s.money < 1200) return 'Yeterli paran yok!';
               s.money -= 1200;
-              const tpl = ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+              const tpl = (Math.random() < 0.14) ? MYTHIC_POOL[Math.floor(Math.random() * MYTHIC_POOL.length)] : ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
               s.inventory.push({ id: 'itm_' + Date.now(), ...tpl, isFake: false, restored: false, paid: 1200 });
               return `Sandıktan ${tpl.icon} ${tpl.name} çıktı!`;
             }
@@ -803,8 +1138,13 @@
     // --- State ---
     const DEFAULT_STATE = {
       profile: { onboarded: false, name: 'Esnaf', shopName: 'Karavan & Bit Pazarı', avatar: '🧔', starterClass: 'tongue' },
-      money: 15000,
-      prestige: 10,
+      money: 6500,
+      level: 1,
+      xp: 0,
+      prestige: 15,
+      caravanAuctionAttempts: 0,
+      score: 0,
+      lastAction: 'Yeni dükkan açtı',
       skillPoints: 1,
       skills: { eye: 0, tongue: 0, craft: 0 },
       day: 1,
@@ -812,16 +1152,24 @@
       lastTickMs: Date.now(),
       soldCount: 0,
       totalProfit: 0,
-      activeDistrictId: 'esenler',
+      activeCityId: 'istanbul',
+      activeDistrictId: 'istanbul_0',
+      unlockedCities: ['istanbul'],
+      districtMuseums: {},
+      cityOffers: [],
       unlockedCaravans: [0],
       caravanTierIndex: 0,
+      fuel: 40,
+      isStranded: false,
       caravanClean: 25,
       caravanPaint: '#64748b',
       installedItems: [],
       inventory: [],
       museum: [],
+      foundMythics: [],
       staff: { apprentice: false, mechanic: false },
       loanDebt: 0,
+      vipOrderIndex: 0,
       quests: { q_buy2: 0, q_sell1: 0, q_combo: 0 },
       questsClaimed: {},
       marketItems: [],
@@ -865,11 +1213,14 @@
         installedItems: Array.isArray(parsed.installedItems) ? parsed.installedItems : [],
         inventory: Array.isArray(parsed.inventory) ? parsed.inventory : [],
         museum: Array.isArray(parsed.museum) ? parsed.museum : [],
-        marketItems: Array.isArray(parsed.marketItems) && parsed.marketItems.length ? parsed.marketItems : generateMarketItems(parsed.activeDistrictId || 'esenler')
+        unlockedCities: Array.isArray(parsed.unlockedCities) && parsed.unlockedCities.length ? parsed.unlockedCities : ['istanbul'],
+        districtMuseums: { ...(parsed.districtMuseums || {}) },
+        cityOffers: Array.isArray(parsed.cityOffers) ? parsed.cityOffers : [],
+        marketItems: Array.isArray(parsed.marketItems) && parsed.marketItems.length ? parsed.marketItems : generateMarketItems(parsed.activeDistrictId || 'istanbul_0')
       };
       const now = Date.now();
       const diffSec = Math.max(0, Math.floor((now - (merged.lastTickMs || now)) / 1000));
-      const dayLen = 150;
+      const dayLen = 180;
       if (diffSec > 20) {
         const total = merged.dayElapsedSec + diffSec;
         const daysPassed = Math.floor(total / dayLen);
@@ -893,8 +1244,24 @@
         }
       }
       const init = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      init.marketItems = generateMarketItems('esenler');
+      init.marketItems = generateMarketItems('istanbul_0');
       return init;
+    }
+
+    let _cloudSyncTimer = null;
+    function syncAccountToCloud(username, password, data) {
+      const fb = getFirebaseUrl();
+      if (!fb || !username) return;
+      clearTimeout(_cloudSyncTimer);
+      _cloudSyncTimer = setTimeout(async () => {
+        try {
+          await fetch(`${fb}/accounts/${username}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password, data })
+          });
+        } catch (e) {}
+      }, 1800);
     }
 
     function saveState() {
@@ -906,15 +1273,23 @@
           if (accounts[activeUser]) {
             accounts[activeUser].data = state;
             setAccountsMap(accounts);
+            syncAccountToCloud(activeUser, accounts[activeUser].password, state);
           }
         }
       } catch (e) {}
     }
 
     function generateMarketItems(distId) {
-      const dId = distId || (state && state.activeDistrictId) || 'esenler';
-      const dist = DISTRICTS.find(d => d.id === dId) || DISTRICTS[0];
-      const pool = [...ITEM_POOL].sort((a, b) => {
+      const allD = getAllDistricts();
+      const dId = distId || (state && state.activeDistrictId) || 'istanbul_0';
+      const dist = allD.find(d => d.id === dId) || allD[0];
+      const combinedPool = [...ITEM_POOL];
+      // Mythic items appear rarely in advanced districts (rarityBoost >= 0.2)
+      if (dist.rarityBoost >= 0.2 && Math.random() < 0.28 + dist.rarityBoost * 0.25) {
+        const mItem = MYTHIC_POOL[Math.floor(Math.random() * MYTHIC_POOL.length)];
+        combinedPool.unshift(mItem);
+      }
+      const pool = combinedPool.sort((a, b) => {
         const score = (x) => (x.rarity === 'legendary' ? 3 : x.rarity === 'epic' ? 2 : x.rarity === 'rare' ? 1 : 0);
         return (Math.random() - 0.5) + (score(b) - score(a)) * dist.rarityBoost;
       }).slice(0, 3);
@@ -944,6 +1319,30 @@
       });
     }
 
+    function generateCityOffers() {
+      const unlocked = (state && state.unlockedCities) ? state.unlockedCities : ['istanbul'];
+      const candidates = TURKEY_CITIES.filter(c => unlocked.includes(c.id));
+      const poolCities = candidates.length ? candidates : [TURKEY_CITIES[0]];
+      const offers = [];
+      for (let i = 0; i < 2; i++) {
+        const city = poolCities[Math.floor(Math.random() * poolCities.length)];
+        const dist = city.districts[Math.floor(Math.random() * city.districts.length)];
+        const tpl = ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+        const bonusPrice = Math.round((tpl.trueValue * dist.priceMult * (1.28 + Math.random() * 0.22)) / 50) * 50;
+        offers.push({
+          id: 'c_off_' + Date.now() + '_' + i,
+          cityName: city.name,
+          distName: dist.name,
+          baseId: tpl.baseId,
+          itemName: tpl.name,
+          itemIcon: tpl.icon,
+          offerPrice: bonusPrice,
+          fulfilled: false
+        });
+      }
+      return offers;
+    }
+
     function formatTL(num) {
       return Number(num).toLocaleString('tr-TR') + ' ₺';
     }
@@ -968,6 +1367,48 @@
       return 1.4 + state.skills.craft * 0.15;
     }
 
+    function getCreditScore() {
+      return Math.min(1900, 350 + state.prestige * 8 + state.soldCount * 35);
+    }
+
+    function getCreditGrade(score) {
+      if (score >= 1400) return { label: 'Mükemmel', interest: 0.05 };
+      if (score >= 950) return { label: 'Çok İyi', interest: 0.08 };
+      if (score >= 600) return { label: 'İyi', interest: 0.12 };
+      return { label: 'Orta', interest: 0.18 };
+    }
+
+    function getLoanLimit() {
+      // Kasadaki tutarın %10'u + düşük bakiye için küçük taban
+      return Math.max(1000, Math.round(state.money * 0.10));
+    }
+
+    function getCaravanTier() {
+      return CARAVAN_TIERS[state.caravanTierIndex] || CARAVAN_TIERS[0];
+    }
+
+    function getDailyBreakdown() {
+      const cTier = getCaravanTier();
+      const rent = 220 + state.caravanTierIndex * 130;
+      const personal = 180 + Math.floor(state.prestige / 50) * 40; // Bireysel ihtiyaçlar (yemek, su, yaşam)
+      const caravanMaint = cTier.dailyMaint || 120;
+      const wages = (state.staff && state.staff.apprentice ? 250 : 0) + (state.staff && state.staff.mechanic ? 450 : 0);
+      const loanPay = state.loanDebt > 0 ? Math.min(state.loanDebt, Math.max(300, Math.round(state.loanDebt * 0.2))) : 0;
+      const expense = rent + personal + caravanMaint + wages + loanPay;
+      const distMuseumCount = Object.keys(state.districtMuseums || {}).length;
+      const distMuseumItems = Object.values(state.districtMuseums || {}).reduce((s, arr) => s + (Array.isArray(arr) ? arr.length : 0), 0);
+      const museumInc = state.museum.length * 320 + distMuseumCount * 220 + distMuseumItems * 260;
+      const mechInc = state.staff && state.staff.mechanic ? 650 : 0;
+      const income = museumInc + mechInc;
+      return { rent, personal, caravanMaint, wages, loanPay, expense, income };
+    }
+
+    function isVipOrderSatisfied() {
+      const ord = VIP_ORDERS[state.vipOrderIndex % VIP_ORDERS.length];
+      const hasItem = state.installedItems.some(i => i.baseId === ord.needBaseId);
+      return state.caravanClean >= ord.minClean && hasItem;
+    }
+
     function isFullCombo() {
       const filled = new Set(state.installedItems.map(i => i.slot));
       return SLOT_DEFS.every(s => filled.has(s.id));
@@ -989,22 +1430,16 @@
       state.day += 1;
       state.dayElapsedSec = 0;
       state.marketItems = generateMarketItems();
-      const museumIncome = state.museum.length * 350;
-      const mechIncome = state.staff && state.staff.mechanic ? 650 : 0;
-      const rentCost = 250 + state.caravanTierIndex * 150;
-      const wageCost = (state.staff && state.staff.apprentice ? 250 : 0) + (state.staff && state.staff.mechanic ? 450 : 0);
-      let loanPay = 0;
-      if (state.loanDebt > 0) {
-        loanPay = Math.min(state.loanDebt, 600);
-        state.loanDebt -= loanPay;
-      }
+      state.cityOffers = generateCityOffers();
+      const br = getDailyBreakdown();
+      if (br.loanPay > 0) state.loanDebt = Math.max(0, state.loanDebt - br.loanPay);
       if (state.staff && state.staff.apprentice) {
         state.caravanClean = Math.min(100, state.caravanClean + 10);
         state.prestige += 2;
       }
-      const netDaily = museumIncome + mechIncome - rentCost - wageCost - loanPay;
+      const netDaily = br.income - br.expense;
       state.money = Math.max(0, state.money + netDaily);
-      if (museumIncome > 0) state.prestige += state.museum.length * 3;
+      if (state.museum.length > 0) state.prestige += state.museum.length * 3;
       if (Math.random() > 0.35) {
         const ev = RANDOM_EVENTS[Math.floor(Math.random() * RANDOM_EVENTS.length)];
         state.activeEvent = { text: ev.text, actions: ev.actions.map(a => ({ label: a.label })) };
@@ -1017,7 +1452,7 @@
     }
 
     function updateDayClockUI() {
-      const dayLen = 150;
+      const dayLen = 180;
       const pct = Math.min(100, (state.dayElapsedSec / dayLen) * 100);
       const rem = Math.max(0, dayLen - state.dayElapsedSec);
 
@@ -1026,7 +1461,8 @@
       const hh = String(8 + Math.floor(totalMins / 60)).padStart(2, '0');
       const mm = String(totalMins % 60).padStart(2, '0');
 
-      document.getElementById('hudDay').textContent = `Gün ${state.day}`;
+      const wknd = isWeekend();
+      document.getElementById('hudDay').textContent = `Gün ${state.day} • ${getWeekdayLabel()}${wknd ? ' (H.Sonu)' : ''}`;
       document.getElementById('hudClock').textContent = `${hh}:${mm}`;
       document.getElementById('dayPhaseIcon').textContent = (8 + Math.floor(totalMins / 60)) >= 19 ? '🌙' : '☀️';
       document.getElementById('dayProgressBar').style.width = `${pct}%`;
@@ -1037,7 +1473,7 @@
     }
 
     setInterval(() => {
-      const dayLen = 150;
+      const dayLen = 180;
       state.dayElapsedSec += 1;
       if (state.dayElapsedSec >= dayLen) {
         advanceDayAuto();
@@ -1050,6 +1486,7 @@
     // --- Rendering ---
     function renderAll() {
       renderHUD();
+      syncPlayerLeaderboard();
       updateDayClockUI();
       renderHome();
       renderEvent();
@@ -1064,9 +1501,21 @@
       document.getElementById('hudMoney').textContent = formatTL(state.money);
       const prof = state.profile || DEFAULT_STATE.profile;
       document.getElementById('hudShopName').textContent = prof.shopName;
-      document.getElementById('hudPrestige').textContent = '⭐ ' + state.prestige;
+      document.getElementById('hudPrestige').textContent = `Sv.${state.level || 1} • 🤝${state.prestige}`;
       document.getElementById('hudSkillPts').textContent = '⚡ ' + state.skillPoints + ' SP';
-      document.getElementById('timeModeExplain').textContent = 'Otomatik Akış: Her 2.5 dakikada 1 gün';
+      const br = getDailyBreakdown();
+      document.getElementById('hudDailyExpense').textContent = `📉 Günlük Gider: -${formatTL(br.expense)}`;
+      document.getElementById('hudDailyIncome').textContent = `📈 Gelir: +${formatTL(br.income)}`;
+      const remMezat = 10 - ((state.day || 1) % 10);
+      document.getElementById('hudMezatCountdown').textContent = isGrandMezatDay() ? '🔨 BÜYÜK MEZAT AÇIK!' : `🔨 Mezat: ${remMezat} gün`;
+      const cTier = getCaravanTier();
+      const curFuel = Math.round(state.fuel ?? cTier.maxFuel);
+      document.getElementById('hudFuelText').textContent = `⛽ ${curFuel}/${cTier.maxFuel} L`;
+      document.getElementById('hudCargoText').textContent = `📦 Depo: ${state.inventory.length}/${cTier.maxCargo}`;
+      const allD2 = getAllDistricts();
+      const dObj = allD2.find(d => d.id === state.activeDistrictId) || allD2[0];
+      document.getElementById('hudLocationTag').textContent = state.isStranded ? '🚨 Yolda!' : `${dObj.cityName}/${dObj.name}`;
+      document.getElementById('timeModeExplain').textContent = 'Otomatik Akış: Her 3 dakikada 1 gün';
     }
 
     function renderEvent() {
@@ -1098,7 +1547,129 @@
       });
     }
 
-    function getRankInfo(rep) {
+    const RARITY_POINTS = { common: 10, rare: 30, epic: 75, legendary: 200 };
+
+    function addScore(pts, actionText) {
+      state.score = (state.score || 0) + pts;
+      if (actionText) state.lastAction = actionText;
+    }
+
+    async function syncPlayerLeaderboard() {
+      const prof = state.profile || {};
+      if (!prof.onboarded || !prof.username) return;
+      const allD = getAllDistricts();
+      const dist = allD.find(d => d.id === state.activeDistrictId) || allD[0];
+      const entry = {
+        username: prof.username,
+        name: prof.name || prof.username,
+        shopName: prof.shopName || 'Garaj',
+        avatar: prof.avatar || '🧔',
+        score: state.score || 0,
+        level: state.level || 1,
+        money: state.money || 0,
+        location: `${dist.cityName}/${dist.name}`,
+        lastAction: state.lastAction || 'Pazarda dolaşıyor',
+        updatedAt: Date.now()
+      };
+      const fb = getFirebaseUrl();
+      if (fb) {
+        try {
+          await fetch(`${fb}/leaderboard/${prof.username}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(entry)
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function renderLeaderboard() {
+      const listEl = document.getElementById('leaderboardList');
+      if (!listEl) return;
+      let entries = [];
+      const fb = getFirebaseUrl();
+      if (fb) {
+        try {
+          const res = await fetch(`${fb}/leaderboard.json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data) entries = Object.values(data);
+          }
+        } catch (e) {}
+      }
+      if (entries.length === 0) {
+        // Fallback to local accounts on this device
+        const accounts = getAccountsMap();
+        const allD = getAllDistricts();
+        Object.values(accounts).forEach(acc => {
+          if (acc && acc.data && acc.data.profile) {
+            const d = acc.data;
+            const dist = allD.find(x => x.id === d.activeDistrictId) || allD[0];
+            entries.push({
+              username: d.profile.username,
+              name: d.profile.name,
+              shopName: d.profile.shopName,
+              avatar: d.profile.avatar || '🧔',
+              score: d.score || 0,
+              level: d.level || 1,
+              money: d.money || 0,
+              location: `${dist.cityName}/${dist.name}`,
+              lastAction: d.lastAction || 'Dükkanda'
+            });
+          }
+        });
+      }
+
+      entries.sort((a, b) => (b.score || 0) - (a.score || 0));
+      listEl.innerHTML = '';
+      if (entries.length === 0) {
+        listEl.innerHTML = '<div class="text-center text-[11px] text-slate-500 py-2">Henüz sıralamada oyuncu yok.</div>';
+        return;
+      }
+
+      const myUser = state.profile && state.profile.username;
+      entries.forEach((ent, idx) => {
+        const isMe = ent.username === myUser;
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const row = document.createElement('div');
+        row.className = `p-2 rounded-xl border flex items-center justify-between gap-2 ${isMe ? 'bg-amber-500/15 border-amber-500/50' : 'bg-slate-900/80 border-slate-800'}`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-sm font-extrabold w-6 text-center shrink-0">${medal}</span>
+            <span class="text-lg shrink-0">${ent.avatar || '🧔'}</span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold text-white truncate">${ent.name} <span class="text-[10px] font-normal text-amber-300">(${ent.shopName})</span></div>
+              <div class="text-[9px] text-slate-400 truncate">Sv.${ent.level} • ${ent.location} • ${formatTL(ent.money)}</div>
+              <div class="text-[9px] text-sky-300 truncate">Son: ${ent.lastAction}</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs font-extrabold text-amber-400">${ent.score || 0} P</div>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function gainXP(amount) {
+      state.xp = (state.xp || 0) + amount;
+      let needed = (state.level || 1) * 280;
+      while (state.xp >= needed) {
+        state.xp -= needed;
+        state.level = (state.level || 1) + 1;
+        state.skillPoints = (state.skillPoints || 0) + 1;
+        needed = state.level * 280;
+        showToast(`🎉 Seviye Atladın! Yeni Seviye: Sv.${state.level} (+1 Yetenek Puanı)`);
+      }
+    }
+
+    function getRankInfo(lvl) {
+      const titles = ['Çırak Eskici', 'Semt Esnafı', 'Usta Antikacı', 'Bölge Tüccarı', 'Karavan Baronu', 'Türkiye Efsanesi'];
+      const idx = Math.min(titles.length - 1, Math.max(0, (lvl || 1) - 1));
+      return { cur: { title: titles[idx] }, next: null };
+    }
+
+    function _unusedGetRankInfo(rep) {
       let cur = REP_RANKS[0];
       let next = REP_RANKS[1];
       for (let i = 0; i < REP_RANKS.length; i++) {
@@ -1111,29 +1682,56 @@
     }
 
     function renderHome() {
-      const { cur, next } = getRankInfo(state.prestige);
+      const { cur } = getRankInfo(state.level || 1);
       const prof = state.profile || DEFAULT_STATE.profile;
       document.getElementById('homePlayerName').textContent = prof.name;
       document.getElementById('homeAvatarIcon').textContent = prof.avatar;
       document.getElementById('homeRankTitle').textContent = `${cur.title} • ${prof.shopName}`;
-      if (next) {
-        const pct = Math.min(100, Math.round(((state.prestige - cur.min) / (next.min - cur.min)) * 100));
-        document.getElementById('homeRepProgressText').textContent = `${state.prestige} / ${next.min} ⭐ (${next.title})`;
-        document.getElementById('homeRepBar').style.width = `${pct}%`;
-      } else {
-        document.getElementById('homeRepProgressText').textContent = `${state.prestige} ⭐ (Zirve!)`;
-        document.getElementById('homeRepBar').style.width = '100%';
-      }
+      const needXp = (state.level || 1) * 280;
+      const pct = Math.min(100, Math.round(((state.xp || 0) / needXp) * 100));
+      document.getElementById('homeRepProgressText').textContent = `Sv.${state.level || 1} (${state.xp || 0} / ${needXp} XP • İtibar: ${state.prestige})`;
+      document.getElementById('homeRepBar').style.width = `${pct}%`;
 
-      const dist = DISTRICTS.find(d => d.id === state.activeDistrictId) || DISTRICTS[0];
-      document.getElementById('homeActiveDistrict').textContent = dist.name;
+      const allD = getAllDistricts();
+      const dist = allD.find(d => d.id === state.activeDistrictId) || allD[0];
+      document.getElementById('homeActiveDistrict').textContent = `${dist.cityName} / ${dist.name}`;
       document.getElementById('homeDistrictMult').textContent = dist.desc;
+
+      if (!state.cityOffers || state.cityOffers.length === 0) state.cityOffers = generateCityOffers();
+      const coList = document.getElementById('cityOffersList');
+      if (coList) {
+        coList.innerHTML = '';
+        state.cityOffers.forEach(off => {
+          const hasInInv = state.inventory.some(i => i.baseId === off.baseId && !i.isFake);
+          const row = document.createElement('div');
+          row.className = 'bg-slate-900/80 border border-slate-800 rounded-xl p-2 flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <div>
+              <div class="text-[11px] font-bold text-white">${off.itemIcon} ${off.cityName} (${off.distName})</div>
+              <div class="text-[10px] text-slate-400">${off.itemName} istiyor • Teklif: <span class="text-emerald-400 font-bold">${formatTL(off.offerPrice)}</span></div>
+            </div>
+            ${off.fulfilled
+              ? '<span class="text-[10px] text-emerald-400 font-bold">✓ Teslim</span>'
+              : `<button data-deliver-offer="${off.id}" type="button" class="shrink-0 px-2.5 py-1 rounded-lg text-[10px] font-extrabold ${hasInInv ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">${hasInInv ? 'Teslim Et' : 'Yok'}</button>`
+            }
+          `;
+          coList.appendChild(row);
+        });
+      }
       document.getElementById('homeMuseumIncome').textContent = `${formatTL(state.museum.length * 350)} / Gün`;
       document.getElementById('homeInvSummary').textContent = `Envanter: ${state.inventory.length} Eşya`;
 
       const tier = CARAVAN_TIERS[state.caravanTierIndex] || CARAVAN_TIERS[0];
       document.getElementById('homeCaravanName').textContent = tier.name;
       document.getElementById('homeCaravanVal').textContent = formatTL(calcCaravanValue());
+
+      const vipOrd = VIP_ORDERS[(state.vipOrderIndex || 0) % VIP_ORDERS.length];
+      const vipDone = isVipOrderSatisfied();
+      document.getElementById('vipBonusBadge').textContent = `+${formatTL(vipOrd.bonus)} Bonus`;
+      document.getElementById('vipOrderText').textContent = vipOrd.text;
+      document.getElementById('vipOrderStatus').textContent = vipDone
+        ? '✅ Sipariş şartları tamamlandı! Satışta ekstra bonus kazanacaksın.'
+        : `Durum: Karavan Temizliği %${state.caravanClean}/${vipOrd.minClean}`;
 
       const qList = document.getElementById('homeQuestsList');
       if (qList) {
@@ -1149,7 +1747,7 @@
           row.innerHTML = `
             <div>
               <div class="text-[11px] font-bold ${claimed ? 'line-through text-slate-500' : 'text-slate-100'}">${q.title}</div>
-              <div class="text-[10px] text-amber-400">Ödül: ${formatTL(q.rewardMoney)} + ${q.rewardRep}⭐ ${q.rewardSp ? '+ ' + q.rewardSp + ' SP' : ''}</div>
+              <div class="text-[10px] text-amber-400">Ödül: ${formatTL(q.rewardMoney)} + ${q.rewardRep}Seviye ${q.rewardSp ? '+ ' + q.rewardSp + ' SP' : ''}</div>
             </div>
             ${claimed
               ? '<span class="text-[10px] text-emerald-400 font-bold">✓ Alındı</span>'
@@ -1163,33 +1761,39 @@
         document.getElementById('homeQuestDoneBadge').textContent = `${doneCount}/${QUESTS_DEF.length}`;
       }
 
+      renderLeaderboard();
       const ms = document.getElementById('homeMilestones');
       ms.innerHTML = '';
-      DISTRICTS.forEach(d => {
-        const unlocked = state.prestige >= d.minRep;
+      TURKEY_CITIES.slice(0, 5).forEach(c => {
+        const unlocked = (state.unlockedCities || ['istanbul']).includes(c.id);
         const row = document.createElement('div');
         row.className = 'flex items-center justify-between bg-slate-900/70 px-2.5 py-1.5 rounded-lg border border-slate-800';
         row.innerHTML = `
-          <span class="${unlocked ? 'text-emerald-300 font-semibold' : 'text-slate-400'}">${unlocked ? '✅' : '🔒'} ${d.name}</span>
-          <span class="text-slate-400">${d.minRep} ⭐</span>
+          <span class="${unlocked ? 'text-emerald-300 font-semibold' : 'text-slate-400'}">${unlocked ? '✅' : '🔒'} ${c.name} (${c.region})</span>
+          <span class="text-slate-400">${unlocked ? 'Açık' : `${formatTL(c.unlockCost)} • Sv.${c.minLevel}`}</span>
         `;
         ms.appendChild(row);
       });
     }
 
     function renderMarket() {
+      document.getElementById('strandedBanner').classList.toggle('hidden', !state.isStranded);
+      document.getElementById('panelStalls').classList.toggle('opacity-40', state.isStranded);
+      document.getElementById('panelStalls').classList.toggle('pointer-events-none', state.isStranded);
       const dSel = document.getElementById('districtSelector');
       dSel.innerHTML = '';
-      DISTRICTS.forEach(d => {
+      const curCity = TURKEY_CITIES.find(c => c.id === state.activeCityId) || TURKEY_CITIES[0];
+      curCity.districts.forEach(d => {
         const active = d.id === state.activeDistrictId;
-        const unlocked = state.prestige >= d.minRep;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.dataset.districtId = d.id;
-        btn.className = `p-2 rounded-xl border text-center transition ${active ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold' : unlocked ? 'bg-slate-900 hover:bg-slate-700 text-slate-200 border-slate-700 font-bold' : 'bg-slate-950/60 text-slate-500 border-slate-800 opacity-70'}`;
-        btn.innerHTML = `<div class="text-[11px] truncate">${d.short}</div><div class="text-[9px] mt-0.5">${unlocked ? (d.entryFee > 0 ? d.entryFee + '₺ yol' : 'Ücretsiz') : '🔒 ' + d.minRep + '⭐'}</div>`;
+        btn.className = `p-2 rounded-xl border text-center transition ${active ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold' : 'bg-slate-900 hover:bg-slate-700 text-slate-200 border-slate-700 font-bold'}`;
+        const fCost = Math.ceil(d.distKm * getCaravanTier().fuelPerKm);
+        btn.innerHTML = `<div class="text-[11px] truncate">${d.name}</div><div class="text-[9px] mt-0.5">${active ? 'Buradasın ✓' : `${d.distKm}km • ⛽${fCost}L`}</div>`;
         dSel.appendChild(btn);
       });
+      renderTurkeyMap();
 
       const list = document.getElementById('marketList');
       list.innerHTML = '';
@@ -1243,7 +1847,11 @@
       const tier = CARAVAN_TIERS[state.caravanTierIndex] || CARAVAN_TIERS[0];
       document.getElementById('caravanTierBadge').textContent = `Seviye ${tier.tier}`;
       document.getElementById('caravanName').textContent = tier.name;
-      document.getElementById('caravanValue').textContent = formatTL(calcCaravanValue());
+      document.getElementById('caravanSpecsLine').textContent = `Depo: ${tier.maxCargo} Eşya • Tank: ${tier.maxFuel}L • Bakım: ${tier.dailyMaint}₺/gün`;
+      const totalVal = calcCaravanValue();
+      const gainVal = Math.max(0, totalVal - tier.baseVal);
+      document.getElementById('caravanValue').textContent = formatTL(totalVal);
+      document.getElementById('caravanValueGain').textContent = `+${formatTL(gainVal)} değer artışı`;
 
       document.getElementById('svgBody').setAttribute('fill', state.caravanClean >= 60 ? state.caravanPaint : '#64748b');
       document.getElementById('svgRust').style.display = state.caravanClean >= 75 ? 'none' : 'block';
@@ -1275,16 +1883,16 @@
       shopList.innerHTML = '';
       CARAVAN_TIERS.forEach((cTier, cIdx) => {
         const isCurrent = cIdx === state.caravanTierIndex;
-        const repOk = state.prestige >= cTier.minRep;
+        const repOk = (state.level || 1) >= cTier.minLevel;
         const row = document.createElement('div');
         row.className = `flex items-center justify-between p-2.5 rounded-xl border ${isCurrent ? 'bg-amber-500/10 border-amber-500/50' : 'bg-slate-900/80 border-slate-800'}`;
         row.innerHTML = `
           <div>
             <div class="text-xs font-bold text-white">${cTier.name}</div>
-            <div class="text-[10px] text-slate-400">Gereken İtibar: ${cTier.minRep} ⭐ • Fiyat: ${cTier.buyCost === 0 ? 'Başlangıç' : formatTL(cTier.buyCost)}</div>
+            <div class="text-[10px] text-slate-400">Depo: ${cTier.maxCargo} • Tank: ${cTier.maxFuel}L • Sv.${cTier.minLevel} • ${cTier.buyCost === 0 ? 'Başlangıç' : formatTL(cTier.buyCost)}</div>
           </div>
           <button data-buy-caravan="${cIdx}" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold transition ${isCurrent ? 'bg-emerald-500/20 text-emerald-300 cursor-default' : repOk ? 'bg-amber-500 hover:bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
-            ${isCurrent ? 'Atölyede ✓' : repOk ? 'Satın Al' : '🔒 ' + cTier.minRep + '⭐'}
+            ${isCurrent ? 'Atölyede ✓' : repOk ? 'Satın Al' : '🔒 Sv.' + cTier.minLevel}
           </button>
         `;
         shopList.appendChild(row);
@@ -1318,12 +1926,15 @@
               </div>
             </div>
           </div>
-          <div class="grid grid-cols-3 gap-1.5">
+          <div class="grid grid-cols-2 gap-1.5">
             <button data-inv-action="restore" data-id="${item.id}" type="button" class="py-1.5 px-1.5 rounded-lg text-[10px] font-bold transition ${item.restored ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-sky-600 hover:bg-sky-500 text-white'}">
-              ${item.restored ? '✓ Parlak' : `🧽 Restore (${rCost}₺)`}
+              ${item.restored ? '✓ Restore Edildi' : `🧽 Restore (${rCost}₺)`}
             </button>
             <button data-inv-action="install" data-id="${item.id}" type="button" class="py-1.5 px-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[10px] font-extrabold transition">
               🚐 Karavana Tak
+            </button>
+            <button data-inv-action="mezat" data-id="${item.id}" type="button" class="py-1.5 px-1.5 rounded-lg text-[10px] font-bold transition ${isGrandMezatDay() ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'}">
+              ${isGrandMezatDay() ? '🔨 Mezata Çıkar' : `🔒 Mezat (${10 - ((state.day || 1) % 10)}g)`}
             </button>
             ${item.isFake
               ? `<button data-inv-action="recycle" data-id="${item.id}" type="button" class="py-1.5 px-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition">♻️ Hurdaya Ver</button>`
@@ -1335,44 +1946,319 @@
       });
     }
 
+    let caravanMezatState = null;
+
+    function getEffectiveCaravanAuctionVal() {
+      const base = calcCaravanValue();
+      const attempts = state.caravanAuctionAttempts || 0;
+      const penaltyMult = Math.max(0.55, 1 - attempts * 0.08);
+      return Math.round((base * penaltyMult) / 100) * 100;
+    }
+
     function renderShowroom() {
       const ready = state.caravanClean >= 50 || state.installedItems.length >= 1;
       const badge = document.getElementById('showroomReadyBadge');
-      badge.textContent = ready ? 'Satışa Hazır ✓' : 'Bakım Gerekli';
+      badge.textContent = ready ? 'Mezata Hazır ✓' : 'Bakım Gerekli';
       badge.className = `text-xs px-2.5 py-0.5 rounded-full font-semibold ${ready ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-300'}`;
 
       const box = document.getElementById('showroomContent');
       box.innerHTML = '';
+      renderOnlineAuctions();
       if (!ready) {
-        box.innerHTML = `<div class="bg-slate-900/70 border border-slate-700 rounded-xl p-4 text-center text-xs text-slate-300">Atölyede karavanının pasını kazı veya en az 1 parça monte et.</div>`;
+        box.innerHTML = `<div class="bg-slate-900/70 border border-slate-700 rounded-xl p-4 text-center text-xs text-slate-300">Karavanı mezata çıkarmak için atölyede pasını kazı veya en az 1 donanım tak.</div>`;
         return;
       }
 
-      const estValue = calcCaravanValue();
-      BUYER_POOL.slice(0, 3).forEach((buyer, idx) => {
-        const matchCount = state.installedItems.filter(i => i.category === buyer.bonusTag).length;
-        const offer = Math.round((estValue * (0.94 + matchCount * 0.09 + idx * 0.03)) / 100) * 100;
-        const card = document.createElement('div');
-        card.className = 'bg-slate-900/80 border border-slate-700 rounded-xl p-3 flex items-center justify-between gap-3';
-        card.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-xl shrink-0">${buyer.icon}</div>
-            <div>
-              <div class="text-xs font-bold text-white">${buyer.name} <span class="text-[10px] text-amber-400">(${buyer.trait.label})</span></div>
-              <p class="text-[11px] text-slate-400 leading-snug">${buyer.bio}</p>
-              <div class="text-xs font-extrabold text-emerald-400 mt-0.5">Teklif: ${formatTL(offer)}</div>
+      const effVal = getEffectiveCaravanAuctionVal();
+      const attempts = state.caravanAuctionAttempts || 0;
+      const minRes = Math.round((effVal * 0.7) / 100) * 100;
+      const maxRes = Math.round((effVal * 1.45) / 100) * 100;
+      const defRes = Math.round((effVal * 1.05) / 100) * 100;
+
+      if (!caravanMezatState) {
+        box.innerHTML = `
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 space-y-2.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-400">Güncel Mezat Değeri:</span>
+              <span class="font-extrabold text-emerald-400">${formatTL(effVal)}</span>
+            </div>
+            ${attempts > 0 ? `<div class="text-[11px] text-rose-300 bg-rose-950/60 border border-rose-500/40 px-2.5 py-1.5 rounded-lg">⚠️ Bu araç ${attempts}. kez mezata çıkıyor! Piyasa ilgisi %${attempts * 8} düştü.</div>` : ''}
+            <div class="space-y-1.5 pt-1">
+              <div class="flex justify-between items-center">
+                <span class="text-[11px] text-slate-300 font-semibold">Kabul Edeceğin Alt Sınır (Rezerv):</span>
+                <span id="caravanReserveDisplay" class="text-sm font-extrabold text-amber-400">${formatTL(defRes)}</span>
+              </div>
+              <input id="caravanReserveSlider" type="range" min="${minRes}" max="${maxRes}" step="100" value="${defRes}" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-slate-500"><span>${formatTL(minRes)}</span><span>${formatTL(maxRes)}</span></div>
+            </div>
+            <button id="startCaravanMezatBtn" type="button" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+              🔨 Karavanı Mezata Çıkar
+            </button>
+          </div>
+        `;
+        document.getElementById('caravanReserveSlider').addEventListener('input', (e) => {
+          document.getElementById('caravanReserveDisplay').textContent = formatTL(e.target.value);
+        });
+        document.getElementById('startCaravanMezatBtn').addEventListener('click', () => {
+          const reserve = Number(document.getElementById('caravanReserveSlider').value);
+          startCaravanMezat(effVal, reserve);
+        });
+      } else {
+        const cm = caravanMezatState;
+        box.innerHTML = `
+          <div class="bg-slate-950/80 border border-amber-500/40 rounded-xl p-3 space-y-2.5">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-400">Alt Sınırın (Rezerv):</span>
+              <span class="font-bold text-amber-300">${formatTL(cm.reserve)}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-slate-300">Güncel En Yüksek Pey:</span>
+              <span class="text-lg font-extrabold ${cm.currentBid >= cm.reserve ? 'text-emerald-400' : 'text-rose-400'}">${formatTL(cm.currentBid)}</span>
+            </div>
+            <div class="bg-slate-900 rounded-lg p-2 max-h-28 overflow-y-auto space-y-1 text-[11px] text-slate-300">${cm.logs.map(l => `<div>${l}</div>`).join('')}</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="cmNextBtn" type="button" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold">${cm.finished ? 'Mezat Bitti' : '📢 Pey Bekle (' + (5 - cm.round) + ')'}</button>
+              <button id="cmFinishBtn" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold">${cm.currentBid >= cm.reserve ? '🔨 Çekiç Vur & Sat' : '❌ Satmadan Kapat'}</button>
             </div>
           </div>
-          <button data-buyer-idx="${idx}" data-offer="${offer}" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
-            Pazarlık Et
-          </button>
         `;
-        box.appendChild(card);
+        document.getElementById('cmNextBtn').addEventListener('click', stepCaravanMezat);
+        document.getElementById('cmFinishBtn').addEventListener('click', finishCaravanMezat);
+      }
+    }
+
+    // --- Online Player-to-Player Mezat (Firebase REST + Local Fallback) ---
+    const FIREBASE_DB_DEFAULT = 'https://hurda-avcisi-default-rtdb.europe-west1.firebasedatabase.app';
+
+    function getFirebaseUrl() {
+      try {
+        return (localStorage.getItem('hurda_avcisi_fb_url') || FIREBASE_DB_DEFAULT || '').replace(/\/+$/, '');
+      } catch (e) { return ''; }
+    }
+
+    async function sendOnlineInboxDelivery(buyerUser, aucId, payload) {
+      const fb = getFirebaseUrl();
+      if (fb && buyerUser) {
+        try {
+          await fetch(`${fb}/inbox/${buyerUser}/${aucId}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          return;
+        } catch (e) {}
+      }
+      try {
+        const box = JSON.parse(localStorage.getItem('hurda_avcisi_inbox') || '{}');
+        if (!box[buyerUser]) box[buyerUser] = {};
+        box[buyerUser][aucId] = payload;
+        localStorage.setItem('hurda_avcisi_inbox', JSON.stringify(box));
+      } catch (e) {}
+    }
+
+    async function checkOnlineInbox() {
+      const myUser = state.profile && state.profile.username;
+      if (!myUser) return;
+      const fb = getFirebaseUrl();
+      let deliveries = null;
+      if (fb) {
+        try {
+          const res = await fetch(`${fb}/inbox/${myUser}.json`);
+          if (res.ok) deliveries = await res.json();
+          if (deliveries) {
+            await fetch(`${fb}/inbox/${myUser}.json`, { method: 'DELETE' });
+          }
+        } catch (e) {}
+      } else {
+        try {
+          const box = JSON.parse(localStorage.getItem('hurda_avcisi_inbox') || '{}');
+          deliveries = box[myUser] || null;
+          if (deliveries) {
+            delete box[myUser];
+            localStorage.setItem('hurda_avcisi_inbox', JSON.stringify(box));
+          }
+        } catch (e) {}
+      }
+      if (!deliveries) return;
+      let count = 0;
+      Object.values(deliveries).forEach(d => {
+        if (d && d.item) {
+          state.money = Math.max(0, state.money - (d.price || 0));
+          const received = { ...d.item, id: 'itm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), paid: d.price || 0 };
+          state.inventory.push(received);
+          const pts = received.isFake ? 0 : (RARITY_POINTS[received.rarity] || 10);
+          if (pts > 0) addScore(pts, `🌐 ${received.name} kazandı`);
+          count++;
+        }
       });
+      if (count > 0) {
+        SoundFX.play('coin');
+        showToast(`📦 Online mezattan kazandığın ${count} eşya karavanına teslim edildi!`);
+        renderAll();
+      }
+    }
+
+    async function fetchOnlineAuctions() {
+      const fb = getFirebaseUrl();
+      if (fb) {
+        try {
+          const res = await fetch(`${fb}/online_auctions.json`);
+          if (res.ok) {
+            const data = await res.json();
+            return data ? Object.values(data) : [];
+          }
+        } catch (e) {}
+      }
+      try {
+        return JSON.parse(localStorage.getItem('hurda_avcisi_online_auctions') || '[]');
+      } catch (e) { return []; }
+    }
+
+    async function saveOnlineAuctionRecord(rec) {
+      const fb = getFirebaseUrl();
+      if (fb) {
+        try {
+          await fetch(`${fb}/online_auctions/${rec.id}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(rec)
+          });
+          return true;
+        } catch (e) {}
+      }
+      try {
+        const list = JSON.parse(localStorage.getItem('hurda_avcisi_online_auctions') || '[]');
+        const idx = list.findIndex(x => x.id === rec.id);
+        if (idx >= 0) list[idx] = rec; else list.unshift(rec);
+        localStorage.setItem('hurda_avcisi_online_auctions', JSON.stringify(list));
+      } catch (e) {}
+      return false;
+    }
+
+    async function renderOnlineAuctions() {
+      const fb = getFirebaseUrl();
+      document.getElementById('firebaseUrlInput').value = fb;
+      document.getElementById('onlineSyncStatus').textContent = fb
+        ? '🟢 Mod: Online Canlı Sunucu (Firebase Bağlı)'
+        : '📡 Mod: Yerel / Aynı Cihaz (Çoklu telefon için Firebase URL gir)';
+
+      const sel = document.getElementById('onlinePostSelect');
+      if (sel) {
+        sel.innerHTML = '<option value="">Envanterden eşya seç...</option>';
+        state.inventory.forEach(it => {
+          const opt = document.createElement('option');
+          opt.value = it.id;
+          opt.textContent = `${it.icon} ${it.name} (~${formatTL(it.trueValue)})`;
+          sel.appendChild(opt);
+        });
+      }
+
+      const listEl = document.getElementById('onlineAuctionsList');
+      if (!listEl) return;
+      const auctions = await fetchOnlineAuctions();
+      const active = auctions.filter(a => a && a.status === 'open');
+      listEl.innerHTML = '';
+
+      if (active.length === 0) {
+        listEl.innerHTML = '<div class="text-center text-xs text-slate-500 py-3 border border-dashed border-slate-700 rounded-xl">Şu an açık online mezat yok. İlk ilanı sen aç!</div>';
+        return;
+      }
+
+      const myName = (state.profile && state.profile.name) || 'Esnaf';
+      active.forEach(a => {
+        const myUser = (state.profile && state.profile.username) || '';
+        const isMine = (a.sellerUsername && myUser) ? (a.sellerUsername === myUser) : (a.sellerName === myName);
+        const row = document.createElement('div');
+        row.className = 'bg-slate-900/90 border border-slate-700 rounded-xl p-2.5 space-y-2';
+        row.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-white">${a.itemIcon} ${a.itemName}</div>
+              <div class="text-[10px] text-slate-400">Satıcı: ${a.sellerName} • Son Pey: <span class="text-sky-300 font-semibold">${a.highestBidder || 'Yok'}</span></div>
+            </div>
+            <div class="text-right">
+              <div class="text-sm font-extrabold text-emerald-400">${formatTL(a.currentBid)}</div>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            ${isMine
+              ? `<button data-close-online="${a.id}" type="button" class="w-full py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">🔨 Satışı Onayla & Kapat</button>`
+              : `<button data-bid-online="${a.id}" data-inc="250" type="button" class="flex-1 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-extrabold">+250 ₺ Pey Ver</button>
+                 <button data-bid-online="${a.id}" data-inc="600" type="button" class="flex-1 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold">+600 ₺ Pey Ver</button>`
+            }
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function startCaravanMezat(effVal, reserve) {
+      const startBid = Math.round((effVal * 0.65) / 100) * 100;
+      const isHot = Math.random() > 0.35;
+      const maxCap = Math.round((effVal * (isHot ? 1.18 + Math.random() * 0.25 : 0.82 + Math.random() * 0.14)) / 100) * 100;
+      caravanMezatState = {
+        reserve,
+        currentBid: startBid,
+        maxCap,
+        round: 0,
+        finished: false,
+        logs: [`🎙️ Mezat başladı! Alt sınır ${formatTL(reserve)}, açılış peyi ${formatTL(startBid)}.`]
+      };
+      SoundFX.play('tap');
+      renderShowroom();
+    }
+
+    function stepCaravanMezat() {
+      if (!caravanMezatState || caravanMezatState.finished) return;
+      caravanMezatState.round += 1;
+      const b = BUYER_POOL[Math.floor(Math.random() * BUYER_POOL.length)];
+      if (caravanMezatState.currentBid >= caravanMezatState.maxCap || caravanMezatState.round >= 5) {
+        caravanMezatState.finished = true;
+        caravanMezatState.logs.push('🎙️ Salonda başka pey veren kalmadı!');
+        SoundFX.play('fail');
+      } else {
+        const inc = Math.max(200, Math.round((caravanMezatState.reserve * (0.06 + Math.random() * 0.08)) / 100) * 100);
+        caravanMezatState.currentBid = Math.min(caravanMezatState.maxCap, caravanMezatState.currentBid + inc);
+        caravanMezatState.logs.push(`✋ ${b.name}: "${formatTL(caravanMezatState.currentBid)} veriyorum!"`);
+        SoundFX.play('tap');
+      }
+      renderShowroom();
+    }
+
+    function finishCaravanMezat() {
+      if (!caravanMezatState) return;
+      const cm = caravanMezatState;
+      caravanMezatState = null;
+      if (cm.currentBid >= cm.reserve) {
+        state.caravanAuctionAttempts = 0;
+        addScore(50, `🚐 Karavanı ${formatTL(cm.currentBid)} ile sattı (+50P)`);
+        gainXP(75);
+        completeCaravanSale(cm.currentBid);
+      } else {
+        state.caravanAuctionAttempts = (state.caravanAuctionAttempts || 0) + 1;
+        SoundFX.play('fail');
+        showToast(`❌ Alt sınır (${formatTL(cm.reserve)}) tutmadı, karavan satılmadı! Değeri biraz düştü.`);
+        renderAll();
+      }
     }
 
     function renderProfile() {
       document.getElementById('profileSpBadge').textContent = `${state.skillPoints} SP`;
+      const prof = state.profile || DEFAULT_STATE.profile;
+      const { cur: rankCur } = getRankInfo(state.level || 1);
+      const cScore = getCreditScore();
+      const cGrade = getCreditGrade(cScore);
+      const brProf = getDailyBreakdown();
+      document.getElementById('profAvatar').textContent = prof.avatar || '🧔';
+      document.getElementById('profName').textContent = prof.name || 'Esnaf';
+      document.getElementById('profShop').textContent = prof.shopName || 'Garaj';
+      document.getElementById('profUsername').textContent = '@' + (prof.username || 'misafir');
+      document.getElementById('profRank').textContent = rankCur.title;
+      document.getElementById('profCreditScore').textContent = cScore;
+      document.getElementById('profDailyCost').textContent = `-${formatTL(brProf.expense)}`;
+      document.getElementById('bankScoreLabel').textContent = `Kredi Notu: ${cScore} / 1900 (${cGrade.label} • Faiz %${Math.round(cGrade.interest * 100)})`;
+      const lim = getLoanLimit();
+      document.getElementById('takeLoanBtn').textContent = isWeekend() ? '📅 H.Sonu Kapalı' : `+${formatTL(lim)} Çek`;
       document.getElementById('statSoldCount').textContent = state.soldCount;
       document.getElementById('statTotalProfit').textContent = formatTL(state.totalProfit);
 
@@ -1415,7 +2301,8 @@
       }
       const loanTxt = document.getElementById('loanStatusText');
       if (loanTxt) {
-        loanTxt.textContent = state.loanDebt > 0 ? `Kalan kredi borcun: ${formatTL(state.loanDebt)} (Günde 600₺ kesilir)` : 'Nakdin biterse 5.000 ₺ acil destek alabilirsin.';
+        const limTxt = getLoanLimit();
+        loanTxt.textContent = state.loanDebt > 0 ? `Kalan borç: ${formatTL(state.loanDebt)} (Her gün %20 taksit kesilir)` : `Kasadaki tutarın %10'u kadar (${formatTL(limTxt)}) kredi çekebilirsin.`;
       }
 
       const mList = document.getElementById('museumList');
@@ -1426,8 +2313,29 @@
         state.museum.forEach(it => {
           const tile = document.createElement('div');
           tile.className = `bg-slate-900/90 border rounded-xl p-2.5 text-center rarity-${it.rarity}`;
-          tile.innerHTML = `<div class="text-2xl">${it.icon}</div><div class="text-[11px] font-bold text-white mt-1 truncate">${it.name}</div><div class="text-[10px] text-emerald-400">+350 ₺ / Gün</div>`;
+          const sellVal = Math.round(it.trueValue * 1.25);
+          tile.innerHTML = `<div class="text-2xl">${it.icon}</div><div class="text-[11px] font-bold text-white mt-1 truncate">${it.name}</div><div class="text-[10px] text-emerald-400">+320 ₺ / Gün</div><button data-sell-museum-idx="${mList.children.length}" type="button" class="mt-1.5 w-full py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[10px] font-bold">💰 Sat (${formatTL(sellVal)})</button>`;
           mList.appendChild(tile);
+        });
+      }
+      const mgList = document.getElementById('mythicGuideList');
+      if (mgList) {
+        mgList.innerHTML = '';
+        MYTHIC_POOL.forEach(m => {
+          const found = (state.foundMythics || []).includes(m.baseId);
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between bg-slate-900/80 border border-purple-500/30 rounded-xl px-2.5 py-2';
+          row.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-xl">${m.icon}</span>
+              <div>
+                <div class="text-[11px] font-bold text-white">${m.name}</div>
+                <div class="text-[10px] text-purple-300">Değer: ~${formatTL(m.trueValue)}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-bold ${found ? 'text-emerald-400' : 'text-slate-400'}">${found ? '✅ Bulundu' : '🔎 Aranıyor'}</span>
+          `;
+          mgList.appendChild(row);
         });
       }
     }
@@ -1443,12 +2351,21 @@
     }
 
     function startStorageAuction() {
+      if (auctionState) return;
+      if (state.isStranded) { SoundFX.play('fail'); showToast('Önce yolda kalma durumunu çöz!'); return; }
+      const fuelNeed = Math.ceil(12 * getCaravanTier().fuelPerKm);
+      if ((state.fuel || 0) < fuelNeed) {
+        state.fuel = 0; state.isStranded = true; SoundFX.play('fail');
+        showToast('🚨 Depo sahasına giderken yakıt bitti!'); renderAll(); return;
+      }
       const u = STORAGE_UNITS[Math.floor(Math.random() * STORAGE_UNITS.length)];
       if (state.money < u.startBid) {
         SoundFX.play('fail');
         showToast(`İhale açılışı için en az ${formatTL(u.startBid)} gerekli!`);
         return;
       }
+      state.fuel = Math.max(0, state.fuel - fuelNeed);
+      renderHUD();
       auctionState = {
         bid: u.startBid,
         leader: 'Hurdacı Rıza',
@@ -1516,13 +2433,23 @@
         state.money -= res.bid;
         const count = 2 + Math.floor(Math.random() * 2);
         const foundNames = [];
+        const maxC = getCaravanTier().maxCargo;
+        let overflowCash = 0;
         for (let i = 0; i < count; i++) {
           const tpl = ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
-          state.inventory.push({ id: 'itm_' + Date.now() + '_' + i, ...tpl, isFake: false, restored: false, paid: Math.round(res.bid / count) });
-          foundNames.push(tpl.icon + ' ' + tpl.name);
+          if (state.inventory.length < maxC) {
+            state.inventory.push({ id: 'itm_' + Date.now() + '_' + i, ...tpl, isFake: false, restored: false, paid: Math.round(res.bid / count) });
+            foundNames.push(tpl.icon + ' ' + tpl.name);
+          } else {
+            const qSell = Math.round(tpl.trueValue * 0.65);
+            overflowCash += qSell;
+            foundNames.push(`${tpl.icon} (Yer yok -> ${formatTL(qSell)})`);
+          }
         }
+        if (overflowCash > 0) state.money += overflowCash;
+        addScore(count * 20, `🔐 Depo ihalesi kazandı (+${count * 20}P)`);
         SoundFX.play('coin');
-        showToast(`🎉 Depoyu ${formatTL(res.bid)} ile aldın! Çıkanlar: ${foundNames.join(', ')}`);
+        showToast(`🎉 Depoyu ${formatTL(res.bid)} ile aldın! (+${count * 20} Puan)`);
         renderAll();
       } else {
         SoundFX.play('fail');
@@ -1531,7 +2458,7 @@
       loadRandomStorageUnit();
     }
 
-    // --- Scratch / Polish Canvas Mini-Game ---
+    // --- Scratch / Polish Canvas Mini-Game (Touch-Safe + Value Gain Preview) ---
     function openPolishModal(target) {
       polishTarget = target;
       const modal = document.getElementById('polishModal');
@@ -1539,23 +2466,33 @@
       modal.classList.add('flex');
       document.getElementById('polishRewardPreview').textContent = target.type === 'caravan' ? '🚐✨' : (target.icon + '✨');
       document.getElementById('polishPctText').textContent = '%0';
+      document.getElementById('polishProgressBar').style.width = '0%';
+
+      let gainAmt = 0;
+      if (target.type === 'caravan') {
+        const tier = CARAVAN_TIERS[state.caravanTierIndex] || CARAVAN_TIERS[0];
+        gainAmt = Math.round(0.25 * (tier.baseVal * 0.55));
+      } else {
+        const it = state.inventory.find(i => i.id === target.id);
+        if (it) gainAmt = Math.round(it.trueValue * (getRestoreMultiplier() - 1));
+      }
+      document.getElementById('polishValuePreview').textContent = `Tamamlanınca Değer Artışı: +${formatTL(gainAmt)}`;
 
       const canvas = document.getElementById('polishCanvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
       ctx.globalCompositeOperation = 'source-over';
       ctx.fillStyle = '#7c2d12';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      // Add rust texture dots
-      for (let i = 0; i < 65; i++) {
+      for (let i = 0; i < 70; i++) {
         ctx.fillStyle = i % 2 === 0 ? '#9a3412' : '#451a03';
         ctx.beginPath();
-        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 4 + Math.random() * 10, 0, Math.PI * 2);
+        ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, 5 + Math.random() * 12, 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.fillStyle = '#fef3c7';
       ctx.font = 'bold 13px Inter, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('PARMAĞINLA KAZI / SİL', canvas.width / 2, canvas.height / 2);
+      ctx.fillText('PARMAĞINLA SÜRT & TEMİZLE', canvas.width / 2, canvas.height / 2);
 
       let drawing = false;
       let done = false;
@@ -1567,32 +2504,36 @@
         const y = ((clientY - rect.top) / rect.height) * canvas.height;
         ctx.globalCompositeOperation = 'destination-out';
         ctx.beginPath();
-        ctx.arc(x, y, 20, 0, Math.PI * 2);
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
         ctx.fill();
 
         const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
         let clear = 0;
+        const total = data.length / 16;
         for (let i = 3; i < data.length; i += 16) {
           if (data[i] < 128) clear++;
         }
-        const pct = Math.min(100, Math.round((clear / (data.length / 16)) * 100));
+        const pct = Math.min(100, Math.round((clear / total) * 100));
         document.getElementById('polishPctText').textContent = `%${pct}`;
-        if (pct >= 72 && !done) {
+        document.getElementById('polishProgressBar').style.width = `${pct}%`;
+        if (pct >= 62 && !done) {
           done = true;
-          completePolish();
+          completePolish(gainAmt);
         }
       }
 
-      canvas.onpointerdown = (e) => { drawing = true; scratch(e.clientX, e.clientY); };
-      canvas.onpointermove = (e) => { if (drawing) scratch(e.clientX, e.clientY); };
+      canvas.onpointerdown = (e) => { e.preventDefault(); drawing = true; scratch(e.clientX, e.clientY); };
+      canvas.onpointermove = (e) => { if (drawing) { e.preventDefault(); scratch(e.clientX, e.clientY); } };
+      canvas.onpointerup = () => { drawing = false; };
+      canvas.onpointercancel = () => { drawing = false; };
       window.onpointerup = () => { drawing = false; };
     }
 
-    function completePolish() {
+    function completePolish(gainAmt = 0) {
       SoundFX.play('clean');
       if (polishTarget.type === 'caravan') {
         state.caravanClean = Math.min(100, state.caravanClean + 25);
-        showToast('✨ Karavan pırıl pırıl oldu!');
+        showToast(`✨ Karavan parlatıldı! Değeri +${formatTL(gainAmt)} arttı!`);
       } else if (polishTarget.type === 'item') {
         const it = state.inventory.find(i => i.id === polishTarget.id);
         if (it && !it.restored) {
@@ -1600,7 +2541,9 @@
           if (state.money >= cost) {
             state.money -= cost;
             it.restored = true;
-            showToast(`✨ ${it.name} başarıyla restore edildi!`);
+            addScore(15, `✨ ${it.name} restore etti (+15P)`);
+            gainXP(20);
+            showToast(`✨ ${it.name} restore edildi! Değeri +${formatTL(gainAmt)} arttı!`);
           } else {
             showToast('Restore için yeterli paran kalmadı.');
           }
@@ -1719,27 +2662,207 @@
     document.getElementById('homeGoMarketBtn').addEventListener('click', () => switchTab('market'));
     document.getElementById('homeGoWorkshopBtn').addEventListener('click', () => switchTab('workshop'));
 
-    document.getElementById('districtSelector').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-district-id]');
+    let viewingCityId = 'istanbul';
+
+    function renderTurkeyMap() {
+      const grid = document.getElementById('turkeyCitiesGrid');
+      if (!grid) return;
+      const query = (document.getElementById('citySearchInput').value || '').trim().toLowerCase();
+      const unlockedList = state.unlockedCities || ['istanbul'];
+      document.getElementById('unlockedCitiesBadge').textContent = `${unlockedList.length}/${TURKEY_CITIES.length} İl`;
+      grid.innerHTML = '';
+
+      TURKEY_CITIES.filter(c => c.name.toLowerCase().includes(query) || c.region.toLowerCase().includes(query)).forEach(c => {
+        const isUnlocked = unlockedList.includes(c.id);
+        const isSelected = c.id === viewingCityId;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.cityId = c.id;
+        card.className = `p-2.5 rounded-xl border text-left transition ${isSelected ? 'bg-sky-500/20 border-sky-400' : isUnlocked ? 'bg-slate-900 hover:bg-slate-700 border-slate-700' : 'bg-slate-950/70 border-slate-800 opacity-80'}`;
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-white">${c.name}</span>
+            <span class="text-[10px]">${isUnlocked ? '✅' : '🔒'}</span>
+          </div>
+          <div class="text-[9px] text-slate-400 mt-0.5">${c.region} • ${isUnlocked ? 'İlçeleri Gör' : `${formatTL(c.unlockCost)} / Sv.${c.minLevel}`}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      renderSelectedCityDistricts();
+    }
+
+    function renderSelectedCityDistricts() {
+      const city = TURKEY_CITIES.find(c => c.id === viewingCityId) || TURKEY_CITIES[0];
+      const unlockedList = state.unlockedCities || ['istanbul'];
+      const isCityUnlocked = unlockedList.includes(city.id);
+      document.getElementById('selCityTitle').textContent = `📍 ${city.name} İlçeleri`;
+      document.getElementById('selCityDistBadge').textContent = isCityUnlocked ? `${city.districts.length} İlçe Açık` : `Açmak için: ${formatTL(city.unlockCost)} & Sv.${city.minLevel}`;
+
+      const list = document.getElementById('cityDistrictsList');
+      list.innerHTML = '';
+
+      if (!isCityUnlocked) {
+        const unlockCard = document.createElement('div');
+        unlockCard.className = 'bg-slate-900/90 border border-amber-500/40 rounded-xl p-3 text-center space-y-2';
+        unlockCard.innerHTML = `
+          <p class="text-xs text-slate-300"><strong>${city.name}</strong> ilindeki 3 ilçeyi, bit pazarlarını ve müze kurma hakkını aç!</p>
+          <button data-unlock-city="${city.id}" type="button" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">🔓 ${city.name} İlini Aç (${formatTL(city.unlockCost)} • Sv.${city.minLevel})</button>
+        `;
+        list.appendChild(unlockCard);
+        return;
+      }
+
+      city.districts.forEach(d => {
+        const isHere = state.activeDistrictId === d.id;
+        const fCost = Math.ceil(d.distKm * getCaravanTier().fuelPerKm);
+        const hasMuseum = Boolean(state.districtMuseums && state.districtMuseums[d.id]);
+        const musItems = hasMuseum ? state.districtMuseums[d.id].length : 0;
+
+        const row = document.createElement('div');
+        row.className = `p-2.5 rounded-xl border ${isHere ? 'bg-amber-500/10 border-amber-500/50' : 'bg-slate-900/80 border-slate-700'} space-y-2`;
+        row.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-white">${d.name} <span class="text-[10px] font-normal text-slate-400">(${d.distKm} km • ⛽${fCost}L)</span></div>
+              <div class="text-[10px] text-slate-400">${d.desc}</div>
+            </div>
+            <button data-travel-dist="${d.id}" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold transition ${isHere ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500 hover:bg-amber-400 text-slate-950'}">
+              ${isHere ? 'Buradasın ✓' : '🚐 Pazara Git'}
+            </button>
+          </div>
+          <div class="flex items-center justify-between pt-1 border-t border-slate-800/80">
+            <span class="text-[10px] ${hasMuseum ? 'text-purple-300 font-bold' : 'text-slate-400'}">
+              ${hasMuseum ? `🏛️ İlçe Müzesi Açık (${musItems} Eser • +${220 + musItems * 260}₺/gün)` : `🏛️ İlçe Müzesi Kur (${formatTL(d.museumCost)})`}
+            </span>
+            ${hasMuseum
+              ? `<button data-sell-to-museum="${d.id}" type="button" class="px-2 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold">Müzeye Eser Sat</button>`
+              : `<button data-open-museum="${d.id}" type="button" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold">Müze Aç</button>`
+            }
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    document.getElementById('citySearchInput').addEventListener('input', renderTurkeyMap);
+    document.getElementById('refreshLeaderboardBtn').addEventListener('click', () => { SoundFX.play('tap'); renderLeaderboard(); });
+    document.getElementById('homeOpenMapBtn').addEventListener('click', () => {
+      switchTab('market');
+      document.getElementById('subTabTurkey').click();
+    });
+
+    document.getElementById('turkeyCitiesGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-city-id]');
       if (!btn) return;
-      const dist = DISTRICTS.find(d => d.id === btn.dataset.districtId);
+      viewingCityId = btn.dataset.cityId;
+      SoundFX.play('tap');
+      renderTurkeyMap();
+    });
+
+    document.getElementById('cityDistrictsList').addEventListener('click', (e) => {
+      const unlockBtn = e.target.closest('button[data-unlock-city]');
+      if (unlockBtn) {
+        const city = TURKEY_CITIES.find(c => c.id === unlockBtn.dataset.unlockCity);
+        if (!city) return;
+        if ((state.level || 1) < city.minLevel) { SoundFX.play('fail'); showToast(`🔒 ${city.name} için Seviye ${city.minLevel} gerekli!`); return; }
+        if (state.money < city.unlockCost) { SoundFX.play('fail'); showToast(`${city.name} için ${formatTL(city.unlockCost)} gerekli!`); return; }
+        state.money -= city.unlockCost;
+        if (!state.unlockedCities) state.unlockedCities = ['istanbul'];
+        state.unlockedCities.push(city.id);
+        addScore(40, `🗺️ ${city.name} şehrini açtı (+40P)`);
+        state.cityOffers = generateCityOffers();
+        SoundFX.play('coin');
+        showToast(`🎉 ${city.name} ve 3 ilçesi açıldı!`);
+        renderAll();
+        return;
+      }
+
+      const travelBtn = e.target.closest('button[data-travel-dist]');
+      if (travelBtn) {
+        travelToDistrict(travelBtn.dataset.travelDist);
+        return;
+      }
+
+      const musBtn = e.target.closest('button[data-open-museum]');
+      if (musBtn) {
+        if (isWeekend()) { SoundFX.play('fail'); showToast('📅 Belediye ruhsatları hafta sonu kapalıdır, Pazartesi açılır!'); return; }
+        const d = getAllDistricts().find(x => x.id === musBtn.dataset.openMuseum);
+        if (!d) return;
+        if (state.money < d.museumCost) { SoundFX.play('fail'); showToast(`Müze açmak için ${formatTL(d.museumCost)} gerekli!`); return; }
+        state.money -= d.museumCost;
+        if (!state.districtMuseums) state.districtMuseums = {};
+        state.districtMuseums[d.id] = [];
+        state.prestige += 15;
+        SoundFX.play('coin');
+        showToast(`🏛️ ${d.name} İlçe Müzesi açıldı! (+15 İtibar)`);
+        renderAll();
+        return;
+      }
+
+      const sellMusBtn = e.target.closest('button[data-sell-to-museum]');
+      if (sellMusBtn) {
+        const dId = sellMusBtn.dataset.sellToMuseum;
+        const d = getAllDistricts().find(x => x.id === dId);
+        const validIdx = state.inventory.findIndex(i => !i.isFake && (i.rarity === 'rare' || i.rarity === 'epic' || i.rarity === 'legendary'));
+        if (validIdx === -1) {
+          SoundFX.play('fail');
+          showToast('Müzeye satmak için envanterinde en az 1 Nadir/Epik/Efsanevi orijinal eşya olmalı!');
+          return;
+        }
+        const item = state.inventory.splice(validIdx, 1)[0];
+        const salePrice = Math.round(item.trueValue * 1.35);
+        state.money += salePrice;
+        state.prestige += 12;
+        if (!state.districtMuseums[dId]) state.districtMuseums[dId] = [];
+        state.districtMuseums[dId].push(item.name);
+        SoundFX.play('coin');
+        showToast(`🏛️ ${item.name}, ${d.name} Müzesi'ne ${formatTL(salePrice)} fiyata satıldı!`);
+        renderAll();
+      }
+    });
+
+    document.getElementById('cityOffersList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-deliver-offer]');
+      if (!btn) return;
+      const off = (state.cityOffers || []).find(o => o.id === btn.dataset.deliverOffer);
+      if (!off || off.fulfilled) return;
+      const invIdx = state.inventory.findIndex(i => i.baseId === off.baseId && !i.isFake);
+      if (invIdx === -1) { SoundFX.play('fail'); showToast('Bu orijinal eşya karavanında yok!'); return; }
+      state.inventory.splice(invIdx, 1);
+      off.fulfilled = true;
+      state.money += off.offerPrice;
+      state.prestige += 10;
+      SoundFX.play('coin');
+      showToast(`📩 ${off.cityName} siparişi teslim edildi! +${formatTL(off.offerPrice)}`);
+      renderAll();
+    });
+
+    function travelToDistrict(distId) {
+      const dist = getAllDistricts().find(d => d.id === distId);
       if (!dist || dist.id === state.activeDistrictId) return;
-      if (state.prestige < dist.minRep) {
+      const fuelNeeded = Math.ceil(dist.distKm * getCaravanTier().fuelPerKm);
+      if ((state.fuel || 0) < fuelNeeded) {
+        state.fuel = 0;
+        state.isStranded = true;
         SoundFX.play('fail');
-        showToast(`🔒 ${dist.name} için en az ${dist.minRep} İtibar (⭐) gerekli!`);
+        showToast('🚨 Yolda yakıtın bitti! Çekici veya yol yardımı çağırmalısın.');
+        renderAll();
         return;
       }
-      if (state.money < dist.entryFee) {
-        SoundFX.play('fail');
-        showToast(`Yol ve tezgah girişi için ${formatTL(dist.entryFee)} gerekli!`);
-        return;
-      }
-      state.money -= dist.entryFee;
+      state.fuel = Math.max(0, state.fuel - fuelNeeded);
+      state.activeCityId = dist.cityId;
       state.activeDistrictId = dist.id;
       state.marketItems = generateMarketItems(dist.id);
       SoundFX.play('tap');
-      showToast(`📍 ${dist.name} bölgesine geçildi! Yeni tezgahlar açıldı.`);
+      showToast(`🚐 ${dist.cityName} / ${dist.name} pazarına geldin! (-${fuelNeeded} L yakıt)`);
+      document.getElementById('subTabStalls').click();
       renderAll();
+    }
+
+    document.getElementById('districtSelector').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-district-id]');
+      if (btn) travelToDistrict(btn.dataset.districtId);
     });
 
     document.getElementById('caravanShopList').addEventListener('click', (e) => {
@@ -1750,7 +2873,7 @@
       if (!cTier || idx === state.caravanTierIndex) return;
       if (state.prestige < cTier.minRep) {
         SoundFX.play('fail');
-        showToast(`🔒 Bu karavan için ${cTier.minRep} İtibar (⭐) gerekli!`);
+        showToast(`🔒 Bu karavan için ${cTier.minRep} İtibar (Seviye) gerekli!`);
         return;
       }
       if (state.money < cTier.buyCost) {
@@ -1760,6 +2883,9 @@
       }
       state.money -= cTier.buyCost;
       state.caravanTierIndex = idx;
+      state.fuel = cTier.maxFuel;
+      state.isStranded = false;
+      state.caravanAuctionAttempts = 0;
       state.caravanClean = 25;
       state.caravanPaint = cTier.color;
       state.installedItems = [];
@@ -1773,19 +2899,20 @@
     document.getElementById('navShowroom').addEventListener('click', () => switchTab('showroom'));
     document.getElementById('navProfile').addEventListener('click', () => switchTab('profile'));
 
-    document.getElementById('subTabStalls').addEventListener('click', () => {
-      document.getElementById('panelStalls').classList.remove('hidden');
-      document.getElementById('panelStorage').classList.add('hidden');
-      document.getElementById('subTabStalls').className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition';
-      document.getElementById('subTabStorage').className = 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
-    });
-
-    document.getElementById('subTabStorage').addEventListener('click', () => {
-      document.getElementById('panelStalls').classList.add('hidden');
-      document.getElementById('panelStorage').classList.remove('hidden');
-      document.getElementById('subTabStorage').className = 'py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition';
-      document.getElementById('subTabStalls').className = 'py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
-    });
+    function switchMarketSub(sub) {
+      document.getElementById('panelStalls').classList.toggle('hidden', sub !== 'stalls');
+      document.getElementById('panelStorage').classList.toggle('hidden', sub !== 'storage');
+      document.getElementById('panelTurkey').classList.toggle('hidden', sub !== 'turkey');
+      const map = { stalls: 'subTabStalls', storage: 'subTabStorage', turkey: 'subTabTurkey' };
+      Object.entries(map).forEach(([k, id]) => {
+        document.getElementById(id).className = k === sub
+          ? 'py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 transition'
+          : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+      });
+    }
+    document.getElementById('subTabStalls').addEventListener('click', () => switchMarketSub('stalls'));
+    document.getElementById('subTabStorage').addEventListener('click', () => switchMarketSub('storage'));
+    document.getElementById('subTabTurkey').addEventListener('click', () => { switchMarketSub('turkey'); renderTurkeyMap(); });
 
     document.getElementById('startAuctionBtn').addEventListener('click', startStorageAuction);
 
@@ -1868,6 +2995,9 @@
         SoundFX.play('coin');
         showToast('♻️ Sahte ürünü hurdaya ayırdın: +250 ₺ ve +5 İtibar!');
         renderAll();
+      } else if (act === 'mezat') {
+        if (!isGrandMezatDay()) { SoundFX.play('fail'); showToast(`Eşya satış mezatı 10 günde bir açılır! (Kalan: ${10 - ((state.day || 1) % 10)} gün)`); return; }
+        openMezatModal(item);
       } else if (act === 'museum') {
         if (item.isFake) { SoundFX.play('fail'); showToast('Sahte eşyalar müzeye konulamaz!'); return; }
         state.inventory.splice(idx, 1);
@@ -2011,10 +3141,15 @@
 
     const HAGGLE_DIALOGUES = {
       buyInsult: [
-        'Dalga mı geçiyorsun kardeşim, üstüne dükkanın tapusunu da vereyim mi?',
-        'Bu fiyata anca boş kutusunu alırsın güzel kardeşim! Ciddi teklifle gel.',
-        'Benim dükkan kirası senin verdiğin tekliften fazla be usta, ayıp ettin!',
-        'Çay da söyleyeyim mi yanına? O paraya günahımı bile vermem, biraz çık!'
+        'Saçmalama lan, üstüne dükkanın tapusunu da vereyim mi?!',
+        'Ayıp ediyon dayı, bu fiyata anca boş kutusunu alırsın! Kafan mı güzel?',
+        'Hadi ordan çakal! Benim dükkan kirası senin tekliften fazla be!',
+        'Git ötede oyna birader, o paraya günahımı bile vermem!'
+      ],
+      buyWalkout: [
+        '😡 "Ulan yürü git işine, senin gibi ölücünün sıfatına tüküreyim! Defol dükkanımdan!"',
+        '😡 "Ağzını topla, mal mısın nesin lan! Kapatıyorum tezgahı, siktir git şuradan!"',
+        '😡 "Allah belanı vermesin, sinir hastası ettin beni! Alacağın olsun, defol!"'
       ],
       buyLow: [
         'Yapma be usta, bizim de çoluk çocuk ekmek bekliyor. Gel {MID} civarına el sıkışalım.',
@@ -2183,12 +3318,14 @@
     document.getElementById('sendOfferBtn').addEventListener('click', () => {
       if (!haggleSession) return;
       const offer = Number(document.getElementById('haggleSlider').value);
-      const dropBonus = state.skills.tongue * 6;
+      const repBonus = Math.min(18, Math.floor((state.prestige || 0) / 10));
+      const dropBonus = state.skills.tongue * 6 + repBonus;
       haggleSession.round += 1;
       document.getElementById('haggleRoundBadge').textContent = `Tur ${haggleSession.round}`;
       appendHaggleMsg('player', `Teklifim: ${formatTL(offer)}`);
 
       if (haggleSession.mode === 'buy') {
+        if (offer > state.money) { SoundFX.play('fail'); showToast('Kasandaki paradan fazla teklif veremezsin!'); return; }
         const item = state.marketItems.find(i => i.id === haggleSession.itemId);
         if (!item) return;
         if (offer >= haggleSession.targetPrice) {
@@ -2205,10 +3342,10 @@
 
         if (haggleSession.patience <= 0) {
           item.soldOut = true;
-          state.prestige = Math.max(0, state.prestige - 3);
+          state.prestige = Math.max(0, state.prestige - 5);
           SoundFX.play('fail');
           closeHaggleModal();
-          showToast(`😡 ${item.seller} tezgahı kapattı! (-3 İtibar)`);
+          showToast(`${item.seller}: ${pickLine(HAGGLE_DIALOGUES.buyWalkout)} (-5 İtibar)`);
           renderAll();
         } else {
           haggleSession.askPrice = Math.max(haggleSession.targetPrice, Math.round((haggleSession.askPrice * 0.92) / 50) * 50);
@@ -2274,12 +3411,30 @@
 
     function completePurchase(item, pricePaid) {
       if (state.money < pricePaid) { SoundFX.play('fail'); showToast('Paran yetmiyor!'); return; }
+      const cTier = getCaravanTier();
+      if (state.inventory.length >= cTier.maxCargo) {
+        // Cargo full: sell immediately at 70% quick-flip price
+        state.money -= pricePaid;
+        item.soldOut = true;
+        const quickVal = Math.round(item.trueValue * 0.7);
+        state.money += quickVal;
+        SoundFX.play('coin');
+        showToast(`📦 Karavan depon dolu (${cTier.maxCargo}/${cTier.maxCargo})! Eşya elden ${formatTL(quickVal)} fiyata satıldı.`);
+        closeHaggleModal();
+        renderAll();
+        return;
+      }
       state.money -= pricePaid;
       item.soldOut = true;
+      if (item.baseId && item.baseId.startsWith('myth_') && !item.isFake) { if (!state.foundMythics) state.foundMythics = []; if (!state.foundMythics.includes(item.baseId)) state.foundMythics.push(item.baseId); }
       state.inventory.push({ id: 'itm_' + Date.now(), baseId: item.baseId, slot: item.slot || 'fun', name: item.name, icon: item.icon, category: item.category, rarity: item.rarity, isFake: item.isFake, trueValue: item.trueValue, restored: false, paid: pricePaid });
       if (state.quests) state.quests.q_buy2 = (state.quests.q_buy2 || 0) + 1;
       SoundFX.play('coin');
-      showToast(`${item.icon} ${item.name} ${formatTL(pricePaid)} karşılığında alındı!`);
+      const pts = item.isFake ? 0 : (RARITY_POINTS[item.rarity] || 10);
+      if (pts > 0) addScore(pts, `${item.icon} ${item.name} aldı (+${pts}P)`);
+      else state.lastAction = `Sahte ${item.name} aldı`;
+      gainXP(15);
+      showToast(`${item.icon} ${item.name} ${formatTL(pricePaid)} karşılığında alındı! (+${pts} Puan)`);
       closeHaggleModal();
       renderAll();
     }
@@ -2295,10 +3450,19 @@
         return;
       }
       if (state.quests) state.quests.q_sell1 = (state.quests.q_sell1 || 0) + 1;
+      if (isVipOrderSatisfied()) {
+        const vipOrd = VIP_ORDERS[(state.vipOrderIndex || 0) % VIP_ORDERS.length];
+        salePrice += vipOrd.bonus;
+        state.prestige += 20;
+        state.vipOrderIndex = (state.vipOrderIndex || 0) + 1;
+        showToast(`🌟 Özel Sipariş Bonusu: +${formatTL(vipOrd.bonus)}!`);
+      }
       const tier = CARAVAN_TIERS[state.caravanTierIndex];
-      state.money += salePrice;
+      const chassisCost = Math.round(tier.baseVal * 0.4);
+      const netSale = Math.max(0, salePrice - chassisCost);
+      state.money += netSale;
       state.soldCount += 1;
-      state.totalProfit += (salePrice - tier.baseCost);
+      state.totalProfit += (netSale - tier.baseCost);
       state.prestige += 25 + state.installedItems.length * 10;
       state.skillPoints += 1;
 
@@ -2329,11 +3493,26 @@
       renderAll();
     });
 
+    document.getElementById('museumList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-sell-museum-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.sellMuseumIdx);
+      const it = state.museum[idx];
+      if (!it) return;
+      const val = Math.round(it.trueValue * 1.25);
+      state.museum.splice(idx, 1);
+      state.money += val;
+      SoundFX.play('coin');
+      showToast(`🏛️ Müzedeki ${it.name} ${formatTL(val)} fiyata satıldı!`);
+      renderAll();
+    });
+
     document.getElementById('staffList').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-hire-staff]');
       if (!btn) return;
       const st = STAFF_DEF.find(x => x.id === btn.dataset.hireStaff);
       if (!st || (state.staff && state.staff[st.id])) return;
+      if (isWeekend()) { SoundFX.play('fail'); showToast('📅 İşe alım işlemleri hafta sonu kapalıdır!'); return; }
       if (state.money < st.cost) { SoundFX.play('fail'); showToast(`${st.name} için ${formatTL(st.cost)} gerekli!`); return; }
       state.money -= st.cost;
       if (!state.staff) state.staff = {};
@@ -2344,11 +3523,15 @@
     });
 
     document.getElementById('takeLoanBtn').addEventListener('click', () => {
+      if (isWeekend()) { SoundFX.play('fail'); showToast('📅 Banka hafta sonları (Cmt-Paz) kapalıdır!'); return; }
       if (state.loanDebt > 0) { SoundFX.play('fail'); showToast('Önce mevcut kredi borcunu bitir!'); return; }
-      state.money += 5000;
-      state.loanDebt = 5500;
+      const amt = getLoanLimit();
+      const score = getCreditScore();
+      const grade = getCreditGrade(score);
+      state.money += amt;
+      state.loanDebt = Math.round(amt * (1 + grade.interest));
       SoundFX.play('coin');
-      showToast('🏦 5.000 ₺ esnaf kredisi kasaya yattı!');
+      showToast(`🏦 ${formatTL(amt)} kredi çekildi! (Not: ${score}, Faiz: %${Math.round(grade.interest * 100)})`);
       renderAll();
     });
 
@@ -2359,7 +3542,7 @@
       if (keptProfile.starterClass && state.skills) {
         state.skills[keptProfile.starterClass] = 1;
       }
-      state.marketItems = generateMarketItems('esenler');
+      state.marketItems = generateMarketItems('istanbul_0');
       saveState();
       SoundFX.play('tap');
       showToast('🔄 Kariyer sıfırlandı, hesabın korundu!');
@@ -2433,7 +3616,7 @@
       SoundFX.play('tap');
     });
 
-    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+    document.getElementById('saveProfileBtn').addEventListener('click', async () => {
       setAuthError('');
       const accounts = getAccountsMap();
 
@@ -2456,14 +3639,27 @@
         return;
       }
 
+      const fb = getFirebaseUrl();
       if (authMode === 'login') {
-        if (!accounts[username] || accounts[username].password !== password) {
+        let acc = accounts[username] || null;
+        if (fb) {
+          try {
+            const res = await fetch(`${fb}/accounts/${username}.json`);
+            if (res.ok) {
+              const cloudAcc = await res.json();
+              if (cloudAcc && cloudAcc.password) acc = cloudAcc;
+            }
+          } catch (e) {}
+        }
+        if (!acc || acc.password !== password) {
           SoundFX.play('fail');
           setAuthError('Kullanıcı adı veya şifre hatalı!');
           return;
         }
+        accounts[username] = acc;
+        setAccountsMap(accounts);
         setActiveUsername(username);
-        state = hydrateState(accounts[username].data);
+        state = hydrateState(acc.data);
         document.getElementById('onboardingModal').classList.add('hidden');
         document.getElementById('onboardingModal').classList.remove('flex');
         SoundFX.play('coin');
@@ -2474,7 +3670,17 @@
       }
 
       // Register mode
-      if (accounts[username]) {
+      let existsCloud = false;
+      if (fb) {
+        try {
+          const res = await fetch(`${fb}/accounts/${username}.json`);
+          if (res.ok) {
+            const existing = await res.json();
+            if (existing) existsCloud = true;
+          }
+        } catch (e) {}
+      }
+      if (accounts[username] || existsCloud) {
         SoundFX.play('fail');
         setAuthError('Bu kullanıcı adı zaten alınmış! Giriş Yap sekmesini dene.');
         return;
@@ -2482,13 +3688,14 @@
       const nameVal = document.getElementById('regNameInput').value.trim() || username;
       const shopVal = document.getElementById('regShopInput').value.trim() || `${nameVal} Garaj`;
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      state.marketItems = generateMarketItems('esenler');
+      state.marketItems = generateMarketItems('istanbul_0');
       state.profile = { onboarded: true, username, name: nameVal, shopName: shopVal, avatar: selectedAvatar, starterClass: selectedClass };
       state.skills[selectedClass] = 1;
 
       accounts[username] = { password, data: state };
       setAccountsMap(accounts);
       setActiveUsername(username);
+      if (fb) { try { await fetch(`${fb}/accounts/${username}.json`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(accounts[username]) }); } catch (e) {} }
 
       document.getElementById('onboardingModal').classList.add('hidden');
       document.getElementById('onboardingModal').classList.remove('flex');
@@ -2507,6 +3714,206 @@
     });
 
     document.getElementById('editProfileBtn').addEventListener('click', () => openOnboarding(true));
+    document.getElementById('profEditBtn').addEventListener('click', () => openOnboarding(true));
+
+    // --- Refuel & Tow Truck Handlers ---
+    document.getElementById('quickRefuelBtn').addEventListener('click', () => {
+      const cTier = getCaravanTier();
+      const missing = Math.max(0, cTier.maxFuel - Math.round(state.fuel || 0));
+      if (missing <= 0) { showToast('⛽ Depo zaten tam dolu!'); return; }
+      const cost = missing * 28;
+      if (state.money < cost) {
+        const affordL = Math.floor(state.money / 28);
+        if (affordL < 1) { SoundFX.play('fail'); showToast('Yakıt alacak paran yok!'); return; }
+        state.money -= affordL * 28;
+        state.fuel += affordL;
+        state.isStranded = false;
+        SoundFX.play('coin');
+        showToast(`⛽ ${affordL} L yakıt alındı (${formatTL(affordL * 28)}).`);
+      } else {
+        state.money -= cost;
+        state.fuel = cTier.maxFuel;
+        state.isStranded = false;
+        SoundFX.play('coin');
+        showToast(`⛽ Depo fullendi! (-${formatTL(cost)})`);
+      }
+      renderAll();
+    });
+
+    document.getElementById('callTowBtn').addEventListener('click', () => {
+      if (state.money < 650) { SoundFX.play('fail'); showToast('Çekici için 650 ₺ lazım! (Profil sekmesinden kredi çekebilirsin)'); return; }
+      state.money -= 650;
+      state.isStranded = false;
+      state.activeDistrictId = 'esenler';
+      state.fuel = Math.min(getCaravanTier().maxFuel, 15);
+      SoundFX.play('tap');
+      showToast('🚛 Çekici seni atölyeye geri getirdi (+15L yedek yakıt).');
+      renderAll();
+      switchTab('workshop');
+    });
+
+    document.getElementById('roadFuelBtn').addEventListener('click', () => {
+      if (state.money < 450) { SoundFX.play('fail'); showToast('Yol yardımı için 450 ₺ lazım!'); return; }
+      state.money -= 450;
+      state.isStranded = false;
+      state.fuel = Math.min(getCaravanTier().maxFuel, 15);
+      SoundFX.play('coin');
+      showToast('⛽ Acil yol yakıtı (+15L) dolduruldu, yola devam!');
+      renderAll();
+    });
+
+    // --- Live Mezat (Sell Auction) Logic ---
+    let mezatSession = null;
+    function openMezatModal(item) {
+      const est = item.restored ? Math.round(item.trueValue * getRestoreMultiplier()) : item.trueValue;
+      const startBid = Math.round((est * 0.55) / 50) * 50;
+      // Sometimes hot auction (up to 1.85x), sometimes cold (0.85x)
+      const isHot = Math.random() > 0.4;
+      const maxCap = Math.round((est * (isHot ? 1.45 + Math.random() * 0.45 : 0.78 + Math.random() * 0.15)) / 50) * 50;
+      mezatSession = { itemId: item.id, est, currentBid: startBid, maxCap, round: 0, isHot };
+
+      document.getElementById('mezatItemTitle').textContent = `${item.icon} ${item.name}`;
+      document.getElementById('mezatEstVal').textContent = formatTL(est);
+      document.getElementById('mezatCurrentBid').textContent = formatTL(startBid);
+      document.getElementById('mezatBidderName').textContent = 'Açılış Teklifi: Salondan ilk el kalktı!';
+      document.getElementById('mezatLog').innerHTML = `<div>🎙️ Mezatçı: "${item.name} için ${formatTL(startBid)} ile açılışı yapıyoruz!"</div>`;
+      document.getElementById('mezatModal').classList.remove('hidden');
+      document.getElementById('mezatModal').classList.add('flex');
+      SoundFX.play('tap');
+    }
+
+    document.getElementById('closeMezatBtn').addEventListener('click', () => {
+      document.getElementById('mezatModal').classList.add('hidden');
+      document.getElementById('mezatModal').classList.remove('flex');
+      mezatSession = null;
+    });
+
+    document.getElementById('mezatNextRoundBtn').addEventListener('click', () => {
+      if (!mezatSession) return;
+      mezatSession.round += 1;
+      const log = document.getElementById('mezatLog');
+      const bidders = ['Koleksiyoncu Demir', 'Antikacı Müjdat', 'Gizemli Alıcı', 'Influencer Lara', 'Hurdacı Rıza'];
+      const who = bidders[Math.floor(Math.random() * bidders.length)];
+
+      if (mezatSession.currentBid >= mezatSession.maxCap || mezatSession.round > 5) {
+        log.innerHTML += `<div class="text-amber-300">🎙️ Salonda başka el kalkmıyor! Son teklif: ${formatTL(mezatSession.currentBid)}</div>`;
+        document.getElementById('mezatBidderName').textContent = 'Salon sessiz — Çekiç vurabilirsin!';
+        SoundFX.play('fail');
+      } else {
+        const step = Math.max(100, Math.round((mezatSession.est * (0.1 + Math.random() * 0.14)) / 50) * 50);
+        mezatSession.currentBid = Math.min(mezatSession.maxCap, mezatSession.currentBid + step);
+        document.getElementById('mezatCurrentBid').textContent = formatTL(mezatSession.currentBid);
+        document.getElementById('mezatBidderName').textContent = `Son Teklif: ${who}`;
+        log.innerHTML += `<div class="text-emerald-300">✋ ${who}: "${formatTL(mezatSession.currentBid)} veriyorum!"</div>`;
+        SoundFX.play('tap');
+      }
+      log.scrollTop = log.scrollHeight;
+    });
+
+    document.getElementById('mezatHammerBtn').addEventListener('click', () => {
+      if (!mezatSession) return;
+      const idx = state.inventory.findIndex(i => i.id === mezatSession.itemId);
+      if (idx === -1) return;
+      const item = state.inventory[idx];
+      if (item.isFake && mezatSession.currentBid > item.trueValue * 1.5 && Math.random() < 0.5) {
+        state.prestige = Math.max(0, state.prestige - 15);
+        state.money = Math.max(0, state.money - 1000);
+        SoundFX.play('fail');
+        showToast('🚨 Mezat eksperi sahte ürünü yakaladı! (-1.000 ₺ ceza, -15 İtibar)');
+        document.getElementById('mezatModal').classList.add('hidden');
+        document.getElementById('mezatModal').classList.remove('flex');
+        mezatSession = null;
+        renderAll();
+        return;
+      }
+      state.inventory.splice(idx, 1);
+      state.money += mezatSession.currentBid;
+      state.totalProfit += (mezatSession.currentBid - item.paid);
+      state.prestige += 8;
+      SoundFX.play('coin');
+      showToast(`🔨 Mezat bitti! ${item.name} ${formatTL(mezatSession.currentBid)} fiyata satıldı!`);
+      document.getElementById('mezatModal').classList.add('hidden');
+      document.getElementById('mezatModal').classList.remove('flex');
+      mezatSession = null;
+      renderAll();
+    });
+
+    document.getElementById('saveFirebaseUrlBtn').addEventListener('click', () => {
+      const val = document.getElementById('firebaseUrlInput').value.trim();
+      try { localStorage.setItem('hurda_avcisi_fb_url', val); } catch (e) {}
+      SoundFX.play('tap');
+      showToast(val ? '🟢 Online Firebase sunucusu bağlandı!' : '📡 Yerel moda dönüldü.');
+      renderOnlineAuctions();
+    });
+
+    document.getElementById('refreshOnlineAuctionsBtn').addEventListener('click', async () => {
+      SoundFX.play('tap');
+      await checkOnlineInbox();
+      renderOnlineAuctions();
+    });
+
+    document.getElementById('postOnlineAuctionBtn').addEventListener('click', async () => {
+      const id = document.getElementById('onlinePostSelect').value;
+      if (!id) { showToast('Önce envanterden bir eşya seç!'); return; }
+      const idx = state.inventory.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const item = state.inventory.splice(idx, 1)[0];
+      const rec = {
+        id: 'onl_' + Date.now(),
+        itemName: item.name,
+        itemIcon: item.icon,
+        itemData: item,
+        sellerUsername: (state.profile && state.profile.username) || '',
+        sellerName: (state.profile && state.profile.name) || 'Esnaf',
+        currentBid: Math.round(item.trueValue * 0.75 / 50) * 50,
+        highestBidder: '',
+        highestBidderUsername: '',
+        status: 'open'
+      };
+      await saveOnlineAuctionRecord(rec);
+      SoundFX.play('coin');
+      showToast(`🌐 ${item.name} online mezata çıkarıldı!`);
+      renderAll();
+    });
+
+    document.getElementById('onlineAuctionsList').addEventListener('click', async (e) => {
+      const bidBtn = e.target.closest('button[data-bid-online]');
+      if (bidBtn) {
+        const auctions = await fetchOnlineAuctions();
+        const a = auctions.find(x => x.id === bidBtn.dataset.bidOnline);
+        if (!a || a.status !== 'open') return;
+        const nextBid = a.currentBid + Number(bidBtn.dataset.inc);
+        if (state.money < nextBid) { SoundFX.play('fail'); showToast('Bu pey için kasanda yeterli para yok!'); return; }
+        a.currentBid = nextBid;
+        a.highestBidder = (state.profile && state.profile.name) || 'Esnaf';
+        a.highestBidderUsername = (state.profile && state.profile.username) || '';
+        await saveOnlineAuctionRecord(a);
+        SoundFX.play('tap');
+        showToast(`✋ ${formatTL(nextBid)} pey verildi!`);
+        renderOnlineAuctions();
+        return;
+      }
+      const closeBtn = e.target.closest('button[data-close-online]');
+      if (closeBtn) {
+        const auctions = await fetchOnlineAuctions();
+        const a = auctions.find(x => x.id === closeBtn.dataset.closeOnline);
+        if (!a || a.status !== 'open') return;
+        a.status = 'closed';
+        await saveOnlineAuctionRecord(a);
+        if (a.highestBidder && a.highestBidderUsername) {
+          await sendOnlineInboxDelivery(a.highestBidderUsername, a.id, { item: a.itemData, price: a.currentBid, sellerName: a.sellerName });
+          state.money += a.currentBid;
+          state.prestige += 10;
+          addScore(20, `🌐 ${a.itemName} online sattı (+20P)`);
+          SoundFX.play('coin');
+          showToast(`🔨 ${a.itemName}, ${a.highestBidder} adlı oyuncuya ${formatTL(a.currentBid)} ile satıldı!`);
+        } else {
+          if (a.itemData) state.inventory.push(a.itemData);
+          showToast('Mezat teklif gelmeden kapatıldı, eşya envanterine döndü.');
+        }
+        renderAll();
+      }
+    });
 
     window.onload = () => {
       loadRandomStorageUnit();
@@ -2514,6 +3921,8 @@
       switchTab('home');
       if (!state.profile || !state.profile.onboarded) {
         openOnboarding(false);
+      } else {
+        checkOnlineInbox();
       }
     };
   </script>
