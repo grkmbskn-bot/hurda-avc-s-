@@ -62,10 +62,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="timeModeBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold border border-slate-700 text-sky-300 transition" title="Gün hızını değiştir">
-            ⏱️ Hızlı Gün
-          </button>
-          <button id="soundToggleBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-bold border border-slate-700 transition">
+          <button id="soundToggleBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 transition">
             🔊
           </button>
         </div>
@@ -812,7 +809,6 @@
       skills: { eye: 0, tongue: 0, craft: 0 },
       day: 1,
       dayElapsedSec: 0,
-      realHourMode: false, // false = 55s per day (fast), true = 3600s (1 real hour) per day
       lastTickMs: Date.now(),
       soldCount: 0,
       totalProfit: 0,
@@ -873,8 +869,8 @@
       };
       const now = Date.now();
       const diffSec = Math.max(0, Math.floor((now - (merged.lastTickMs || now)) / 1000));
-      const dayLen = merged.realHourMode ? 3600 : 55;
-      if (merged.realHourMode && diffSec > 0) {
+      const dayLen = 150;
+      if (diffSec > 20) {
         const total = merged.dayElapsedSec + diffSec;
         const daysPassed = Math.floor(total / dayLen);
         merged.dayElapsedSec = total % dayLen;
@@ -1021,7 +1017,7 @@
     }
 
     function updateDayClockUI() {
-      const dayLen = state.realHourMode ? 3600 : 55;
+      const dayLen = 150;
       const pct = Math.min(100, (state.dayElapsedSec / dayLen) * 100);
       const rem = Math.max(0, dayLen - state.dayElapsedSec);
 
@@ -1035,17 +1031,13 @@
       document.getElementById('dayPhaseIcon').textContent = (8 + Math.floor(totalMins / 60)) >= 19 ? '🌙' : '☀️';
       document.getElementById('dayProgressBar').style.width = `${pct}%`;
 
-      if (state.realHourMode) {
-        const m = Math.floor(rem / 60);
-        const s = rem % 60;
-        document.getElementById('dayCountdownLabel').textContent = `${m}dk ${s}s`;
-      } else {
-        document.getElementById('dayCountdownLabel').textContent = `${rem}s`;
-      }
+      const m = Math.floor(rem / 60);
+      const s = String(rem % 60).padStart(2, '0');
+      document.getElementById('dayCountdownLabel').textContent = m > 0 ? `${m}:${s}` : `${s}s`;
     }
 
     setInterval(() => {
-      const dayLen = state.realHourMode ? 3600 : 55;
+      const dayLen = 150;
       state.dayElapsedSec += 1;
       if (state.dayElapsedSec >= dayLen) {
         advanceDayAuto();
@@ -1074,8 +1066,7 @@
       document.getElementById('hudShopName').textContent = prof.shopName;
       document.getElementById('hudPrestige').textContent = '⭐ ' + state.prestige;
       document.getElementById('hudSkillPts').textContent = '⚡ ' + state.skillPoints + ' SP';
-      document.getElementById('timeModeBtn').textContent = state.realHourMode ? '🕐 1 Saat = 1 Gün' : '⏱️ Hızlı Gün';
-      document.getElementById('timeModeExplain').textContent = state.realHourMode ? 'Gerçek Zaman: Her 1 saatte 1 gün' : 'Hızlı Mod: Her 55 saniyede 1 gün';
+      document.getElementById('timeModeExplain').textContent = 'Otomatik Akış: Her 2.5 dakikada 1 gün';
     }
 
     function renderEvent() {
@@ -1798,13 +1789,7 @@
 
     document.getElementById('startAuctionBtn').addEventListener('click', startStorageAuction);
 
-    document.getElementById('timeModeBtn').addEventListener('click', () => {
-      state.realHourMode = !state.realHourMode;
-      state.dayElapsedSec = 0;
-      SoundFX.play('tap');
-      showToast(state.realHourMode ? '🕐 Gerçek Zamanlı Mod: Her 1 saat = 1 gün' : '⏱️ Hızlı Mod: Her 55 saniye = 1 gün');
-      renderAll();
-    });
+
 
     document.getElementById('soundToggleBtn').addEventListener('click', () => {
       SoundFX.enabled = !SoundFX.enabled;
