@@ -951,10 +951,11 @@
 
     // --- Catalogs & Traits ---
     const TRAITS = [
-      { id: 'greedy', label: 'Açgözlü', desc: 'Fiyattan zor iner', acceptMult: 0.86, patienceDrop: 30 },
-      { id: 'impatient', label: 'Sabırsız', desc: 'Çabuk sinirlenir', acceptMult: 0.72, patienceDrop: 42 },
-      { id: 'naive', label: 'Saf', desc: 'Değerini pek bilmez', acceptMult: 0.55, patienceDrop: 20 },
-      { id: 'collector', label: 'Koleksiyoncu', desc: 'Nadir parçaya bayılır', acceptMult: 0.78, patienceDrop: 25 }
+      { id: 'shameless', label: 'Çirkef / Ahlaksız', desc: 'Ağzı bozuk, hemen parlar', acceptMult: 0.82, patienceDrop: 34 },
+      { id: 'greedy', label: 'Açgözlü', desc: 'Fiyattan zor iner', acceptMult: 0.86, patienceDrop: 28 },
+      { id: 'impatient', label: 'Sabırsız', desc: 'Çabuk sinirlenir', acceptMult: 0.72, patienceDrop: 40 },
+      { id: 'naive', label: 'Saf', desc: 'Değerini pek bilmez', acceptMult: 0.55, patienceDrop: 18 },
+      { id: 'collector', label: 'Koleksiyoncu', desc: 'Nadir parçaya bayılır', acceptMult: 0.78, patienceDrop: 24 }
     ];
 
     const WEEKDAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -1220,6 +1221,7 @@
       museum: [],
       foundMythics: [],
       friends: [],
+      tutorialStep: 0, // 0: Ekspertiz yap, 1: İlk eşya al, 2: Karavana tak, 3: Sv.2 ol & tüm sistemler aç!
       staff: { apprentice: false, mechanic: false },
       loanDebt: 0,
       vipOrderIndex: 0,
@@ -1549,7 +1551,19 @@
     }, 1000);
 
     // --- Rendering ---
+    function updateProgressiveLocks() {
+      const lvl = state.level || 1;
+      const subStorage = document.getElementById('subTabStorage');
+      const subTurkey = document.getElementById('subTabTurkey');
+      if (subStorage) subStorage.innerHTML = lvl >= 2 ? '🔐 Depo İhalesi' : '🔒 Depo (Sv.2)';
+      if (subTurkey) subTurkey.innerHTML = lvl >= 3 ? '🗺️ Türkiye' : '🔒 Harita (Sv.3)';
+
+      const navShow = document.getElementById('navShowroom');
+      if (navShow) navShow.querySelector('span:last-child').textContent = lvl >= 2 ? 'Satış' : '🔒 Sv.2';
+    }
+
     function renderAll() {
+      updateProgressiveLocks();
       renderHUD();
       syncPlayerLeaderboard();
       updateDayClockUI();
@@ -1743,13 +1757,17 @@
 
     function gainXP(amount) {
       state.xp = (state.xp || 0) + amount;
-      let needed = (state.level || 1) * 280;
+      let needed = (state.level || 1) === 1 ? 100 : (state.level || 1) * 260;
       while (state.xp >= needed) {
         state.xp -= needed;
         state.level = (state.level || 1) + 1;
         state.skillPoints = (state.skillPoints || 0) + 1;
-        needed = state.level * 280;
-        showToast(`🎉 Seviye Atladın! Yeni Seviye: Sv.${state.level} (+1 Yetenek Puanı)`);
+        needed = state.level === 1 ? 100 : state.level * 260;
+        if (state.level === 2) {
+          showToast('🔓 SEVİYE 2! Depo İhalesi, Mezat Salonu, Banka ve Türkiye Haritası AÇILDI!');
+        } else {
+          showToast(`🎉 Seviye Atladın! Yeni Seviye: Sv.${state.level} (+1 Yetenek Puanı)`);
+        }
       }
     }
 
@@ -1777,7 +1795,7 @@
       document.getElementById('homePlayerName').textContent = prof.name;
       document.getElementById('homeAvatarIcon').textContent = prof.avatar;
       document.getElementById('homeRankTitle').textContent = `${cur.title} • ${prof.shopName}`;
-      const needXp = (state.level || 1) * 280;
+      const needXp = (state.level || 1) === 1 ? 100 : (state.level || 1) * 260;
       const pct = Math.min(100, Math.round(((state.xp || 0) / needXp) * 100));
       document.getElementById('homeRepProgressText').textContent = `Sv.${state.level || 1} (${state.xp || 0} / ${needXp} XP • İtibar: ${state.prestige})`;
       document.getElementById('homeRepBar').style.width = `${pct}%`;
@@ -2411,8 +2429,7 @@
         state.museum.forEach(it => {
           const tile = document.createElement('div');
           tile.className = `bg-slate-900/90 border rounded-xl p-2.5 text-center rarity-${it.rarity}`;
-          const sellVal = Math.round(it.trueValue * 1.25);
-          tile.innerHTML = `<div class="text-2xl">${it.icon}</div><div class="text-[11px] font-bold text-white mt-1 truncate">${it.name}</div><div class="text-[10px] text-emerald-400">+320 ₺ / Gün</div><button data-sell-museum-idx="${mList.children.length}" type="button" class="mt-1.5 w-full py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-[10px] font-bold">💰 Sat (${formatTL(sellVal)})</button>`;
+          tile.innerHTML = `<div class="text-2xl">${it.icon}</div><div class="text-[11px] font-bold text-white mt-1 truncate">${it.name}</div><div class="text-[10px] text-emerald-400">+320 ₺ / Gün</div>`;
           mList.appendChild(tile);
         });
       }
@@ -2816,7 +2833,7 @@
               ${hasMuseum ? `🏛️ İlçe Müzesi Açık (${musItems} Eser • +${220 + musItems * 260}₺/gün)` : `🏛️ İlçe Müzesi Kur (${formatTL(d.museumCost)})`}
             </span>
             ${hasMuseum
-              ? `<button data-sell-to-museum="${d.id}" type="button" class="px-2 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold">Müzeye Eser Sat</button>`
+              ? `<span class="text-[10px] font-bold text-emerald-400">Aktif ✓</span>`
               : `<button data-open-museum="${d.id}" type="button" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-[10px] font-bold">Müze Aç</button>`
             }
           </div>
@@ -2959,26 +2976,7 @@
         return;
       }
 
-      const sellMusBtn = e.target.closest('button[data-sell-to-museum]');
-      if (sellMusBtn) {
-        const dId = sellMusBtn.dataset.sellToMuseum;
-        const d = getAllDistricts().find(x => x.id === dId);
-        const validIdx = state.inventory.findIndex(i => !i.isFake && (i.rarity === 'rare' || i.rarity === 'epic' || i.rarity === 'legendary'));
-        if (validIdx === -1) {
-          SoundFX.play('fail');
-          showToast('Müzeye satmak için envanterinde en az 1 Nadir/Epik/Efsanevi orijinal eşya olmalı!');
-          return;
-        }
-        const item = state.inventory.splice(validIdx, 1)[0];
-        const salePrice = Math.round(item.trueValue * 1.35);
-        state.money += salePrice;
-        state.prestige += 12;
-        if (!state.districtMuseums[dId]) state.districtMuseums[dId] = [];
-        state.districtMuseums[dId].push(item.name);
-        SoundFX.play('coin');
-        showToast(`🏛️ ${item.name}, ${d.name} Müzesi'ne ${formatTL(salePrice)} fiyata satıldı!`);
-        renderAll();
-      }
+
     });
 
     document.getElementById('cityOffersList').addEventListener('click', (e) => {
@@ -3055,7 +3053,10 @@
 
     document.getElementById('navMarket').addEventListener('click', () => switchTab('market'));
     document.getElementById('navWorkshop').addEventListener('click', () => switchTab('workshop'));
-    document.getElementById('navShowroom').addEventListener('click', () => switchTab('showroom'));
+    document.getElementById('navShowroom').addEventListener('click', () => {
+      if ((state.level || 1) < 2) { SoundFX.play('fail'); showToast('🔒 Mezat Salonu Seviye 2’de açılır! Önce pazardan eşya alıp atölyede tak.'); return; }
+      switchTab('showroom');
+    });
     document.getElementById('navProfile').addEventListener('click', () => switchTab('profile'));
 
     function switchMarketSub(sub) {
@@ -3070,8 +3071,15 @@
       });
     }
     document.getElementById('subTabStalls').addEventListener('click', () => switchMarketSub('stalls'));
-    document.getElementById('subTabStorage').addEventListener('click', () => switchMarketSub('storage'));
-    document.getElementById('subTabTurkey').addEventListener('click', () => { switchMarketSub('turkey'); renderTurkeyMap(); });
+    document.getElementById('subTabStorage').addEventListener('click', () => {
+      if ((state.level || 1) < 2) { SoundFX.play('fail'); showToast('🔒 Depo İhalesi Seviye 2’de açılır!'); return; }
+      switchMarketSub('storage');
+    });
+    document.getElementById('subTabTurkey').addEventListener('click', () => {
+      if ((state.level || 1) < 3) { SoundFX.play('fail'); showToast('🔒 Türkiye Haritası Seviye 3’te açılır!'); return; }
+      switchMarketSub('turkey');
+      renderTurkeyMap();
+    });
 
     document.getElementById('startAuctionBtn').addEventListener('click', startStorageAuction);
 
@@ -3107,6 +3115,7 @@
         if (state.money < cost) { SoundFX.play('fail'); showToast(`Ekspertiz için ${cost} ₺ lazım!`); return; }
         state.money -= cost;
         item.inspected = true;
+        if ((state.tutorialStep || 0) === 0) { state.tutorialStep = 1; state.money += 300; gainXP(35); showToast('🎯 Adım 1 Tamam! +300 ₺ & +35 XP. Şimdi pazarlık et!'); }
         SoundFX.play('tap');
         renderAll();
       } else if (btn.dataset.action === 'haggle') {
@@ -3142,6 +3151,7 @@
         }
         state.inventory.splice(state.inventory.indexOf(item), 1);
         state.installedItems.push(item);
+        if ((state.tutorialStep || 0) === 2) { state.tutorialStep = 3; state.money += 500; gainXP(45); showToast('🎯 Adım 3 Tamam! +500 ₺ bonus kazandın!'); }
         if (isFullCombo() && state.quests) state.quests.q_combo = 1;
         SoundFX.play('tap');
         showToast(`🚐 ${item.name} karavana takıldı!${isFullCombo() ? ' ✨ TAM SET KOMBO (+%20)!' : ''}`);
@@ -3157,6 +3167,7 @@
         if (!isGrandMezatDay()) { SoundFX.play('fail'); showToast(`Eşya satış mezatı 10 günde bir açılır! (Kalan: ${10 - ((state.day || 1) % 10)} gün)`); return; }
         openMezatModal(item);
       } else if (act === 'museum') {
+        if ((state.level || 1) < 4) { SoundFX.play('fail'); showToast('🔒 Kişisel Müze Seviye 4’te açılır!'); return; }
         if (item.isFake) { SoundFX.play('fail'); showToast('Sahte eşyalar müzeye konulamaz!'); return; }
         state.inventory.splice(idx, 1);
         state.museum.push(item);
@@ -3300,29 +3311,43 @@
     const HAGGLE_DIALOGUES = {
       buyInsult: [
         'Saçmalama lan, üstüne dükkanın tapusunu da vereyim mi?!',
-        'Ayıp ediyon dayı, bu fiyata anca boş kutusunu alırsın! Kafan mı güzel?',
-        'Hadi ordan çakal! Benim dükkan kirası senin tekliften fazla be!',
-        'Git ötede oyna birader, o paraya günahımı bile vermem!'
+        'Mal mısın nesin birader, bu fiyata anca boş kutusunu alırsın!',
+        'Hadi ordan ölücü çakal! Benim dükkan kirası senin tekliften fazla!',
+        'Kafan mı güzel dayı? Git bit pazarının çöp konteynerini karıştır!',
+        'Sana bu malı o paraya verirsem beni sanayide tefe koyarlar lan!',
+        'Ağzından çıkanı kulağın duyuyor mu senin? Ciddi teklif ver yoksa bas git!'
+      ],
+      buyRevoke: [
+        'Çok uzattın birader! Az önceki indirimi de geri aldım, fiyat {ASK} oldu, işine gelirse!',
+        'Sabrımı taşırdın lan! Eski sözümü bozuyorum, şimdi {ASK} vereceksen al yoksa ikile!',
+        'Sen beni enayi mi sandın çakal? Pazarlık bozuldu, yeni fiyat {ASK}!'
       ],
       buyWalkout: [
         '😡 "Ulan yürü git işine, senin gibi ölücünün sıfatına tüküreyim! Defol dükkanımdan!"',
         '😡 "Ağzını topla, mal mısın nesin lan! Kapatıyorum tezgahı, siktir git şuradan!"',
-        '😡 "Allah belanı vermesin, sinir hastası ettin beni! Alacağın olsun, defol!"'
+        '😡 "Sinir hastası ettin beni be! Ne halin varsa gör, defol!"',
+        '😡 "Seninle ticaret yapanın aklına tüküreyim! Kaldırıyorum malı, toz ol!"'
       ],
       buyLow: [
         'Yapma be usta, bizim de çoluk çocuk ekmek bekliyor. Gel {MID} civarına el sıkışalım.',
-        'İyi niyetlisin ama bu malın orijinali Avrupa’da bile zor bulunur. {MID} bandına çıkman lazım.',
-        'Senin gözlerin parladı, malın değerini anladın çakal! {MID} verirsen senin olsun.',
-        'Sabahın köründe tezgah açtık, o fiyata kurtarmaz. {MID} yap, hayrını gör.'
-      ],
-      buyGreet: [
-        'Hoş geldin usta! Tezgahın en nadide parçası bu, {ASK} dedim ama seninle konuşuruz.',
-        'Gel yaklaş, malzeme kendini belli ediyor zaten. {ASK} istiyorum, gönlünden ne kopar?'
+        'İyi niyetlisin ama bu malın orijinali Avrupa’da bile zor bulunur. {MID} bandına çık.',
+        'Gözlerin parladı çakal, malın değerini anladın! {MID} verirsen senin olsun.',
+        'Sabahın köründe tezgah açtık, o fiyata kurtarmaz. {MID} yap, hayrını gör.',
+        'Kardeşim sen de amma sıkı tuttun keseyi, {MID} de bitsin bu iş.',
+        'Valla zararına veremem, gelişi zaten yakın. {MID} verirsen paketleyeyim.'
       ],
       buyCharm: [
-        'Ağzın iyi laf yapıyor ha! Peşin paran da hazırsa senin güzel hatırına {ASK} olur.',
+        'Ağzın iyi laf yapıyor ha! Peşin paran da hazırsa senin hatırına {ASK} olur.',
         'Çaylar senden, gönül bizden olsun. Seni kırmayayım, fiyatı {ASK} seviyesine çektim!',
-        'Sürekli müşterimiz olacaksan başım üstüne. İlk alışverişin şerefine {ASK} yapıyorum.'
+        'Sürekli müşterimiz olacaksan başım üstüne. İlk alışverişin şerefine {ASK} yapıyorum.',
+        'Tamam be tatlı dilli esnaf, senin için {ASK} olsun da ayağın alışsın.'
+      ],
+      buyChatSlang: [
+        'Kardeşim laf kalabalığı yapma, cebindeki parayı konuştur da görelim!',
+        'Sabahtan beri boş muhabbet dinliyorum, alacaksan teklifini gönder yoksa kalabalık etme!',
+        'İyi esnaf boş konuşmaz, kaydır şu çubuğu görelim niyetini.',
+        'Gözüm tuttu seni ama çeneyle mal satılmaz birader, rakam söyle!',
+        'Bak arkada başka müşteri de sordu, nazlanma da teklifini bas!'
       ],
       buyRandom: [
         'Lafla peynir gemisi yürümez usta, aşağıdaki çubuktan güzel bir rakam gönder!',
@@ -3346,8 +3371,15 @@
       ]
     };
 
+    let _lastLineMap = {};
     function pickLine(arr, vars = {}) {
-      let s = arr[Math.floor(Math.random() * arr.length)];
+      const key = arr[0] || 'k';
+      let idx = Math.floor(Math.random() * arr.length);
+      if (arr.length > 1 && _lastLineMap[key] === idx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (arr.length - 1))) % arr.length;
+      }
+      _lastLineMap[key] = idx;
+      let s = arr[idx];
       Object.entries(vars).forEach(([k, v]) => { s = s.replaceAll(`{${k}}`, v); });
       return s;
     }
@@ -3410,7 +3442,14 @@
           appendHaggleMsg('npc', 'Maliyetler uçtu kardeşim ama seni kırmayız; aklındaki rakamı aşağıdan gönder bakalım!');
           return;
         }
-        appendHaggleMsg('npc', pickLine(HAGGLE_DIALOGUES.buyRandom));
+        if (lower.includes('lan') || lower.includes('kazık') || lower.includes('çöp') || lower.includes('aptal') || lower.includes('salak')) {
+          haggleSession.patience = Math.max(0, haggleSession.patience - 15);
+          updatePatienceUI(haggleSession.patience);
+          renderNpcFace(haggleSession.npcName, 'angry');
+          appendHaggleMsg('npc', pickLine(HAGGLE_DIALOGUES.buyInsult), 'angry');
+        } else {
+          appendHaggleMsg('npc', pickLine(HAGGLE_DIALOGUES.buyChatSlang));
+        }
       } else {
         if ((lower.includes('nakit') || lower.includes('son ne') || lower.includes('gönlümüz') || lower.includes('çay') || lower.includes('komşu')) && !haggleSession.charmed) {
           haggleSession.charmed = true;
@@ -3477,26 +3516,34 @@
 
     document.getElementById('sendOfferBtn').addEventListener('click', () => {
       if (!haggleSession) return;
+      hideDealConfirm();
       const offer = Number(document.getElementById('haggleSlider').value);
       const repBonus = Math.min(18, Math.floor((state.prestige || 0) / 10));
-      const dropBonus = state.skills.tongue * 6 + repBonus;
+      const dropBonus = (state.skills ? state.skills.tongue : 0) * 6 + repBonus;
       haggleSession.round += 1;
       document.getElementById('haggleRoundBadge').textContent = `Tur ${haggleSession.round}`;
       appendHaggleMsg('player', `Teklifim: ${formatTL(offer)}`);
 
       if (haggleSession.mode === 'buy') {
-        if (offer > state.money) { SoundFX.play('fail'); showToast('Kasandaki paradan fazla teklif veremezsin!'); return; }
+        if (offer > state.money) {
+          SoundFX.play('fail');
+          appendHaggleMsg('npc', 'Önce cebindeki paraya bak kardeşim, kasanda o kadar para yok!', 'angry');
+          showToast('Kasandaki paradan fazla teklif veremezsin!');
+          return;
+        }
         const item = state.marketItems.find(i => i.id === haggleSession.itemId);
         if (!item) return;
+
         if (offer >= haggleSession.targetPrice) {
           renderNpcFace(haggleSession.npcName, 'happy');
           appendHaggleMsg('npc', `Eyvallah usta! ${formatTL(offer)} benim için uygundur, el sıkışalım mı?`, 'happy');
           showDealConfirm(offer);
           return;
         }
-        const ratio = offer / haggleSession.targetPrice;
+
+        const ratio = offer / Math.max(1, haggleSession.targetPrice);
         const isInsult = ratio < 0.72;
-        const drop = Math.max(10, haggleSession.trait.patienceDrop - dropBonus + (isInsult ? 18 : 0));
+        const drop = Math.max(10, haggleSession.trait.patienceDrop - dropBonus + (isInsult ? 20 : 0));
         haggleSession.patience -= drop;
         updatePatienceUI(haggleSession.patience);
 
@@ -3507,16 +3554,23 @@
           closeHaggleModal();
           showToast(`${item.seller}: ${pickLine(HAGGLE_DIALOGUES.buyWalkout)} (-5 İtibar)`);
           renderAll();
+        } else if (isInsult || (haggleSession.round >= 4 && Math.random() < 0.45)) {
+          // Revoke previous concession & hike ask price back up!
+          haggleSession.askPrice = Math.min(item.askPrice, Math.round((haggleSession.askPrice * 1.1) / 50) * 50);
+          document.getElementById('acceptAskBtn').textContent = `Al (${formatTL(haggleSession.askPrice)})`;
+          renderNpcFace(haggleSession.npcName, 'angry');
+          const msg = isInsult
+            ? pickLine(HAGGLE_DIALOGUES.buyInsult) + ` Fiyatı geri ${formatTL(haggleSession.askPrice)} yaptım!`
+            : pickLine(HAGGLE_DIALOGUES.buyRevoke, { ASK: formatTL(haggleSession.askPrice) });
+          appendHaggleMsg('npc', msg, 'angry');
+          SoundFX.play('fail');
         } else {
           haggleSession.askPrice = Math.max(haggleSession.targetPrice, Math.round((haggleSession.askPrice * 0.92) / 50) * 50);
           document.getElementById('acceptAskBtn').textContent = `Al (${formatTL(haggleSession.askPrice)})`;
-          renderNpcFace(haggleSession.npcName, isInsult ? 'angry' : 'annoyed');
+          renderNpcFace(haggleSession.npcName, 'annoyed');
           const mid = Math.round(((offer + haggleSession.askPrice) / 2) / 50) * 50;
-          const witty = isInsult
-            ? pickLine(HAGGLE_DIALOGUES.buyInsult)
-            : pickLine(HAGGLE_DIALOGUES.buyLow, { MID: formatTL(Math.max(haggleSession.targetPrice, mid)) });
-          appendHaggleMsg('npc', witty, isInsult ? 'angry' : 'npc');
-          SoundFX.play(isInsult ? 'fail' : 'tap');
+          appendHaggleMsg('npc', pickLine(HAGGLE_DIALOGUES.buyLow, { MID: formatTL(Math.max(haggleSession.targetPrice, mid)) }), 'npc');
+          SoundFX.play('tap');
         }
       } else {
         if (offer <= haggleSession.maxAcceptable) {
@@ -3573,15 +3627,8 @@
       if (state.money < pricePaid) { SoundFX.play('fail'); showToast('Paran yetmiyor!'); return; }
       const cTier = getCaravanTier();
       if (state.inventory.length >= cTier.maxCargo) {
-        // Cargo full: sell immediately at 70% quick-flip price
-        state.money -= pricePaid;
-        item.soldOut = true;
-        const quickVal = Math.round(item.trueValue * 0.7);
-        state.money += quickVal;
-        SoundFX.play('coin');
-        showToast(`📦 Karavan depon dolu (${cTier.maxCargo}/${cTier.maxCargo})! Eşya elden ${formatTL(quickVal)} fiyata satıldı.`);
-        closeHaggleModal();
-        renderAll();
+        SoundFX.play('fail');
+        showToast(`📦 Karavan depon dolu (${cTier.maxCargo}/${cTier.maxCargo})! Mezat gününde eşya sat veya daha büyük karavan al.`);
         return;
       }
       state.money -= pricePaid;
@@ -3591,6 +3638,7 @@
       if (state.quests) state.quests.q_buy2 = (state.quests.q_buy2 || 0) + 1;
       SoundFX.play('coin');
       const pts = item.isFake ? 0 : (RARITY_POINTS[item.rarity] || 10);
+      if ((state.tutorialStep || 0) <= 1) { state.tutorialStep = 2; gainXP(35); }
       if (pts > 0) addScore(pts, `${item.icon} ${item.name} aldı (+${pts}P)`);
       else state.lastAction = `Sahte ${item.name} aldı`;
       gainXP(15);
@@ -3653,25 +3701,12 @@
       renderAll();
     });
 
-    document.getElementById('museumList').addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-sell-museum-idx]');
-      if (!btn) return;
-      const idx = Number(btn.dataset.sellMuseumIdx);
-      const it = state.museum[idx];
-      if (!it) return;
-      const val = Math.round(it.trueValue * 1.25);
-      state.museum.splice(idx, 1);
-      state.money += val;
-      SoundFX.play('coin');
-      showToast(`🏛️ Müzedeki ${it.name} ${formatTL(val)} fiyata satıldı!`);
-      renderAll();
-    });
-
     document.getElementById('staffList').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-hire-staff]');
       if (!btn) return;
       const st = STAFF_DEF.find(x => x.id === btn.dataset.hireStaff);
       if (!st || (state.staff && state.staff[st.id])) return;
+      if ((state.level || 1) < 3) { SoundFX.play('fail'); showToast('🔒 Çırak & Usta Kiralama Seviye 3’te açılır!'); return; }
       if (isWeekend()) { SoundFX.play('fail'); showToast('📅 İşe alım işlemleri hafta sonu kapalıdır!'); return; }
       if (state.money < st.cost) { SoundFX.play('fail'); showToast(`${st.name} için ${formatTL(st.cost)} gerekli!`); return; }
       state.money -= st.cost;
@@ -3683,6 +3718,7 @@
     });
 
     document.getElementById('takeLoanBtn').addEventListener('click', () => {
+      if ((state.level || 1) < 2) { SoundFX.play('fail'); showToast('🔒 Esnaf Bankası Seviye 2’de açılır!'); return; }
       if (isWeekend()) { SoundFX.play('fail'); showToast('📅 Banka hafta sonları (Cmt-Paz) kapalıdır!'); return; }
       if (state.loanDebt > 0) { SoundFX.play('fail'); showToast('Önce mevcut kredi borcunu bitir!'); return; }
       const amt = getLoanLimit();
