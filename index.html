@@ -65,70 +65,55 @@
 
   <div class="w-full max-w-md min-h-screen flex flex-col bg-slate-900 border-x border-slate-800 relative pb-20">
 
-    <!-- Top HUD -->
-    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-3.5 py-2.5 space-y-2">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">🚐</span>
-          <div>
-            <h1 class="text-sm font-extrabold tracking-tight text-amber-400 leading-none">HURDA AVCISI</h1>
-            <p id="hudShopName" class="text-[10px] text-slate-400 font-medium">Karavan, Depo & Bit Pazarı</p>
+    <!-- Top HUD (Clean & Compact 2-Row Mobile Game Bar) -->
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/80 px-3.5 py-2 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">🚐</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-xs font-extrabold tracking-tight text-amber-400">HURDA AVCISI</h1>
+              <span id="hudShopName" class="text-[10px] text-slate-400 truncate">• Garaj</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[10px] text-slate-300">
+              <span id="dayPhaseIcon">☀️</span>
+              <span id="hudDay" class="font-bold text-sky-300">Gün 1</span>
+              <span id="hudClock" class="font-mono text-slate-400">08:00</span>
+              <span id="dayCountdownLabel" class="font-mono text-[9px] text-slate-500">(3:00)</span>
+            </div>
           </div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button id="soundToggleBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 transition">
-            🔊
-          </button>
-        </div>
-      </div>
-
-      <!-- Auto Day Progress Bar -->
-      <div class="bg-slate-950/80 rounded-xl px-2.5 py-1.5 border border-slate-800 flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 shrink-0">
-          <span id="dayPhaseIcon" class="text-xs">☀️</span>
-          <span id="hudDay" class="text-xs font-extrabold text-sky-400">Gün 1</span>
-          <span id="hudClock" class="text-[11px] font-mono text-slate-300">08:00</span>
-        </div>
-        <div class="flex-1 h-2 bg-slate-800 rounded-full overflow-hidden">
-          <div id="dayProgressBar" class="h-full bg-gradient-to-r from-amber-400 via-sky-400 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <span id="dayCountdownLabel" class="text-[10px] font-mono text-slate-400 shrink-0">55s</span>
-      </div>
-
-      <!-- Daily Expense & Net Flow Strip + Mezat Countdown -->
-      <div class="flex items-center justify-between text-[10px] px-1">
-        <span id="hudDailyExpense" class="text-rose-400 font-semibold">📉 Gider: -250 ₺</span>
-        <span id="hudMezatCountdown" class="text-amber-300 font-bold">🔨 Mezat: 10. Gün</span>
-        <span id="hudDailyIncome" class="text-emerald-400 font-semibold">📈 Gelir: +0 ₺</span>
-      </div>
-
-      <!-- Core Stats -->
-      <div class="grid grid-cols-3 gap-1.5 text-center">
-        <div class="bg-slate-800/80 rounded-xl py-1 px-2 border border-slate-700/60">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Kasa</div>
-          <div id="hudMoney" class="text-xs font-extrabold text-emerald-400">15.000 ₺</div>
-        </div>
-        <div class="bg-slate-800/80 rounded-xl py-1 px-2 border border-slate-700/60">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Seviye • İtibar</div>
-          <div id="hudPrestige" class="text-xs font-extrabold text-amber-400">Sv.1 • 🤝10</div>
-        </div>
-        <div class="bg-slate-800/80 rounded-xl py-1 px-2 border border-slate-700/60">
-          <div class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Yetenek</div>
-          <div id="hudSkillPts" class="text-xs font-extrabold text-purple-400">⚡ 1 SP</div>
+          <button id="quickRefuelBtn" type="button" class="px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-[10px] font-bold border border-amber-500/30 transition">⛽ +Yakıt</button>
+          <button id="soundToggleBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 transition">🔊</button>
         </div>
       </div>
 
-      <!-- Caravan Fuel & Cargo Capacity Strip -->
-      <div class="grid grid-cols-2 gap-1.5">
-        <div class="bg-slate-950/70 rounded-xl px-2.5 py-1 border border-slate-800 flex items-center justify-between">
-          <span id="hudFuelText" class="text-[10px] font-bold text-amber-300">⛽ 40/40 L</span>
-          <button id="quickRefuelBtn" type="button" class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold border border-amber-500/40">+Doldur</button>
+      <!-- Thin Day Progress Line -->
+      <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+        <div id="dayProgressBar" class="h-full bg-gradient-to-r from-amber-400 via-sky-400 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Compact 4-Stat Pill Strip -->
+      <div class="grid grid-cols-4 gap-1.5 text-center">
+        <div class="bg-slate-800/70 rounded-xl py-1 px-1 border border-slate-700/50">
+          <div class="text-[8px] uppercase text-slate-400 font-semibold">Kasa</div>
+          <div id="hudMoney" class="text-[11px] font-extrabold text-emerald-400 truncate">6.500 ₺</div>
         </div>
-        <div class="bg-slate-950/70 rounded-xl px-2.5 py-1 border border-slate-800 flex items-center justify-between">
-          <span id="hudCargoText" class="text-[10px] font-bold text-sky-300">📦 Depo: 0/4</span>
-          <span id="hudLocationTag" class="text-[9px] text-slate-400 truncate">Esenler</span>
+        <div class="bg-slate-800/70 rounded-xl py-1 px-1 border border-slate-700/50">
+          <div class="text-[8px] uppercase text-slate-400 font-semibold">Seviye</div>
+          <div id="hudPrestige" class="text-[11px] font-extrabold text-amber-400 truncate">Sv.1</div>
+        </div>
+        <div class="bg-slate-800/70 rounded-xl py-1 px-1 border border-slate-700/50">
+          <div class="text-[8px] uppercase text-slate-400 font-semibold">Yakıt</div>
+          <div id="hudFuelText" class="text-[11px] font-extrabold text-sky-300 truncate">40/40L</div>
+        </div>
+        <div class="bg-slate-800/70 rounded-xl py-1 px-1 border border-slate-700/50">
+          <div class="text-[8px] uppercase text-slate-400 font-semibold">Depo</div>
+          <div id="hudCargoText" class="text-[11px] font-extrabold text-purple-300 truncate">0/4</div>
         </div>
       </div>
+      <div class="hidden"><span id="hudSkillPts"></span><span id="hudLocationTag"></span><span id="hudDailyExpense"></span><span id="hudDailyIncome"></span><span id="hudMezatCountdown"></span></div>
     </header>
 
     <!-- Toast Notification -->
@@ -146,109 +131,111 @@
     <!-- Main Views -->
     <main class="flex-1 p-3.5 space-y-4">
 
-      <!-- VIEW 0: ANA EKRAN (ÖZET) -->
-      <section id="viewHome" class="space-y-3.5">
-        <!-- Reputation Rank Card -->
-        <div class="bg-gradient-to-br from-slate-800 via-slate-800 to-amber-950/40 rounded-2xl p-4 border border-amber-500/30 card-glow space-y-2.5">
+      <!-- VIEW 0: ANA EKRAN (TEMİZ ÖZET) -->
+      <section id="viewHome" class="space-y-3">
+        <!-- Compact Player & Caravan Status Card -->
+        <div class="bg-slate-800/70 backdrop-blur rounded-2xl p-3.5 border border-slate-700/70 card-glow space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-              <div id="homeAvatarIcon" class="w-12 h-12 rounded-2xl bg-slate-950 border-2 border-amber-500/50 flex items-center justify-center text-2xl shrink-0">🧔</div>
-              <div>
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div id="homeAvatarIcon" class="w-11 h-11 rounded-2xl bg-slate-950 border-2 border-amber-500/50 flex items-center justify-center text-xl shrink-0">🧔</div>
+              <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span id="homePlayerName" class="text-sm font-extrabold text-white">Esnaf</span>
-                  <button id="editProfileBtn" type="button" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200">✏️ Düzenle</button>
+                  <span id="homePlayerName" class="text-sm font-extrabold text-white truncate">Esnaf</span>
+                  <button id="editProfileBtn" type="button" class="text-[9px] px-1.5 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-200">✏️</button>
                 </div>
-                <div id="homeRankTitle" class="text-xs font-bold text-amber-400 mt-0.5">Çırak Eskici • Garaj</div>
+                <div id="homeRankTitle" class="text-[11px] font-bold text-amber-400 truncate">Çırak Eskici</div>
               </div>
             </div>
-            <div class="text-2xl">🏅</div>
+            <div class="text-right shrink-0">
+              <div id="homeActiveDistrict" class="text-[11px] font-bold text-sky-300">İstanbul / Esenler</div>
+              <div id="homeCaravanName" class="text-[10px] text-slate-400">1988 Paslı Minibüs</div>
+            </div>
           </div>
+
           <div class="space-y-1">
-            <div class="flex justify-between text-[11px]">
-              <span class="text-slate-300">Seviye İlerlemesi (XP)</span>
-              <span id="homeRepProgressText" class="font-bold text-amber-300">Sv. 1 (0 / 100 XP)</span>
+            <div class="flex justify-between text-[10px]">
+              <span id="homeRepProgressText" class="text-slate-300 font-semibold">Sv.1 (0 / 140 XP)</span>
+              <span id="homeCaravanVal" class="font-bold text-emerald-400">9.000 ₺</span>
             </div>
-            <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
-              <div id="homeRepBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300" style="width: 25%"></div>
+            <div class="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden">
+              <div id="homeRepBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-300 transition-all duration-300" style="width: 10%"></div>
             </div>
           </div>
-          <p class="text-[11px] text-slate-400 leading-snug">Şehirler ve karavanlar Seviye + Para ile açılır. İtibarın ise sadece pazarlıklarda elini güçlendirir ve ekstra pazarlık payı sağlar.</p>
-        </div>
 
-        <!-- Quick Summary Grid -->
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="bg-slate-800/80 rounded-2xl p-3 border border-slate-700 space-y-1">
-            <div class="text-[10px] text-slate-400 font-semibold uppercase">Aktif Semt Pazarı</div>
-            <div id="homeActiveDistrict" class="text-xs font-extrabold text-sky-300">Esenler Bit Pazarı</div>
-            <div id="homeDistrictMult" class="text-[10px] text-slate-400">Standart Fiyat / Nadirlik</div>
-          </div>
-          <div class="bg-slate-800/80 rounded-2xl p-3 border border-slate-700 space-y-1">
-            <div class="text-[10px] text-slate-400 font-semibold uppercase">Günlük Müze Geliri</div>
-            <div id="homeMuseumIncome" class="text-xs font-extrabold text-emerald-400">0 ₺ / Gün</div>
-            <div id="homeInvSummary" class="text-[10px] text-slate-400">Envanter: 0 Eşya</div>
-          </div>
-        </div>
-
-        <!-- Active Caravan Summary -->
-        <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-slate-700 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-[10px] text-slate-400 font-semibold uppercase">Atölyedeki Proje</div>
-              <div id="homeCaravanName" class="text-sm font-extrabold text-white">1988 Paslı Minibüs</div>
-            </div>
-            <span id="homeCaravanVal" class="text-xs font-extrabold text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/30">10.000 ₺</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button id="homeGoMarketBtn" type="button" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">🏕️ Pazara Çık</button>
+          <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button id="homeGoMarketBtn" type="button" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">🏕️ Bit Pazarına Git</button>
             <button id="homeGoWorkshopBtn" type="button" class="py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold transition">🔧 Atölyeye Gir</button>
           </div>
+          <div class="hidden"><span id="homeDistrictMult"></span><span id="homeMuseumIncome"></span><span id="homeInvSummary"></span></div>
         </div>
 
-        <!-- Canlı Sıralama & Son Durum Tablosu -->
-        <div class="bg-slate-800/90 rounded-2xl p-3.5 border border-amber-500/40 card-glow space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="text-xs font-extrabold text-amber-300">🏆 Esnaf Sıralaması & Son Durum</span>
-              <p class="text-[10px] text-slate-400">Standart +10 • Nadir +30 • Epik +75 • Efsanevi +200 Puan</p>
-              <div id="lbSyncBadge" class="text-[10px] font-bold text-slate-400 mt-0.5">🟡 Sunucu teyidi bekleniyor...</div>
+        <!-- Home Sub-Tabs (Declutters the home screen!) -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button id="homeSubRank" type="button" class="py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 transition">🏆 Sıralama & Teklifler</button>
+          <button id="homeSubStory" type="button" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">📖 Hikaye & Görevler</button>
+        </div>
+
+        <!-- Home Panel A: Leaderboard + City Offers -->
+        <div id="homePanelRank" class="space-y-3">
+          <div class="bg-slate-800/70 rounded-2xl p-3.5 border border-amber-500/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-xs font-extrabold text-amber-300">🏆 Canlı Esnaf Sıralaması</span>
+                <div id="lbSyncBadge" class="text-[10px] font-bold text-slate-400 mt-0.5">🟡 Sunucu teyidi bekleniyor...</div>
+              </div>
+              <button id="refreshLeaderboardBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-white shrink-0">🔄 Yenile</button>
             </div>
-            <button id="refreshLeaderboardBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-white shrink-0">🔄 Yenile</button>
+            <div id="leaderboardList" class="space-y-1.5 max-h-52 overflow-y-auto"></div>
           </div>
-          <div id="leaderboardList" class="space-y-1.5 max-h-56 overflow-y-auto"></div>
+
+          <div class="bg-slate-800/70 rounded-2xl p-3.5 border border-sky-500/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-sky-300">📩 Şehirlerden Teklifler</span>
+              <button id="homeOpenMapBtn" type="button" class="text-[10px] px-2 py-0.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">🗺️ Harita</button>
+            </div>
+            <div id="cityOffersList" class="space-y-1.5"></div>
+          </div>
         </div>
 
-        <!-- Şehir & İlçelerden Gelen Özel Teklifler -->
-        <div class="bg-slate-800/80 rounded-2xl p-3.5 border border-sky-500/30 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-sky-300">📩 İl & İlçelerden Teklifler</span>
-            <button id="homeOpenMapBtn" type="button" class="text-[10px] px-2 py-0.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold">🗺️ Türkiye Haritası</button>
+        <!-- Home Panel B: Story + Main Goal + Quests + VIP Order -->
+        <div id="homePanelStory" class="hidden space-y-3">
+          <div class="bg-gradient-to-br from-slate-800 to-indigo-950/60 rounded-2xl p-3.5 border border-indigo-500/40 space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="storyChapterTitle" class="text-xs font-extrabold text-indigo-300">📖 Bölüm 1</span>
+              <span id="storyChapterBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200">1/5</span>
+            </div>
+            <p id="storyChapterText" class="text-[11px] text-slate-200 italic leading-relaxed"></p>
+            <div class="flex items-center justify-between pt-1">
+              <span id="storyGoalText" class="text-[10px] font-bold text-amber-300">Hedef</span>
+              <button id="claimStoryBtn" type="button" class="hidden px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-extrabold transition">🎁 Tamamla</button>
+            </div>
           </div>
-          <div id="cityOffersList" class="space-y-1.5"></div>
-        </div>
 
-        <!-- VIP Özel Sipariş (Dinamik Hedef) -->
-        <div id="homeVipOrderCard" class="bg-gradient-to-r from-emerald-950/70 to-slate-800 rounded-2xl p-3.5 border border-emerald-500/40 space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">🌟 Özel Karavan Siparişi</span>
-            <span id="vipBonusBadge" class="text-[11px] font-extrabold text-amber-300">+4.000 ₺ Bonus</span>
+          <div class="bg-slate-800/70 rounded-2xl p-3.5 border border-amber-500/30 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-amber-300">🏆 Büyük Hedef: Türkiye Efsanesi</span>
+              <span id="victoryCrownBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">0/3</span>
+            </div>
+            <div id="mainGoalList" class="space-y-1 text-[11px]"></div>
+            <div id="homeMilestones" class="hidden"></div>
           </div>
-          <div id="vipOrderText" class="text-xs font-semibold text-white leading-snug">Yükleniyor...</div>
-          <div id="vipOrderStatus" class="text-[10px] text-emerald-200/80">Sipariş şartlarını tamamla, satışta ekstra bonus kap!</div>
-        </div>
 
-        <!-- Active Quests -->
-        <div class="bg-slate-800/70 rounded-2xl p-3.5 border border-indigo-500/30 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-indigo-300">🎯 Esnaf Görevleri (Ödüllü)</span>
-            <span id="homeQuestDoneBadge" class="text-[10px] text-slate-400">0/3</span>
+          <div class="bg-slate-800/70 rounded-2xl p-3.5 border border-slate-700 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-indigo-300">🎯 Esnaf Görevleri</span>
+              <span id="homeQuestDoneBadge" class="text-[10px] text-slate-400">0/3</span>
+            </div>
+            <div id="homeQuestsList" class="space-y-1.5"></div>
           </div>
-          <div id="homeQuestsList" class="space-y-1.5"></div>
-        </div>
 
-        <!-- Unlocked Districts Preview -->
-        <div class="bg-slate-800/50 rounded-2xl p-3.5 border border-slate-800 space-y-2">
-          <div class="text-xs font-bold text-slate-200">🗺️ Semt & Karavan Hedefleri</div>
-          <div id="homeMilestones" class="space-y-1.5 text-[11px]"></div>
+          <div id="homeVipOrderCard" class="bg-slate-800/70 rounded-2xl p-3.5 border border-emerald-500/30 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-300">🌟 Özel Karavan Siparişi</span>
+              <span id="vipBonusBadge" class="text-[11px] font-extrabold text-amber-300">+3.500 ₺</span>
+            </div>
+            <div id="vipOrderText" class="text-xs font-semibold text-white"></div>
+            <div id="vipOrderStatus" class="text-[10px] text-emerald-200/80"></div>
+          </div>
         </div>
       </section>
 
@@ -286,6 +273,20 @@
 
         <!-- Stalls Panel -->
         <div id="panelStalls" class="space-y-3">
+          <!-- Daily Market Trend Banner -->
+          <div id="marketTrendBanner" class="bg-sky-950/60 border border-sky-500/40 rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
+            <span id="marketTrendText" class="font-bold text-sky-200">📈 Piyasa Trendi: Normal Seyir</span>
+          </div>
+          <!-- Night Market Banner (20:00 - 24:00) -->
+          <div id="nightMarketBanner" class="hidden bg-gradient-to-r from-purple-950 to-slate-900 border border-purple-500/50 rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-purple-300">🌙 Gece Pazarı Açıldı! (20:00-24:00)</span>
+              <span class="text-[10px] text-purple-200">Yüksek Risk & Kâr</span>
+            </div>
+            <button id="buyNightBoxBtn" type="button" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">
+              🎁 Gizemli Gece Sandığı Aç (1.800 ₺)
+            </button>
+          </div>
           <div class="flex items-center justify-between">
             <p class="text-xs text-slate-400">Satıcı karakterini çöz, sahte ürünleri yakala, ucuza kapat.</p>
             <span id="marketCountBadge" class="text-[11px] bg-slate-800 text-amber-400 px-2 py-0.5 rounded-full font-bold border border-slate-700 shrink-0">3 Tezgah</span>
@@ -372,12 +373,19 @@
           <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800 flex flex-col items-center relative">
             <svg viewBox="0 0 260 115" class="w-full max-w-[250px] h-28">
               <line x1="10" y1="98" x2="250" y2="98" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+              <g id="svgRack" class="hidden">
+                <rect x="65" y="19" width="105" height="5" rx="2" fill="#94a3b8"/>
+                <line x1="75" y1="19" x2="75" y2="25" stroke="#cbd5e1" stroke-width="2"/>
+                <line x1="160" y1="19" x2="160" y2="25" stroke="#cbd5e1" stroke-width="2"/>
+              </g>
               <g id="svgSolar" class="hidden">
-                <rect x="82" y="17" width="66" height="7" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+                <rect x="82" y="14" width="66" height="6" rx="2" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
               </g>
               <path id="svgBody" d="M38 88 L38 42 Q38 25 58 25 L195 25 Q215 25 222 48 L226 70 L226 88 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="2.5"/>
-              
-              <path id="svgStripe" d="M39 58 L223 58" stroke="#f59e0b" stroke-width="5" class="hidden"/>
+              <path id="svgStripe" d="M39 58 L223 58" stroke="#f59e0b" stroke-width="5"/>
+              <g id="svgAwning" class="hidden">
+                <path d="M52 29 L156 29 L164 42 L44 42 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5"/>
+              </g>
               <rect x="56" y="34" width="44" height="20" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
               <rect x="110" y="34" width="44" height="20" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
               <path d="M168 34 L203 34 L214 54 L168 54 Z" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
@@ -387,14 +395,32 @@
               <circle cx="190" cy="88" r="5" fill="#94a3b8"/>
             </svg>
 
-            <!-- Color Picker -->
-            <div class="flex items-center gap-2 mt-1">
-              <span class="text-[10px] text-slate-400">Boya:</span>
-              <button data-paint="#64748b" type="button" class="w-4 h-4 rounded-full bg-slate-500 border border-white/40"></button>
-              <button data-paint="#0ea5e9" type="button" class="w-4 h-4 rounded-full bg-sky-500 border border-white/40"></button>
-              <button data-paint="#f59e0b" type="button" class="w-4 h-4 rounded-full bg-amber-500 border border-white/40"></button>
-              <button data-paint="#10b981" type="button" class="w-4 h-4 rounded-full bg-emerald-500 border border-white/40"></button>
-              <button data-paint="#e11d48" type="button" class="w-4 h-4 rounded-full bg-rose-600 border border-white/40"></button>
+            <!-- Rich Caravan Customization Controls -->
+            <div class="w-full space-y-1.5 mt-1.5 pt-2 border-t border-slate-800/80">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] text-slate-400">Boya:</span>
+                <div class="flex items-center gap-1.5">
+                  <button data-paint="#64748b" type="button" class="w-4 h-4 rounded-full bg-slate-500 border border-white/40"></button>
+                  <button data-paint="#0ea5e9" type="button" class="w-4 h-4 rounded-full bg-sky-500 border border-white/40"></button>
+                  <button data-paint="#f59e0b" type="button" class="w-4 h-4 rounded-full bg-amber-500 border border-white/40"></button>
+                  <button data-paint="#10b981" type="button" class="w-4 h-4 rounded-full bg-emerald-500 border border-white/40"></button>
+                  <button data-paint="#e11d48" type="button" class="w-4 h-4 rounded-full bg-rose-600 border border-white/40"></button>
+                  <button data-paint="#8b5cf6" type="button" class="w-4 h-4 rounded-full bg-violet-500 border border-white/40"></button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] text-slate-400">Şerit:</span>
+                <div class="flex items-center gap-1.5">
+                  <button data-stripe="#f59e0b" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] text-amber-300 border border-slate-700">Altın</button>
+                  <button data-stripe="#f8fafc" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] text-white border border-slate-700">Beyaz</button>
+                  <button data-stripe="#38bdf8" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] text-sky-300 border border-slate-700">Turkuaz</button>
+                  <button data-stripe="none" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] text-slate-400 border border-slate-700">Yok</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                <button id="toggleAwningBtn" type="button" class="py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200">⛺ Tente Tak (1.200₺)</button>
+                <button id="toggleRackBtn" type="button" class="py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[10px] font-bold text-slate-200">🧳 Tavan Sepeti (1.500₺)</button>
+              </div>
             </div>
             <div id="caravanSlotsPreview" class="grid grid-cols-4 gap-1.5 w-full mt-2"></div>
             <div id="caravanComboBadge" class="hidden mt-1.5 text-[10px] font-extrabold text-amber-300 bg-amber-500/15 border border-amber-500/40 px-2.5 py-0.5 rounded-full">✨ Tam Set Kombo Bonusu (+%20 Değer!)</div>
@@ -428,43 +454,62 @@
         </div>
       </section>
 
-      <!-- VIEW 3: KARAVAN MEZATI (SADECE MEZATLA SATIŞ) -->
-      <section id="viewShowroom" class="hidden space-y-4">
-        <div class="bg-slate-800/90 rounded-2xl p-4 border border-amber-500/40 card-glow space-y-3">
+      <!-- VIEW 3: MEZAT SALONLARI (TEMİZ SEKMELİ) -->
+      <section id="viewShowroom" class="hidden space-y-3">
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button id="showSubCaravan" type="button" class="py-1.5 rounded-lg text-[10px] font-extrabold bg-amber-500 text-slate-950 transition">🚐 Karavan</button>
+          <button id="showSubSystem" type="button" class="py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition">⚡ 30sn Sistem</button>
+          <button id="showSubOnline" type="button" class="py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition">🌐 Oyuncular</button>
+        </div>
+
+        <div id="showPanelCaravan" class="bg-slate-800/80 rounded-2xl p-4 border border-amber-500/30 card-glow space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-amber-400">🔨 Karavan Mezat Salonu</h2>
-            <span id="showroomReadyBadge" class="text-xs px-2.5 py-0.5 rounded-full font-semibold bg-slate-700 text-slate-300">Hazırlanıyor</span>
+            <h2 class="text-sm font-extrabold text-amber-400">🔨 Karavan Mezat Salonu</h2>
+            <span id="showroomReadyBadge" class="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-slate-700 text-slate-300">Hazır</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">Karavanlar sadece açık artırma (mezat) ile satılır. Kabul edeceğin alt sınırı belirle; aynı araç her mezata çıkışında değer kaybeder!</p>
+          <p class="text-[11px] text-slate-400">Alt sınırı belirle; her başarısız mezatta aracın değeri düşer.</p>
           <div id="showroomContent" class="space-y-3"></div>
         </div>
 
-        <!-- Online Oyuncu-Oyuncuya Mezat Odası -->
-        <div class="bg-slate-800/90 rounded-2xl p-4 border border-sky-500/40 card-glow space-y-3">
+        <div id="showPanelSystem" class="hidden bg-gradient-to-br from-purple-950/60 to-slate-900 rounded-2xl p-4 border border-purple-500/40 card-glow space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-base font-extrabold text-sky-300">🌐 Online Oyuncu Mezatı</h2>
-              <p class="text-[11px] text-slate-400">Diğer oyuncularla karşılıklı eşya mezatı aç ve pey ver.</p>
+              <span class="text-[10px] font-extrabold uppercase text-purple-300">⚡ Her 30sn Yeni Ürün</span>
+              <h3 id="sysAucTitle" class="text-sm font-extrabold text-white mt-0.5">Yükleniyor...</h3>
             </div>
-            <button id="refreshOnlineAuctionsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-white">🔄 Yenile</button>
+            <span id="sysAucTimer" class="text-xs font-mono font-extrabold px-2.5 py-1 rounded-lg bg-slate-950 border border-purple-500/40 text-amber-300">30s</span>
           </div>
-
-          <div class="bg-emerald-950/50 rounded-xl px-3 py-1.5 border border-emerald-500/40 flex items-center justify-between text-[10px]">
-            <span id="onlineSyncStatus" class="font-bold text-emerald-300">🟢 Online Sunucu Aktif (Canlı Senkronizasyon)</span>
-            <span class="text-slate-400">Otomatik Yenilenir</span>
+          <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] text-slate-400">En Yüksek Pey</div>
+              <div id="sysAucBid" class="text-base font-extrabold text-emerald-400">0 ₺</div>
+              <div id="sysAucLeader" class="text-[10px] text-sky-300 font-semibold">Henüz pey veren yok</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] text-slate-400">Piyasa Değeri</div>
+              <div id="sysAucEst" class="text-xs font-bold text-slate-200">0 ₺</div>
+            </div>
           </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="sysAucBid250" type="button" class="py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">+250 ₺ Pey Ver</button>
+            <button id="sysAucBid600" type="button" class="py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">+600 ₺ Pey Ver</button>
+          </div>
+        </div>
 
-          <!-- Post Item to Online Mezat -->
+        <div id="showPanelOnline" class="hidden bg-slate-800/80 rounded-2xl p-4 border border-sky-500/30 card-glow space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-extrabold text-sky-300">🌐 Online Oyuncu Mezatı</h2>
+              <span id="onlineSyncStatus" class="text-[10px] font-bold text-emerald-300">🟢 Online Sunucu Aktif</span>
+            </div>
+            <button id="refreshOnlineAuctionsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-[10px] font-bold text-white">🔄 Yenile</button>
+          </div>
           <div class="flex gap-2">
             <select id="onlinePostSelect" class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none">
               <option value="">Envanterden eşya seç...</option>
             </select>
-            <button id="postOnlineAuctionBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
-              İlan Aç
-            </button>
+            <button id="postOnlineAuctionBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">İlan Aç</button>
           </div>
-
-          <!-- Live Online Auctions List -->
           <div id="onlineAuctionsList" class="space-y-2"></div>
         </div>
       </section>
@@ -548,6 +593,18 @@
             <p class="text-[11px] text-slate-400">Bu çok nadir eserler sadece uzak şehirlerde ve zorlu depo ihalelerinde nadiren çıkar. Bulduğunda rakiplerle savaşman gerekir!</p>
           </div>
           <div id="mythicGuideList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Koleksiyon Albümü (15 Eşya Ansiklopedisi) -->
+        <div class="bg-slate-800/90 rounded-2xl p-4 border border-sky-500/30 card-glow space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-sky-300">📖 Koleksiyon Albümü</h2>
+              <p class="text-[11px] text-slate-400">Tüm nadir ve standart parçaları toplayıp albümü tamamla.</p>
+            </div>
+            <span id="albumCountBadge" class="text-xs font-extrabold text-amber-300">0/15</span>
+          </div>
+          <div id="collectionAlbumGrid" class="grid grid-cols-5 gap-1.5"></div>
         </div>
 
         <!-- Stats & Reset -->
@@ -756,33 +813,48 @@
       <div class="modal-pop w-full max-w-md bg-slate-900 border border-amber-500/50 rounded-2xl p-4 space-y-3 shadow-2xl">
         <div class="flex items-start justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">🔨 Canlı Mezat Salonu</span>
+            <span id="mezatCityTag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">🔨 Canlı Mezat Salonu</span>
             <h3 id="mezatItemTitle" class="text-base font-extrabold text-white mt-1">Eşya</h3>
           </div>
           <button id="closeMezatBtn" type="button" class="text-slate-400 hover:text-white text-lg font-bold px-2">✕</button>
         </div>
 
-        <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 space-y-2">
-          <div class="flex justify-between text-xs">
-            <span class="text-slate-400">Tahmini Piyasa Değeri:</span>
-            <span id="mezatEstVal" class="font-bold text-slate-200">0 ₺</span>
+        <!-- Pre-Mezat Warning & Confirmation -->
+        <div id="mezatConfirmStage" class="bg-rose-950/50 border border-rose-500/40 rounded-xl p-3.5 space-y-3">
+          <div class="text-xs font-extrabold text-rose-300">⚠️ Mezata Çıkarmak İstiyor musun?</div>
+          <p class="text-[11px] text-slate-200 leading-relaxed">
+            Bu eşyayı mezata çıkardığında <strong>geri çekemezsin</strong>. Piyasa durgun olursa <strong>zararına</strong>, canlı olursa <strong>kârına</strong> en yüksek teklife satılmak zorundadır.
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="mezatStartConfirmBtn" type="button" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">✅ Evet, Çıkar</button>
+            <button id="mezatCancelPreBtn" type="button" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-600 transition">Vazgeç</button>
           </div>
-          <div class="flex justify-between items-center">
-            <span class="text-xs text-slate-400">Güncel Mezat Teklifi:</span>
-            <span id="mezatCurrentBid" class="text-xl font-extrabold text-emerald-400">0 ₺</span>
-          </div>
-          <div class="text-[11px] text-amber-300 font-semibold" id="mezatBidderName">Alıcılar ısınıyor...</div>
         </div>
 
-        <div id="mezatLog" class="h-28 overflow-y-auto bg-slate-950/60 rounded-xl p-2.5 border border-slate-800 space-y-1 text-xs text-slate-300"></div>
+        <!-- Active Mandatory Auction Stage -->
+        <div id="mezatLiveStage" class="hidden space-y-3">
+          <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs">
+              <span class="text-slate-400">Alış Maliyetin / Değer:</span>
+              <span id="mezatEstVal" class="font-bold text-slate-200">0 ₺</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-xs text-slate-400">Güncel Mezat Teklifi:</span>
+              <span id="mezatCurrentBid" class="text-xl font-extrabold text-emerald-400">0 ₺</span>
+            </div>
+            <div class="text-[11px] font-semibold" id="mezatBidderName">Alıcılar ısınıyor...</div>
+          </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button id="mezatNextRoundBtn" type="button" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
-            📢 Yeni Teklif Bekle
-          </button>
-          <button id="mezatHammerBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
-            🔨 Çekiç Vur ve Sat
-          </button>
+          <div id="mezatLog" class="h-28 overflow-y-auto bg-slate-950/60 rounded-xl p-2.5 border border-slate-800 space-y-1 text-xs text-slate-300"></div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="mezatNextRoundBtn" type="button" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+              📢 Yeni Teklif Bekle
+            </button>
+            <button id="mezatHammerBtn" type="button" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition">
+              🔨 Çekiç Vur & Sat
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -966,7 +1038,20 @@
     }
 
     function isGrandMezatDay() {
-      return (state.day || 1) % 10 === 0;
+      const idx = ((state.day || 1) - 1) % 7;
+      return idx === 1 || idx === 3 || idx === 6; // Salı, Perşembe, Pazar
+    }
+
+    function getNextMezatInfo() {
+      const day = state.day || 1;
+      const idx = (day - 1) % 7;
+      const unlocked = (state && state.unlockedCities) ? state.unlockedCities : ['istanbul'];
+      const hostId = unlocked[(day + idx) % unlocked.length] || 'istanbul';
+      const hostCity = TURKEY_CITIES.find(c => c.id === hostId) || TURKEY_CITIES[0];
+      if (isGrandMezatDay()) return { open: true, hostCity, label: `🔨 MEZAT BUGÜN: ${hostCity.name}` };
+      const nextDays = [1, 3, 6].map(t => (t - idx + 7) % 7).filter(d => d > 0);
+      const minWait = Math.min(...nextDays);
+      return { open: false, hostCity, label: `🔨 Mezat: ${minWait} gün (Sal/Per/Paz)` };
     }
 
     function getWeekdayLabel() {
@@ -979,6 +1064,22 @@
       { baseId: 'myth_vinyl', slot: 'fun', name: '1958 İlk Baskı Anadolu Plağı', icon: '💿', category: 'antika', rarity: 'legendary', askPrice: 9500, trueValue: 21000, seller: 'Antikacı Müjdat', pitch: '"Dünyada bilinen sadece 3 kopyası kaldı!"', clueGood: '🏆 KAYIP HAZİNE: Çiziksiz ilk baskı koleksiyon plağı!', clueFake: '⚠️ SAHTE KOPYA: Yeniden basılmış replika!' },
       { baseId: 'myth_mirror', slot: 'decor', name: 'Saray İşi Gümüş Varak Ayna', icon: '🪞', category: 'antika', rarity: 'legendary', askPrice: 14000, trueValue: 31000, seller: 'Gizemli Yabancı', pitch: '"Bunu almak için servet ödemen lazım!"', clueGood: '🏆 KAYIP HAZİNE: Gerçek gümüş işçilikli saray eseri!', clueFake: '⚠️ SAHTE KOPYA: Boyalı alüminyum çerçeve!' }
     ];
+
+    const MARKET_TRENDS = [
+      { id: 'cold', slot: 'energy', mult: 1.35, label: '❄️ Soğuk Hava Dalgası: Enerji & Soba +%35 değerli!' },
+      { id: 'sun', slot: 'kitchen', mult: 1.35, label: '☀️ Kamp Sezonu: Mutfak & Buzdolabı +%35 değerli!' },
+      { id: 'retro', slot: 'fun', mult: 1.35, label: '📻 Retro Akımı: Antika & Radyo +%35 değerli!' },
+      { id: 'cozy', slot: 'decor', mult: 1.35, label: '🛋️ Konfor Trendi: Dekor & Kilim +%35 değerli!' }
+    ];
+
+    function getTodayTrend() {
+      return MARKET_TRENDS[((state.day || 1) - 1) % MARKET_TRENDS.length];
+    }
+
+    function getCurrentInGameHour() {
+      const pct = Math.min(100, ((state.dayElapsedSec || 0) / 180) * 100);
+      return 8 + Math.floor((pct / 100) * 16);
+    }
 
     const SLOT_DEFS = [
       { id: 'energy', label: 'Enerji', icon: '⚡' },
@@ -1137,16 +1238,54 @@
     ];
 
     const VIP_ORDERS = [
-      { id: 'vip1', buyer: 'Dağcı Kerem', needSlot: 'energy', needBaseId: 'stove', minClean: 75, bonus: 4000, text: 'Dağcı Kerem: "İçinde Döküm Kamp Sobası olan, en az %75 temiz bir karavan hazırla!"' },
-      { id: 'vip2', buyer: 'Gezgin Melis', needSlot: 'energy', needBaseId: 'solar', minClean: 75, bonus: 3800, text: 'Gezgin Melis: "Güneş Paneli Seti takılı, %75+ temiz bir karavan arıyorum!"' },
-      { id: 'vip3', buyer: 'Gurme Selin', needSlot: 'kitchen', needBaseId: 'coffee', minClean: 80, bonus: 4500, text: 'Gurme Selin: "İtalyan Espresso Makinesi olan, pırıl pırıl (%80+) bir karavana ekstra öderim!"' },
-      { id: 'vip4', buyer: 'Müzisyen Deniz', needSlot: 'fun', needBaseId: 'radio', minClean: 70, bonus: 3500, text: 'Müzisyen Deniz: "Lambalı Vintage Radyo takılı, bakımlı (%70+) bir retro karavan istiyorum!"' }
+      { id: 'vip1', buyer: 'Kış Kampçısı Kerem', needSlot: 'energy', needBaseId: 'stove', minClean: 0, bonus: 3500, text: 'Kış Kampçısı Kerem: "Döküm Kamp Sobası takılı bir karavan hazırlarsan mezatta ekstra 3.500 ₺ veririm!"' },
+      { id: 'vip2', buyer: 'Uzun Yol Gezgini Melis', needSlot: 'energy', needBaseId: 'solar', minClean: 0, bonus: 3800, text: 'Uzun Yol Gezgini Melis: "Güneş Paneli Seti kurulu karavana ekstra 3.800 ₺ öderim!"' },
+      { id: 'vip3', buyer: 'Karavan Şefi Selin', needSlot: 'kitchen', needBaseId: 'coffee', minClean: 0, bonus: 4200, text: 'Karavan Şefi Selin: "İtalyan Espresso Makinesi montajlı karavan arıyorum (+4.200 ₺)!"' },
+      { id: 'vip4', buyer: 'Koleksiyoncu Deniz', needSlot: 'fun', needBaseId: 'radio', minClean: 0, bonus: 3400, text: 'Koleksiyoncu Deniz: "Lambalı Vintage Radyo olan bir retro karavan için +3.400 ₺ bonus!"' }
+    ];
+
+    const STORY_CHAPTERS = [
+      {
+        title: '📖 Bölüm 1: Eski Minibüsün Sırrı',
+        text: '"Rahmetli amcan sana 1988 model paslı bir minibüs bıraktı: Esnafın sözü senettir yeğenim, ama çakallara karşı gözünü dört aç!"',
+        goal: 'Hedef: Bit pazarından ilk eşyanı satın al',
+        rewardMoney: 800, rewardRep: 5, rewardSp: 0,
+        check: (s) => (s.inventory && s.inventory.length >= 1) || (s.discoveredItems && s.discoveredItems.length >= 1)
+      },
+      {
+        title: '📖 Bölüm 2: Mezat Ateşi',
+        text: '"İlk parçalarını topladın, sanayide adın duyulmaya başladı. Şimdi karavanını donatıp ilk karavan mezatından alnının akıyla çık!"',
+        goal: 'Hedef: Karavan Mezatı’nda 1 karavan sat',
+        rewardMoney: 1500, rewardRep: 15, rewardSp: 0,
+        check: (s) => (s.soldCount || 0) >= 1
+      },
+      {
+        title: '📖 Bölüm 3: Anadolu Yolları',
+        text: '"İstanbul artık sana dar geliyor. Yakıtını fulle, başka bir şehrin kapısını aç ve Anadolu bit pazarlarına adım at!"',
+        goal: 'Hedef: İstanbul dışında yeni bir şehir aç',
+        rewardMoney: 2500, rewardRep: 15, rewardSp: 1,
+        check: (s) => (s.unlockedCities && s.unlockedCities.length >= 2)
+      },
+      {
+        title: '📖 Bölüm 4: Kayıp Hazinenin İzinde',
+        text: '"Yaşlı bir antikacı, amcanın yıllar önce peşine düştüğü efsanevi bir parçadan bahsetti. O kayıp hazinelerden birini bul!"',
+        goal: 'Hedef: 1 Efsanevi Kayıp Hazine bul',
+        rewardMoney: 5000, rewardRep: 25, rewardSp: 1,
+        check: (s) => (s.foundMythics && s.foundMythics.length >= 1)
+      },
+      {
+        title: '📖 Bölüm 5: Türkiye Efsanesi',
+        text: '"Tüm şehirlerde adın saygıyla anılıyor. Şimdi son adım: Lüks Off-Road Villa Karavanı kur ve zirveye otur!"',
+        goal: 'Hedef: Lüks Off-Road Villa Karavan satın al',
+        rewardMoney: 10000, rewardRep: 50, rewardSp: 2,
+        check: (s) => (s.caravanTierIndex || 0) >= 4
+      }
     ];
 
     const QUESTS_DEF = [
-      { id: 'q_buy2', title: 'Bit pazarından 2 eşya satın al', target: 2, rewardMoney: 1500, rewardRep: 12, rewardSp: 0 },
-      { id: 'q_sell1', title: 'İlk karavanını müşteriye sat', target: 1, rewardMoney: 2500, rewardRep: 20, rewardSp: 1 },
-      { id: 'q_combo', title: 'Karavana 4 farklı slotu doldurup tam set yap', target: 1, rewardMoney: 3500, rewardRep: 25, rewardSp: 1 }
+      { id: 'q_buy2', title: 'Bit pazarından 3 orijinal eşya topla', target: 3, rewardMoney: 1400, rewardRep: 10, rewardSp: 0 },
+      { id: 'q_sell1', title: 'Karavan Mezatı’nda ilk karavanını sat', target: 1, rewardMoney: 2800, rewardRep: 18, rewardSp: 1 },
+      { id: 'q_combo', title: 'Karavana 4 donanım slotunu takıp Tam Set kur', target: 1, rewardMoney: 3200, rewardRep: 22, rewardSp: 1 }
     ];
 
     const STORAGE_UNITS = [
@@ -1163,28 +1302,29 @@
 
     const RANDOM_EVENTS = [
       {
-        text: 'Zabıta memuru geldi: "Tezgahın tertemizmiş, mahallede adın iyi anılıyor!"',
-        actions: [{ label: 'Teşekkür Et (+15 Prestij)', effect: (s) => { s.prestige += 15; return '+15 Prestij kazandın!'; } }]
-      },
-      {
-        text: 'Ünlü bir YouTuber dükkanını çekmek istiyor! Çekime izin verir misin?',
-        actions: [{ label: 'Kabul Et (+25 Prestij, +1.000 ₺)', effect: (s) => { s.prestige += 25; s.money += 1000; return 'Video patladı! +25 Prestij ve +1.000 ₺'; } }]
-      },
-      {
-        text: 'Mahalle muhtarı eski bir kasa getirdi: "Açılmamış sandık, 1.200 ₺ verirsen senin."',
+        text: 'Toptancı kamyonu sanayiye mal indirdi: "Elimde açılmamış bir kamp kasası kaldı, 1.200 ₺ verirsen senin!"',
         actions: [
           {
-            label: 'Sandığı Al (1.200 ₺)',
+            label: 'Kasayı Al (1.200 ₺)',
             effect: (s) => {
               if (s.money < 1200) return 'Yeterli paran yok!';
               s.money -= 1200;
-              const tpl = (Math.random() < 0.14) ? MYTHIC_POOL[Math.floor(Math.random() * MYTHIC_POOL.length)] : ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+              const tpl = ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
               s.inventory.push({ id: 'itm_' + Date.now(), ...tpl, isFake: false, restored: false, paid: 1200 });
-              return `Sandıktan ${tpl.icon} ${tpl.name} çıktı!`;
+              openCrateAnimation([tpl], '🎁 Toptancı Kasası Açılıyor!');
+              return `Kasadan ${tpl.icon} ${tpl.name} çıktı!`;
             }
           },
-          { label: 'Pas Geç', effect: () => 'Bugünlük pas geçtin.' }
+          { label: 'Pas Geç', effect: () => 'Kasayı almadın.' }
         ]
+      },
+      {
+        text: 'Karavanın lastiği çiviye denk geldi! Sanayide hızlı yama yaptırman lazım.',
+        actions: [{ label: 'Lastiği Yaptır (-350 ₺)', effect: (s) => { s.money = Math.max(0, s.money - 350); return 'Lastik tamir edildi (-350 ₺).'; } }]
+      },
+      {
+        text: 'Eski bir antika eksperi tezgahını gezdi ve kaliteli parçalarını övdü.',
+        actions: [{ label: 'Teşekkür Et (+8 İtibar)', effect: (s) => { s.prestige += 8; return '+8 İtibar kazandın!'; } }]
       }
     ];
 
@@ -1216,12 +1356,17 @@
       isStranded: false,
       caravanClean: 25,
       caravanPaint: '#64748b',
+      caravanStripe: '#f59e0b',
+      hasAwning: false,
+      hasRack: false,
       installedItems: [],
       inventory: [],
       museum: [],
       foundMythics: [],
+      discoveredItems: [],
       friends: [],
-      tutorialStep: 0, // 0: Ekspertiz yap, 1: İlk eşya al, 2: Karavana tak, 3: Sv.2 ol & tüm sistemler aç!
+      tutorialStep: 0,
+      storyChapter: 0, // 0: Ekspertiz yap, 1: İlk eşya al, 2: Karavana tak, 3: Sv.2 ol & tüm sistemler aç!
       staff: { apprentice: false, mechanic: false },
       loanDebt: 0,
       vipOrderIndex: 0,
@@ -1488,7 +1633,8 @@
         const mult = it.restored ? getRestoreMultiplier() : 1.0;
         return sum + Math.round(it.trueValue * mult);
       }, 0);
-      const subtotal = tier.baseVal + cleanBonus + itemsBonus;
+      const modBonus = (state.hasAwning ? 1800 : 0) + (state.hasRack ? 2200 : 0);
+      const subtotal = tier.baseVal + cleanBonus + itemsBonus + modBonus;
       return isFullCombo() ? Math.round(subtotal * 1.2) : subtotal;
     }
 
@@ -1531,7 +1677,10 @@
       const wknd = isWeekend();
       document.getElementById('hudDay').textContent = `Gün ${state.day} • ${getWeekdayLabel()}${wknd ? ' (H.Sonu)' : ''}`;
       document.getElementById('hudClock').textContent = `${hh}:${mm}`;
-      document.getElementById('dayPhaseIcon').textContent = (8 + Math.floor(totalMins / 60)) >= 19 ? '🌙' : '☀️';
+      const curHr = 8 + Math.floor(totalMins / 60);
+      document.getElementById('dayPhaseIcon').textContent = curHr >= 19 ? '🌙' : '☀️';
+      const nm = document.getElementById('nightMarketBanner');
+      if (nm) nm.classList.toggle('hidden', curHr < 20);
       document.getElementById('dayProgressBar').style.width = `${pct}%`;
 
       const m = Math.floor(rem / 60);
@@ -1585,8 +1734,8 @@
       const br = getDailyBreakdown();
       document.getElementById('hudDailyExpense').textContent = `📉 Günlük Gider: -${formatTL(br.expense)}`;
       document.getElementById('hudDailyIncome').textContent = `📈 Gelir: +${formatTL(br.income)}`;
-      const remMezat = 10 - ((state.day || 1) % 10);
-      document.getElementById('hudMezatCountdown').textContent = isGrandMezatDay() ? '🔨 BÜYÜK MEZAT AÇIK!' : `🔨 Mezat: ${remMezat} gün`;
+      const mInfo = getNextMezatInfo();
+      document.getElementById('hudMezatCountdown').textContent = mInfo.label;
       const cTier = getCaravanTier();
       const curFuel = Math.round(state.fuel ?? cTier.maxFuel);
       document.getElementById('hudFuelText').textContent = `⛽ ${curFuel}/${cTier.maxFuel} L`;
@@ -1757,12 +1906,12 @@
 
     function gainXP(amount) {
       state.xp = (state.xp || 0) + amount;
-      let needed = (state.level || 1) === 1 ? 100 : (state.level || 1) * 260;
+      let needed = (state.level || 1) === 1 ? 140 : (state.level || 1) * 300;
       while (state.xp >= needed) {
         state.xp -= needed;
         state.level = (state.level || 1) + 1;
         state.skillPoints = (state.skillPoints || 0) + 1;
-        needed = state.level === 1 ? 100 : state.level * 260;
+        needed = state.level === 1 ? 140 : state.level * 300;
         if (state.level === 2) {
           showToast('🔓 SEVİYE 2! Depo İhalesi, Mezat Salonu, Banka ve Türkiye Haritası AÇILDI!');
         } else {
@@ -1795,7 +1944,7 @@
       document.getElementById('homePlayerName').textContent = prof.name;
       document.getElementById('homeAvatarIcon').textContent = prof.avatar;
       document.getElementById('homeRankTitle').textContent = `${cur.title} • ${prof.shopName}`;
-      const needXp = (state.level || 1) === 1 ? 100 : (state.level || 1) * 260;
+      const needXp = (state.level || 1) === 1 ? 140 : (state.level || 1) * 300;
       const pct = Math.min(100, Math.round(((state.xp || 0) / needXp) * 100));
       document.getElementById('homeRepProgressText').textContent = `Sv.${state.level || 1} (${state.xp || 0} / ${needXp} XP • İtibar: ${state.prestige})`;
       document.getElementById('homeRepBar').style.width = `${pct}%`;
@@ -1832,6 +1981,37 @@
       const tier = CARAVAN_TIERS[state.caravanTierIndex] || CARAVAN_TIERS[0];
       document.getElementById('homeCaravanName').textContent = tier.name;
       document.getElementById('homeCaravanVal').textContent = formatTL(calcCaravanValue());
+
+      const hasVilla = state.caravanTierIndex >= (CARAVAN_TIERS.length - 1);
+      const mythCount = (state.foundMythics || []).length;
+      const openCities = (state.unlockedCities || ['istanbul']).length;
+      const doneGoals = (hasVilla ? 1 : 0) + (mythCount >= 3 ? 1 : 0) + (openCities >= 10 ? 1 : 0);
+      const sIdx = Math.min(STORY_CHAPTERS.length - 1, state.storyChapter || 0);
+      const allStoryDone = (state.storyChapter || 0) >= STORY_CHAPTERS.length;
+      const chap = STORY_CHAPTERS[sIdx];
+      document.getElementById('storyChapterTitle').textContent = allStoryDone ? '👑 Hikaye Tamamlandı!' : chap.title;
+      document.getElementById('storyChapterBadge').textContent = allStoryDone ? '5/5 ✓' : `${sIdx + 1}/${STORY_CHAPTERS.length}`;
+      document.getElementById('storyChapterText').textContent = allStoryDone
+        ? '"Amcanın mirasını zirveye taşıdın! Artık Türkiye’nin en büyük karavan ve antika baronsun."'
+        : chap.text;
+      document.getElementById('storyGoalText').textContent = allStoryDone ? 'Tüm bölümler tamamlandı!' : `${chap.goal} (+${formatTL(chap.rewardMoney)})`;
+      const cBtn = document.getElementById('claimStoryBtn');
+      if (cBtn) {
+        const canClaim = !allStoryDone && chap.check(state);
+        cBtn.classList.toggle('hidden', !canClaim);
+      }
+
+      const mgEl = document.getElementById('mainGoalList');
+      if (mgEl) {
+        mgEl.innerHTML = `
+          <div class="flex justify-between"><span>${hasVilla ? '✅' : '🚐'} Lüks Off-Road Villa Karavan Al</span><span class="font-bold text-amber-300">${state.caravanTierIndex + 1}/5</span></div>
+          <div class="flex justify-between"><span>${mythCount >= 3 ? '✅' : '🏆'} 3 Efsanevi Kayıp Hazine Bul</span><span class="font-bold text-purple-300">${mythCount}/3</span></div>
+          <div class="flex justify-between"><span>${openCities >= 10 ? '✅' : '🗺️'} 10 Şehirde Pazar Aç</span><span class="font-bold text-sky-300">${openCities}/10</span></div>
+        `;
+        const vb = document.getElementById('victoryCrownBadge');
+        vb.textContent = doneGoals >= 3 ? '👑 EFSANE!' : `${doneGoals}/3 Hedef`;
+        vb.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-full ${doneGoals >= 3 ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`;
+      }
 
       const vipOrd = VIP_ORDERS[(state.vipOrderIndex || 0) % VIP_ORDERS.length];
       const vipDone = isVipOrderSatisfied();
@@ -1903,6 +2083,8 @@
       });
       renderTurkeyMap();
 
+      const trBan = document.getElementById('marketTrendText');
+      if (trBan) trBan.textContent = getTodayTrend().label;
       const list = document.getElementById('marketList');
       list.innerHTML = '';
       const activeCount = state.marketItems.filter(i => !i.soldOut).length;
@@ -1963,7 +2145,14 @@
 
       document.getElementById('svgBody').setAttribute('fill', state.caravanPaint || '#64748b');
       
-      document.getElementById('svgStripe').classList.remove('hidden');
+      const stEl = document.getElementById('svgStripe');
+      if (state.caravanStripe === 'none') { stEl.classList.add('hidden'); } else { stEl.classList.remove('hidden'); stEl.setAttribute('stroke', state.caravanStripe || '#f59e0b'); }
+      document.getElementById('svgAwning').classList.toggle('hidden', !state.hasAwning);
+      document.getElementById('svgRack').classList.toggle('hidden', !state.hasRack);
+      const awBtn = document.getElementById('toggleAwningBtn');
+      if (awBtn) { awBtn.textContent = state.hasAwning ? '⛺ Tente Takılı ✓' : '⛺ Tente Tak (1.200₺)'; }
+      const rkBtn = document.getElementById('toggleRackBtn');
+      if (rkBtn) { rkBtn.textContent = state.hasRack ? '🧳 Sepet Takılı ✓' : '🧳 Tavan Sepeti (1.500₺)'; }
       document.getElementById('svgSolar').classList.toggle('hidden', !state.installedItems.some(i => i.baseId === 'solar'));
 
       const preview = document.getElementById('caravanSlotsPreview');
@@ -2037,7 +2226,7 @@
               🚐 Karavana Tak
             </button>
             <button data-inv-action="mezat" data-id="${item.id}" type="button" class="py-1.5 px-1.5 rounded-lg text-[10px] font-bold transition ${isGrandMezatDay() ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-700 text-slate-400'}">
-              ${isGrandMezatDay() ? '🔨 Mezata Çıkar' : `🔒 Mezat (${10 - ((state.day || 1) % 10)}g)`}
+              ${isGrandMezatDay() ? `🔨 Mezat (${getNextMezatInfo().hostCity.name})` : '🔒 Sal/Per/Paz'}
             </button>
             ${item.isFake
               ? `<button data-inv-action="recycle" data-id="${item.id}" type="button" class="py-1.5 px-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-bold transition">♻️ Hurdaya Ver</button>`
@@ -2067,6 +2256,7 @@
       const box = document.getElementById('showroomContent');
       box.innerHTML = '';
       renderOnlineAuctions();
+      syncSystemAuction(true);
       if (!ready) {
         box.innerHTML = `<div class="bg-slate-900/70 border border-slate-700 rounded-xl p-4 text-center text-xs text-slate-300">Karavanı mezata çıkarmak için atölyede pasını kazı veya en az 1 donanım tak.</div>`;
         return;
@@ -2433,6 +2623,21 @@
           mList.appendChild(tile);
         });
       }
+      const albGrid = document.getElementById('collectionAlbumGrid');
+      if (albGrid) {
+        const allCatalog = [...ITEM_POOL, ...MYTHIC_POOL];
+        const disc = state.discoveredItems || [];
+        document.getElementById('albumCountBadge').textContent = `${disc.length}/${allCatalog.length}`;
+        albGrid.innerHTML = '';
+        allCatalog.forEach(it => {
+          const has = disc.includes(it.baseId);
+          const cell = document.createElement('div');
+          cell.className = `rounded-xl p-1.5 border text-center ${has ? `bg-slate-900 rarity-${it.rarity}` : 'bg-slate-950/60 border-slate-800 opacity-50'}`;
+          cell.innerHTML = `<div class="text-lg">${has ? it.icon : '❓'}</div><div class="text-[8px] truncate text-slate-300 mt-0.5">${has ? it.name.split(' ')[0] : 'Kilitli'}</div>`;
+          albGrid.appendChild(cell);
+        });
+      }
+
       const mgList = document.getElementById('mythicGuideList');
       if (mgList) {
         mgList.innerHTML = '';
@@ -2843,6 +3048,23 @@
     }
 
     document.getElementById('citySearchInput').addEventListener('input', renderTurkeyMap);
+    document.getElementById('claimStoryBtn').addEventListener('click', () => {
+      const idx = state.storyChapter || 0;
+      if (idx >= STORY_CHAPTERS.length) return;
+      const chap = STORY_CHAPTERS[idx];
+      if (!chap.check(state)) return;
+      state.storyChapter = idx + 1;
+      state.money += chap.rewardMoney;
+      state.prestige += chap.rewardRep;
+      state.skillPoints += chap.rewardSp;
+      addScore(50, `📖 ${chap.title} tamamladı`);
+      gainXP(40);
+      SoundFX.play('coin');
+      if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 60, origin: { y: 0.6 } });
+      showToast(`📖 Bölüm Tamamlandı! +${formatTL(chap.rewardMoney)} ödül kazandın!`);
+      renderAll();
+    });
+
     document.getElementById('refreshLeaderboardBtn').addEventListener('click', () => { SoundFX.play('tap'); renderLeaderboard(); });
 
     let activeFriendTarget = null;
@@ -3013,6 +3235,25 @@
       state.marketItems = generateMarketItems(dist.id);
       SoundFX.play('tap');
       showToast(`🚐 ${dist.cityName} / ${dist.name} pazarına geldin! (-${fuelNeeded} L yakıt)`);
+      if (dist.distKm >= 15 && Math.random() < 0.32) {
+        const roll = Math.random();
+        if (roll < 0.45) {
+          const cTier = getCaravanTier();
+          if (state.inventory.length < cTier.maxCargo) {
+            const tpl = ITEM_POOL[Math.floor(Math.random() * ITEM_POOL.length)];
+            state.inventory.push({ id: 'itm_' + Date.now(), ...tpl, isFake: false, restored: false, paid: 0 });
+            if (!state.discoveredItems) state.discoveredItems = [];
+            if (!state.discoveredItems.includes(tpl.baseId)) state.discoveredItems.push(tpl.baseId);
+            openCrateAnimation([tpl], '🛣️ Yol Kenarı Keşfi!');
+          }
+        } else if (roll < 0.75) {
+          state.fuel = Math.min(getCaravanTier().maxFuel, state.fuel + 8);
+          showToast('⛽ Yol üstünde ucuz yakıt denk geldi! (+8L yakıt)');
+        } else {
+          state.money = Math.max(0, state.money - 250);
+          showToast('🔧 Yolda taş sıçradı, ufak tamir (-250 ₺)');
+        }
+      }
       document.getElementById('subTabStalls').click();
       renderAll();
     }
@@ -3050,6 +3291,28 @@
       showToast(`🚐 ${cTier.name} atölyeye çekildi!`);
       renderAll();
     });
+
+    function switchHomeSub(sub) {
+      document.getElementById('homePanelRank').classList.toggle('hidden', sub !== 'rank');
+      document.getElementById('homePanelStory').classList.toggle('hidden', sub !== 'story');
+      document.getElementById('homeSubRank').className = sub === 'rank' ? 'py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 transition' : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+      document.getElementById('homeSubStory').className = sub === 'story' ? 'py-1.5 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 transition' : 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+    }
+    document.getElementById('homeSubRank').addEventListener('click', () => switchHomeSub('rank'));
+    document.getElementById('homeSubStory').addEventListener('click', () => switchHomeSub('story'));
+
+    function switchShowSub(sub) {
+      document.getElementById('showPanelCaravan').classList.toggle('hidden', sub !== 'caravan');
+      document.getElementById('showPanelSystem').classList.toggle('hidden', sub !== 'system');
+      document.getElementById('showPanelOnline').classList.toggle('hidden', sub !== 'online');
+      const m = { caravan: 'showSubCaravan', system: 'showSubSystem', online: 'showSubOnline' };
+      Object.entries(m).forEach(([k, id]) => {
+        document.getElementById(id).className = k === sub ? 'py-1.5 rounded-lg text-[10px] font-extrabold bg-amber-500 text-slate-950 transition' : 'py-1.5 rounded-lg text-[10px] font-bold text-slate-400 hover:text-white transition';
+      });
+    }
+    document.getElementById('showSubCaravan').addEventListener('click', () => switchShowSub('caravan'));
+    document.getElementById('showSubSystem').addEventListener('click', () => { switchShowSub('system'); syncSystemAuction(true); });
+    document.getElementById('showSubOnline').addEventListener('click', () => { switchShowSub('online'); renderOnlineAuctions(); });
 
     document.getElementById('navMarket').addEventListener('click', () => switchTab('market'));
     document.getElementById('navWorkshop').addEventListener('click', () => switchTab('workshop'));
@@ -3092,6 +3355,154 @@
 
 
 
+    document.querySelectorAll('button[data-stripe]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.caravanStripe = btn.dataset.stripe;
+        SoundFX.play('tap');
+        renderWorkshop();
+        saveState();
+      });
+    });
+
+    document.getElementById('toggleAwningBtn').addEventListener('click', () => {
+      if (state.hasAwning) { showToast('Tente zaten takılı!'); return; }
+      if (state.money < 1200) { SoundFX.play('fail'); showToast('Tente için 1.200 ₺ gerekli!'); return; }
+      state.money -= 1200;
+      state.hasAwning = true;
+      SoundFX.play('coin');
+      showToast('⛺ Karavana tente takıldı! Değeri +1.800 ₺ arttı.');
+      renderAll();
+    });
+
+    document.getElementById('toggleRackBtn').addEventListener('click', () => {
+      if (state.hasRack) { showToast('Tavan sepeti zaten takılı!'); return; }
+      if (state.money < 1500) { SoundFX.play('fail'); showToast('Tavan sepeti için 1.500 ₺ gerekli!'); return; }
+      state.money -= 1500;
+      state.hasRack = true;
+      SoundFX.play('coin');
+      showToast('🧳 Karavana tavan sepeti takıldı! Değeri +2.200 ₺ arttı.');
+      renderAll();
+    });
+
+    // --- 30-Second Live Online System Auction (Shared across all players) ---
+    let sysAucCache = null;
+    let lastClaimedSlot = -1;
+
+    function buildSystemAuctionForSlot(slotId) {
+      const allPool = [...ITEM_POOL, ...MYTHIC_POOL];
+      const item = allPool[slotId % allPool.length];
+      const startBid = Math.round((item.trueValue * 0.55) / 50) * 50;
+      return {
+        slotId,
+        item,
+        currentBid: startBid,
+        highestBidder: '',
+        highestBidderUsername: ''
+      };
+    }
+
+    async function syncSystemAuction(forceRead = true) {
+      const slotId = Math.floor(Date.now() / 30000);
+      const secLeft = 30 - (Math.floor(Date.now() / 1000) % 30);
+      const timerEl = document.getElementById('sysAucTimer');
+      if (timerEl) timerEl.textContent = `${secLeft}s`;
+
+      if (sysAucCache && sysAucCache.slotId < slotId && sysAucCache.slotId !== lastClaimedSlot) {
+        lastClaimedSlot = sysAucCache.slotId;
+        const myUser = state.profile && state.profile.username;
+        if (myUser && sysAucCache.highestBidderUsername === myUser && sysAucCache.item) {
+          const cTier = getCaravanTier();
+          if (state.money >= sysAucCache.currentBid && state.inventory.length < cTier.maxCargo) {
+            state.money -= sysAucCache.currentBid;
+            const won = { ...sysAucCache.item, id: 'itm_' + Date.now(), isFake: false, restored: false, paid: sysAucCache.currentBid };
+            state.inventory.push(won);
+            addScore(RARITY_POINTS[won.rarity] || 15, `⚡ Sistem Mezatı kazandı`);
+            SoundFX.play('coin');
+            openCrateAnimation([won], '⚡ 30sn Sistem Mezatını Kazandın!');
+            renderAll();
+          }
+        }
+        sysAucCache = null;
+      }
+
+      if (!forceRead && sysAucCache && sysAucCache.slotId === slotId) return;
+
+      const fb = getFirebaseUrl();
+      let remote = null;
+      if (fb && navigator.onLine) {
+        try {
+          const res = await fetch(`${fb}/system_auction.json`, { cache: 'no-store' });
+          if (res.ok) remote = await res.json();
+        } catch (e) {}
+      }
+
+      if (!remote || remote.slotId !== slotId) {
+        remote = buildSystemAuctionForSlot(slotId);
+        if (fb && navigator.onLine) {
+          try {
+            await fetch(`${fb}/system_auction.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(remote)
+            });
+          } catch (e) {}
+        }
+      }
+      sysAucCache = remote;
+      renderSystemAuctionUI();
+    }
+
+    function renderSystemAuctionUI() {
+      if (!sysAucCache || !sysAucCache.item) return;
+      document.getElementById('sysAucTitle').textContent = `${sysAucCache.item.icon} ${sysAucCache.item.name}`;
+      document.getElementById('sysAucBid').textContent = formatTL(sysAucCache.currentBid);
+      document.getElementById('sysAucEst').textContent = formatTL(sysAucCache.item.trueValue);
+      document.getElementById('sysAucLeader').textContent = sysAucCache.highestBidder
+        ? `Önde: ${sysAucCache.highestBidder}`
+        : 'Henüz pey veren yok';
+    }
+
+    async function placeSystemAuctionBid(inc) {
+      if (!sysAucCache) await syncSystemAuction(true);
+      if (!sysAucCache) return;
+      const nextBid = sysAucCache.currentBid + inc;
+      if (state.money < nextBid) { SoundFX.play('fail'); showToast('Kasanda bu pey için yeterli para yok!'); return; }
+      const cTier = getCaravanTier();
+      if (state.inventory.length >= cTier.maxCargo) { SoundFX.play('fail'); showToast('Karavan depon dolu!'); return; }
+
+      sysAucCache.currentBid = nextBid;
+      sysAucCache.highestBidder = (state.profile && state.profile.name) || 'Esnaf';
+      sysAucCache.highestBidderUsername = (state.profile && state.profile.username) || '';
+      const fb = getFirebaseUrl();
+      if (fb && navigator.onLine) {
+        try {
+          await fetch(`${fb}/system_auction.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(sysAucCache)
+          });
+        } catch (e) {}
+      }
+      SoundFX.play('tap');
+      renderSystemAuctionUI();
+      showToast(`⚡ Sistem mezatına ${formatTL(nextBid)} pey verildi!`);
+    }
+
+    document.getElementById('sysAucBid250').addEventListener('click', () => placeSystemAuctionBid(250));
+    document.getElementById('sysAucBid600').addEventListener('click', () => placeSystemAuctionBid(600));
+
+    setInterval(() => {
+      if (state.profile && state.profile.onboarded) {
+        const showVis = !document.getElementById('viewShowroom').classList.contains('hidden');
+        const sec = Math.floor(Date.now() / 1000) % 30;
+        if (showVis) {
+          syncSystemAuction(sec % 4 === 0 || sec === 0);
+        } else if (sysAucCache && sec === 0) {
+          syncSystemAuction(true);
+        }
+      }
+    }, 1000);
+
     document.querySelectorAll('button[data-paint]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.caravanPaint = btn.dataset.paint;
@@ -3102,6 +3513,21 @@
     });
 
     document.getElementById('goSellBtn').addEventListener('click', () => switchTab('showroom'));
+
+    document.getElementById('buyNightBoxBtn').addEventListener('click', () => {
+      if (state.money < 1800) { SoundFX.play('fail'); showToast('Gece sandığı için 1.800 ₺ gerekli!'); return; }
+      const cTier = getCaravanTier();
+      if (state.inventory.length >= cTier.maxCargo) { SoundFX.play('fail'); showToast('Karavan depon dolu!'); return; }
+      state.money -= 1800;
+      const pool = Math.random() < 0.25 ? MYTHIC_POOL : ITEM_POOL;
+      const tpl = pool[Math.floor(Math.random() * pool.length)];
+      state.inventory.push({ id: 'itm_' + Date.now(), ...tpl, isFake: false, restored: false, paid: 1800 });
+      if (!state.discoveredItems) state.discoveredItems = [];
+      if (!state.discoveredItems.includes(tpl.baseId)) state.discoveredItems.push(tpl.baseId);
+      addScore(RARITY_POINTS[tpl.rarity] || 15, `🌙 Gece Sandığı açtı`);
+      openCrateAnimation([tpl], '🌙 Gece Pazarı Sandığı!');
+      renderAll();
+    });
 
     // Market delegation
     document.getElementById('marketList').addEventListener('click', (e) => {
@@ -3164,7 +3590,13 @@
         showToast('♻️ Sahte ürünü hurdaya ayırdın: +250 ₺ ve +5 İtibar!');
         renderAll();
       } else if (act === 'mezat') {
-        if (!isGrandMezatDay()) { SoundFX.play('fail'); showToast(`Eşya satış mezatı 10 günde bir açılır! (Kalan: ${10 - ((state.day || 1) % 10)} gün)`); return; }
+        const mInfo = getNextMezatInfo();
+        if (!mInfo.open) { SoundFX.play('fail'); showToast('Mezatlar sadece Salı, Perşembe ve Pazar günleri açılır!'); return; }
+        if ((state.level || 1) >= 3 && state.activeCityId !== mInfo.hostCity.id) {
+          SoundFX.play('fail');
+          showToast(`📍 Bugünkü mezat ${mInfo.hostCity.name} şehrinde! Türkiye Haritası'ndan oraya git.`);
+          return;
+        }
         openMezatModal(item);
       } else if (act === 'museum') {
         if ((state.level || 1) < 4) { SoundFX.play('fail'); showToast('🔒 Kişisel Müze Seviye 4’te açılır!'); return; }
@@ -3633,6 +4065,7 @@
       }
       state.money -= pricePaid;
       item.soldOut = true;
+      if (item.baseId && !item.isFake) { if (!state.discoveredItems) state.discoveredItems = []; if (!state.discoveredItems.includes(item.baseId)) state.discoveredItems.push(item.baseId); }
       if (item.baseId && item.baseId.startsWith('myth_') && !item.isFake) { if (!state.foundMythics) state.foundMythics = []; if (!state.foundMythics.includes(item.baseId)) state.foundMythics.push(item.baseId); }
       state.inventory.push({ id: 'itm_' + Date.now(), baseId: item.baseId, slot: item.slot || 'fun', name: item.name, icon: item.icon, category: item.category, rarity: item.rarity, isFake: item.isFake, trueValue: item.trueValue, restored: false, paid: pricePaid });
       if (state.quests) state.quests.q_buy2 = (state.quests.q_buy2 || 0) + 1;
@@ -3961,83 +4394,107 @@
       renderAll();
     });
 
-    // --- Live Mezat (Sell Auction) Logic ---
+    // --- Live Mezat (Pre-Confirm + Mandatory Profit or Loss Sale) ---
     let mezatSession = null;
     function openMezatModal(item) {
-      const est = item.restored ? Math.round(item.trueValue * getRestoreMultiplier()) : item.trueValue;
-      const startBid = Math.round((est * 0.55) / 50) * 50;
-      // Sometimes hot auction (up to 1.85x), sometimes cold (0.85x)
-      const isHot = Math.random() > 0.4;
-      const maxCap = Math.round((est * (isHot ? 1.45 + Math.random() * 0.45 : 0.78 + Math.random() * 0.15)) / 50) * 50;
-      mezatSession = { itemId: item.id, est, currentBid: startBid, maxCap, round: 0, isHot };
+      const mInfo = getNextMezatInfo();
+      const tr = getTodayTrend();
+      const trMult = (item.slot === tr.slot) ? tr.mult : 1.0;
+      const est = Math.round((item.restored ? item.trueValue * getRestoreMultiplier() : item.trueValue) * trMult);
+      // 38% chance of a cold/loss market (0.50x - 0.85x), 62% chance of profitable market (1.15x - 1.80x)
+      const isProfitMarket = Math.random() > 0.38;
+      const startBid = Math.round((est * (isProfitMarket ? 0.65 : 0.42)) / 50) * 50;
+      const maxCap = Math.round((est * (isProfitMarket ? (1.18 + Math.random() * 0.55) : (0.55 + Math.random() * 0.28))) / 50) * 50;
 
+      mezatSession = { itemId: item.id, paid: item.paid || 0, est, currentBid: startBid, maxCap, round: 0, isProfitMarket, started: false, hostCityName: mInfo.hostCity.name };
+
+      document.getElementById('mezatCityTag').textContent = `🔨 ${mInfo.hostCity.name} Mezat Salonu`;
       document.getElementById('mezatItemTitle').textContent = `${item.icon} ${item.name}`;
-      document.getElementById('mezatEstVal').textContent = formatTL(est);
-      document.getElementById('mezatCurrentBid').textContent = formatTL(startBid);
-      document.getElementById('mezatBidderName').textContent = 'Açılış Teklifi: Salondan ilk el kalktı!';
-      document.getElementById('mezatLog').innerHTML = `<div>🎙️ Mezatçı: "${item.name} için ${formatTL(startBid)} ile açılışı yapıyoruz!"</div>`;
+      document.getElementById('mezatConfirmStage').classList.remove('hidden');
+      document.getElementById('mezatLiveStage').classList.add('hidden');
+      document.getElementById('closeMezatBtn').classList.remove('hidden');
       document.getElementById('mezatModal').classList.remove('hidden');
       document.getElementById('mezatModal').classList.add('flex');
       SoundFX.play('tap');
     }
 
-    document.getElementById('closeMezatBtn').addEventListener('click', () => {
+    function closeMezatSafe() {
       document.getElementById('mezatModal').classList.add('hidden');
       document.getElementById('mezatModal').classList.remove('flex');
       mezatSession = null;
+    }
+
+    document.getElementById('closeMezatBtn').addEventListener('click', () => {
+      if (mezatSession && mezatSession.started) return;
+      closeMezatSafe();
+    });
+    document.getElementById('mezatCancelPreBtn').addEventListener('click', closeMezatSafe);
+
+    document.getElementById('mezatStartConfirmBtn').addEventListener('click', () => {
+      if (!mezatSession) return;
+      mezatSession.started = true;
+      document.getElementById('mezatConfirmStage').classList.add('hidden');
+      document.getElementById('mezatLiveStage').classList.remove('hidden');
+      document.getElementById('closeMezatBtn').classList.add('hidden'); // Mandatory sale once entered!
+
+      document.getElementById('mezatEstVal').textContent = `${formatTL(mezatSession.paid)} / ${formatTL(mezatSession.est)}`;
+      document.getElementById('mezatCurrentBid').textContent = formatTL(mezatSession.currentBid);
+      document.getElementById('mezatBidderName').textContent = mezatSession.isProfitMarket
+        ? '🔥 Salon Kalabalık: Alıcılar iştahlı görünüyor!'
+        : '📉 Salon Durgun: Alıcılar pek yanaşmıyor...';
+      document.getElementById('mezatBidderName').className = `text-[11px] font-semibold ${mezatSession.isProfitMarket ? 'text-emerald-300' : 'text-rose-300'}`;
+      document.getElementById('mezatLog').innerHTML = `<div>🎙️ ${mezatSession.hostCityName} Mezatçısı: "Geri dönüş yok! ${formatTL(mezatSession.currentBid)} ile açılışı yapıyoruz!"</div>`;
+      SoundFX.play('tap');
     });
 
     document.getElementById('mezatNextRoundBtn').addEventListener('click', () => {
-      if (!mezatSession) return;
+      if (!mezatSession || !mezatSession.started) return;
       mezatSession.round += 1;
       const log = document.getElementById('mezatLog');
       const bidders = ['Koleksiyoncu Demir', 'Antikacı Müjdat', 'Gizemli Alıcı', 'Influencer Lara', 'Hurdacı Rıza'];
       const who = bidders[Math.floor(Math.random() * bidders.length)];
 
       if (mezatSession.currentBid >= mezatSession.maxCap || mezatSession.round > 5) {
-        log.innerHTML += `<div class="text-amber-300">🎙️ Salonda başka el kalkmıyor! Son teklif: ${formatTL(mezatSession.currentBid)}</div>`;
-        document.getElementById('mezatBidderName').textContent = 'Salon sessiz — Çekiç vurabilirsin!';
+        log.innerHTML += `<div class="text-amber-300">🎙️ Başka teklif yok! Çekiç vurup satmak zorundasın: ${formatTL(mezatSession.currentBid)}</div>`;
         SoundFX.play('fail');
       } else {
-        const step = Math.max(100, Math.round((mezatSession.est * (0.1 + Math.random() * 0.14)) / 50) * 50);
+        const step = Math.max(100, Math.round((mezatSession.est * (mezatSession.isProfitMarket ? 0.14 : 0.06)) / 50) * 50);
         mezatSession.currentBid = Math.min(mezatSession.maxCap, mezatSession.currentBid + step);
         document.getElementById('mezatCurrentBid').textContent = formatTL(mezatSession.currentBid);
-        document.getElementById('mezatBidderName').textContent = `Son Teklif: ${who}`;
-        log.innerHTML += `<div class="text-emerald-300">✋ ${who}: "${formatTL(mezatSession.currentBid)} veriyorum!"</div>`;
+        log.innerHTML += `<div class="${mezatSession.currentBid >= mezatSession.paid ? 'text-emerald-300' : 'text-rose-300'}">✋ ${who}: "${formatTL(mezatSession.currentBid)} veriyorum!"</div>`;
         SoundFX.play('tap');
       }
       log.scrollTop = log.scrollHeight;
     });
 
     document.getElementById('mezatHammerBtn').addEventListener('click', () => {
-      if (!mezatSession) return;
+      if (!mezatSession || !mezatSession.started) return;
       const idx = state.inventory.findIndex(i => i.id === mezatSession.itemId);
-      if (idx === -1) return;
+      if (idx === -1) { closeMezatSafe(); return; }
       const item = state.inventory[idx];
-      if (item.isFake && mezatSession.currentBid > item.trueValue * 1.5 && Math.random() < 0.5) {
+      if (item.isFake && mezatSession.currentBid > item.trueValue * 1.4 && Math.random() < 0.5) {
         state.prestige = Math.max(0, state.prestige - 15);
         state.money = Math.max(0, state.money - 1000);
         SoundFX.play('fail');
         showToast('🚨 Mezat eksperi sahte ürünü yakaladı! (-1.000 ₺ ceza, -15 İtibar)');
-        document.getElementById('mezatModal').classList.add('hidden');
-        document.getElementById('mezatModal').classList.remove('flex');
-        mezatSession = null;
+        closeMezatSafe();
         renderAll();
         return;
       }
       state.inventory.splice(idx, 1);
       state.money += mezatSession.currentBid;
-      state.totalProfit += (mezatSession.currentBid - item.paid);
-      state.prestige += 8;
-      SoundFX.play('coin');
-      showToast(`🔨 Mezat bitti! ${item.name} ${formatTL(mezatSession.currentBid)} fiyata satıldı!`);
-      document.getElementById('mezatModal').classList.add('hidden');
-      document.getElementById('mezatModal').classList.remove('flex');
-      mezatSession = null;
+      const diff = mezatSession.currentBid - (item.paid || 0);
+      state.totalProfit += diff;
+      state.prestige += diff >= 0 ? 8 : 2;
+      addScore(diff >= 0 ? 25 : 10, `🔨 ${item.name} mezatta sattı`);
+      gainXP(25);
+      SoundFX.play(diff >= 0 ? 'coin' : 'fail');
+      showToast(diff >= 0
+        ? `🔨 KÂRLI SATIŞ! ${item.name} ${formatTL(mezatSession.currentBid)} (+${formatTL(diff)} kâr)`
+        : `📉 ZARARINA SATIŞ! ${item.name} ${formatTL(mezatSession.currentBid)} (${formatTL(diff)} zarar)`);
+      closeMezatSafe();
       renderAll();
     });
-
-
 
     document.getElementById('refreshOnlineAuctionsBtn').addEventListener('click', async () => {
       SoundFX.play('tap');
